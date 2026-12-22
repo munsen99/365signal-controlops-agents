@@ -1,0 +1,118 @@
+# ControlOps shared skills registry manifest
+# Status: REVIEW PENDING — no installs performed. Do not promote entries until
+# the REVIEW-MATRIX.md classifications are approved.
+version: 1
+generated: "2026-12-22"
+
+sources:
+  codex_vendor:
+    repo: https://github.com/openai/skills.git
+    commit: 49f948faa9258a0c61caceaf225e179651397431
+    local_path: /home/proteu5/.codex/vendor_imports/skills/skills/.curated
+    note: blob:none partial clone; per-skill LICENSE.txt (case varies LICENSE.txt/LICENSE.TXT)
+  cline_lock:
+    file: /home/proteu5/.agents/.skill-lock.json
+    version: 3
+  hermes_bundled:
+    image: hermes-agent:v0.22.5-fixed
+    path: /mnt/Storage/AI/Hermes/data/skills
+  project:
+    repo_root: /mnt/Storage/AI/Hermes/workspace
+    git_head: 8c93b05
+
+skills:
+  - name: pdf
+    origin: codex_vendor
+    classification: share
+    license: Apache-2.0
+    priority: 1
+    dependencies: [reportlab, pdfplumber, pypdf, poppler-utils]
+    targets: [cline, hermes]
+    status: pending-review
+  - name: research-discovery
+    origin: project (365signal-research/skills/research/research-discovery)
+    classification: specific-with-thin-wrappers
+    license: internal
+    priority: 2
+    dependencies: [wp02-driver:365signal-research/tools/research_catalogue.py, hermes-profile:365signal-research, lmstudio-model:Qwen3.8-27B]
+    execution_limits: {max_queries_per_topic: 10, max_retrieval_attempts_per_query: 5, max_citation_depth: 2, max_catalogue_urls: 50}
+    targets: [hermes-native, cline-wrapper, codex-wrapper]
+    status: pending-review
+  - name: security-threat-model
+    origin: codex_vendor
+    classification: adapt
+    license: per-skill LICENSE.txt (verify)
+    priority: 3
+    targets: [cline, hermes]
+    status: pending-review
+  - name: security-best-practices
+    origin: codex_vendor
+    classification: adapt
+    license: per-skill LICENSE.txt (verify)
+    priority: 3
+    targets: [cline, hermes]
+    status: pending-review
+  - name: security-ownership-map
+    origin: codex_vendor
+    classification: adapt
+    license: per-skill LICENSE.txt (verify)
+    priority: 3
+    targets: [cline, hermes]
+    status: pending-review
+  - name: review-agent
+    origin: codex_system
+    classification: adapt
+    license: internal (OpenAI)
+    priority: 4
+    targets: [cline, hermes]
+    status: pending-review
+  - name: math-olympiad
+    origin: cline (cline/skills @ 0fab8dec73dbdc12804dbf6d77d6ab407b8742e2)
+    classification: share
+    license: check upstream cline/skills
+    priority: 5
+    targets: [hermes]
+    status: pending-review
+  - name: building-pydantic-ai-agents
+    origin: cline (cline/skills @ b6d0d60f84226abac257a2129b0537fb5b787af4)
+    classification: adapt
+    license: MIT
+    priority: 6
+    targets: [hermes]
+    status: pending-review
+  - name: cline-sdk
+    origin: cline (cline/sdk-skill @ b3f8a10c43cd119c3a4e522e2baf142ca5a30972)
+    classification: specific
+    priority: 0
+    targets: [cline]
+    status: keep-runtime-specific
+  - name: openai-docs
+    origin: codex_system+codex_vendor (duplicate, differing content)
+    classification: specific
+    priority: 0
+    targets: [codex]
+    status: keep-runtime-specific
+  - name: 365signal-research
+    origin: project
+    classification: specific
+    priority: 0
+    targets: [hermes-profile:365signal-research]
+    status: keep-runtime-specific
+  - name: idle-research
+    origin: project
+    classification: specific
+    defect: missing YAML frontmatter
+    priority: 0
+    targets: [hermes-profile:economic-agent]
+    status: keep-runtime-specific
+  - name: hermes-bundled-all
+    origin: hermes_bundled
+    classification: specific
+    priority: 0
+    targets: [hermes]
+    status: keep-runtime-specific (curator-managed; never overwrite)
+
+deferred:
+  - "codex curated vendor/SaaS skills: figma*, notion*, linear, sentry, chatgpt-apps, winui-app, aspnet-core, migrate-to-codex, yeet, hatch-pet, cli-creator, cloudflare-deploy, netlify-deploy, render-deploy, vercel-deploy, define-goal"
+  - "codex system: imagegen, match-settings-to-the-task, skill-installer, create-statusline"
+  - "codex curated: speech, transcribe, playwright*, screenshot, jupyter-notebook, gh-address-comments, gh-fix-ci"
