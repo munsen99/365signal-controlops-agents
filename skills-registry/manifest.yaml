@@ -1,6 +1,7 @@
 # ControlOps shared skills registry manifest
-# Status: REVIEW PENDING — no installs performed. Do not promote entries until
-# the REVIEW-MATRIX.md classifications are approved.
+# Status: Phase 2B PARTIAL — math-olympiad and building-pydantic-ai-agents are
+# APPROVED and INSTALLED into Hermes (installed-but-disabled; activation is a
+# dashboard-managed per-profile state). All other entries remain pending review.
 version: 1
 generated: "2026-12-22"
 
@@ -72,14 +73,22 @@ skills:
     license: check upstream cline/skills
     priority: 5
     targets: [hermes]
-    status: pending-review
+    status: approved-installed-disabled
+    hermes:
+      installed: true            # data/profiles/*/skills/shared/math-olympiad (all 3 profiles)
+      enabled: false             # per-profile skills.disabled list; toggle via dashboard
+      invocation: blocked        # filtered from prompt snapshot while disabled
   - name: building-pydantic-ai-agents
     origin: cline (cline/skills @ b6d0d60f84226abac257a2129b0537fb5b787af4)
     classification: adapt
     license: MIT
     priority: 6
     targets: [hermes]
-    status: pending-review
+    status: approved-installed-disabled
+    hermes:
+      installed: true            # data/profiles/*/skills/shared/building-pydantic-ai-agents (all 3 profiles)
+      enabled: false             # per-profile skills.disabled list; toggle via dashboard
+      invocation: blocked        # filtered from prompt snapshot while disabled
   - name: cline-sdk
     origin: cline (cline/sdk-skill @ b3f8a10c43cd119c3a4e522e2baf142ca5a30972)
     classification: specific
