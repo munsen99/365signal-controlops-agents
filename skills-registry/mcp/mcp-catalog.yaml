@@ -1,0 +1,176 @@
+# Canonical MCP server catalogue — ControlOps / Hermes
+# Single source of truth for the 12 Microsoft-sourced MCP servers imported in
+# Phase 3B, plus the 6 pre-existing protected servers that must never be
+# modified by the sync scripts.
+#
+# Upstream reference: https://github.com/microsoft/skills/blob/main/.vscode/mcp.json
+#   (pinned read 2026-12-22; upstream file sha256 recorded in VALIDATION-REPORT-MCP.md)
+#
+# Schema notes (Cline 4.1.30, verified against the extension bundle):
+#   type: "stdio" | "sse" | "streamableHttp"
+#   env is only accepted on stdio servers; headers only on URL transports.
+#   autoApprove is always [] (automatic tool approval is disabled by policy).
+#
+# Tokens resolved at sync time by scripts/merge_mcp_config.py:
+#   __MEMORY_FILE_PATH__ -> per-platform persistent memory file (outside Git)
+#   __HF_TOKEN__         -> placeholder; replaced LOCALLY only, never committed
+
+meta:
+  upstream: microsoft/skills
+  upstream_path: .vscode/mcp.json
+  upstream_pinned_commit: a50fc3f32c922763fef923d8ce4623fd5badbf73
+  cline_schema_version: "4.1.30"
+  auto_approve_policy: "autoApprove: [] on every server (no automatic tool approval)"
+  secrets_policy: "No tokens/keys in this repo. Auth placeholders stay disabled until configured locally."
+
+protected_existing:
+  # Pre-existing working servers. Sync scripts hard-abort if these appear in a
+  # template and never modify them in the live config.
+  - name: azure-devops
+    transport: stdio
+    note: "npx @azure-devops/mcp 365signal --authentication azcli; env ado_mcp_project"
+  - name: microsoft-learn
+    transport: streamableHttp
+    note: "https://learn.microsoft.com/api/mcp"
+  - name: controlops-graph
+    transport: stdio
+    note: "local venv controlops-mcp; LanceDB-backed"
+  - name: github-Local
+    transport: stdio
+    note: "docker ghcr.io/github/github-mcp-server; GITHUB_PERSONAL_ACCESS_TOKEN (local only)"
+  - name: azure-readonly
+    transport: stdio
+    note: "npx @azure/mcp@latest server start --read-only"
+  - name: controlops-rag
+    transport: stdio
+    note: "local venv controlops_rag_mcp.server"
+
+servers:
+  - name: aspire
+    transport: stdio
+    command: aspire
+    args: ["mcp", "start"]
+    pinned: "aspire.cli 17.0.2 (dotnet tool, Microsoft, verified via nuget.org 2026-12-22)"
+    auth_required: false
+    status: disabled
+    reason_disabled: "Aspire CLI not installed on this host"
+    prerequisites_linux: "dotnet tool install -g aspire.cli"
+    prerequisites_windows: "dotnet tool install -g aspire.cli"
+    enable_after: "After installing the CLI, flip disabled:false in the template and re-run sync."
+
+  - name: chrome-devtools
+    transport: stdio
+    command: npx
+    args: ["-y", "chrome-devtools-mcp@1.17.0", "--isolated"]
+    pinned: "chrome-devtools-mcp 1.17.0 (npm, verified 2026-12-22)"
+    auth_required: false
+    status: enabled
+    notes: "--isolated forces a temporary in-memory browser profile (security policy)."
+    prerequisites_linux: "Google Chrome or Chromium (/usr/bin/google-chrome present)"
+    prerequisites_windows: "Google Chrome installed"
+
+  - name: context7
+    transport: stdio
+    command: npx
+    args: ["-y", "@upstash/context7-mcp@4.9.17"]
+    pinned: "@upstash/context7-mcp 4.9.17 (npm, verified 2026-12-22)"
+    auth_required: false
+    status: enabled
+    notes: "Works anonymously; optional CONTEXT7_API_KEY raises rate limits. Do not commit it."
+
+  - name: deepwiki
+    transport: streamableHttp
+    url: "https://mcp.deepwiki.com/mcp"
+    pinned: "DeepWiki MCP Server 4.0.2 (remote, verified 2026-12-22)"
+    auth_required: false
+    status: enabled
+    notes: >
+      Upstream microsoft/skills/.vscode/mcp.json lists the legacy SSE endpoint
+      (https://mcp.deepwiki.com/sse); as of 2026-12-22 that endpoint returns
+      HTTP 410 Gone and DeepWiki 4.x serves streamable HTTP at /mcp instead.
+      Template adapted accordingly.
+
+  - name: ESLint
+    transport: stdio
+    command: npx
+    args: ["-y", "eslint@10.17.0", "--mcp"]
+    pinned: "eslint 10.17.0 (npm, verified 2026-12-22; ESLint >=9.38 has built-in --mcp)"
+    auth_required: false
+    status: enabled
+    notes: "Meaningful inside a workspace with an ESLint flat config; starts standalone."
+
+  - name: huggingface
+    transport: streamableHttp
+    url: "https://huggingface.co/mcp"
+    pinned: "remote endpoint (no version)"
+    auth_required: true
+    status: disabled
+    reason_disabled: "Requires a Hugging Face API token (Bearer Authorization header)"
+    enable_after: "Replace __HF_TOKEN__ in the LIVE config only (never commit), then set disabled:false."
+
+  - name: markitdown
+    transport: stdio
+    command: uvx
+    args: ["--prerelease=allow", "markitdown-mcp==0.0.1a9"]
+    pinned: "markitdown-mcp 0.0.1a9 (PyPI, verified 2026-12-22)"
+    auth_required: false
+    status: enabled
+    notes: >
+      --prerelease=allow is REQUIRED: markitdown-mcp 0.0.1a9 depends on
+      markitdown[all]>=0.1.10 which needs azure-ai-contentunderstanding>=1.2.0b3
+      (a pre-release); uvx refuses pre-releases by default.
+    prerequisites_linux: "uv/uvx installed (~/.local/bin/uvx present)"
+    prerequisites_windows: "uv installed (winget: astral-sh.uv); uvx shim ships with uv"
+
+  - name: memory
+    transport: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-memory@2.2.4"]
+    pinned: "@modelcontextprotocol/server-memory 2.2.4 (npm, verified 2026-12-22)"
+    auth_required: false
+    status: enabled
+    env:
+      MEMORY_FILE_PATH: "__MEMORY_FILE_PATH__"
+    notes: >
+      Persistent memory data lives OUTSIDE Git:
+      Linux ~/.local/share/controlops/mcp-memory/memory.json,
+      Windows %LOCALAPPDATA%\controlops\mcp-memory\memory.json.
+      The sync script substitutes __MEMORY_FILE_PATH__ per platform.
+
+  - name: playwright
+    transport: stdio
+    command: npx
+    args: ["-y", "@playwright/mcp@0.0.88", "--browser", "chrome", "--isolated"]
+    pinned: "@playwright/mcp 0.0.88 (npm, verified 2026-12-22)"
+    auth_required: false
+    status: enabled
+    notes: >
+      --browser chrome uses the system Chrome install (no browser download needed);
+      --isolated keeps an in-memory profile (security policy: isolated browser profiles).
+
+  - name: sequentialthinking
+    transport: stdio
+    command: npx
+    args: ["-y", "@modelcontextprotocol/server-sequential-thinking@2.2.2"]
+    pinned: "@modelcontextprotocol/server-sequential-thinking 2.2.2 (npm, verified 2026-12-22)"
+    auth_required: false
+    status: enabled
+
+  - name: svelte
+    transport: streamableHttp
+    url: "https://mcp.svelte.dev/mcp"
+    pinned: "remote endpoint (no version)"
+    auth_required: false
+    status: enabled
+    notes: "Public remote endpoint."
+
+  - name: terraform
+    transport: stdio
+    command: docker
+    args: ["run", "-i", "--rm", "hashicorp/terraform-mcp-server"]
+    pinned: "hashicorp/terraform-mcp-server (tag; pin by digest after first pull: docker image inspect --format '{{index .RepoDigests 0}}')"
+    auth_required: false
+    status: enabled
+    prerequisites_linux: "Docker daemon running, user in docker group (both verified)"
+    prerequisites_windows: "Docker Desktop running"
+    notes: "stdio only; never exposed on a network port (security policy)."

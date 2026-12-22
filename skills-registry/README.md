@@ -36,6 +36,32 @@ Version-controlled capability registry for synchronising skills across
 - `inventory-ms.json` — Phase 3 inventory of all 216 MS SKILL.md files.
 - `pre-install-snapshot-3ms.json` — sha256 snapshot of `~/.agents` before
   Phase 3 install (additive-only proof input).
+- `mcp/mcp-catalog.yaml` — Phase 3B: canonical MCP server catalogue (12
+  Microsoft-sourced servers + the 6 protected pre-existing servers; pinned
+  versions, auth requirements, per-platform prerequisites).
+- `mcp/templates/cline-mcp-settings.linux.json` / `.windows.json` — Phase 3B:
+  portable, credential-free Cline MCP configuration templates.
+- `scripts/merge_mcp_config.py` — Phase 3B: shared additive-only merge engine
+  (backup-first, idempotent, atomic, protected-server guard).
+- `scripts/sync_mcp_linux.sh` / `scripts/sync_mcp_windows.ps1` — Phase 3B:
+  platform synchronisation wrappers.
+- `scripts/smoke_test_mcp.py` — Phase 3B: MCP handshake smoke test
+  (initialize + tools/list for enabled servers).
+- `MCP-README.md` — Phase 3B: MCP installation, synchronisation and
+  prerequisites documentation.
+- `VALIDATION-REPORT-MCP.md` — Phase 3B validation results.
+
+## Phase 3B — Cross-platform MCP management (2026-12-22)
+
+The 12 MCP servers from `microsoft/skills/.vscode/mcp.json` are registered in
+the live Cline MCP configuration (`~/.cline/data/settings/cline_mcp_settings.json`)
+**additively**: the six pre-existing working servers (azure-devops,
+microsoft-learn, controlops-graph, github-Local, azure-readonly,
+controlops-rag) are protected and verified unchanged. 10 servers enabled,
+2 disabled pending prerequisites (`aspire`: CLI not installed; `huggingface`:
+requires an HF token). No credentials are committed; `autoApprove: []`
+everywhere. Full details, Windows synchronisation instructions and
+prerequisites: see `MCP-README.md`.
 
 ## Phase 3 — Microsoft skills import (2026-12-22)
 

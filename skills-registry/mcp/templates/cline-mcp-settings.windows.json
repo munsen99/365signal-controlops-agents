@@ -1,0 +1,97 @@
+{
+  "_comment": "Portable credential-free MCP template (Windows). Merge into the live Cline config (%USERPROFILE%\\.cline\\data\\settings\\cline_mcp_settings.json) with scripts\\sync_mcp_windows.ps1. Never commit the live config. __MEMORY_FILE_PATH__ is substituted per-platform by scripts\\merge_mcp_config.py (Windows: %LOCALAPPDATA%\\controlops\\mcp-memory\\memory.json); __HF_TOKEN__ must be replaced LOCALLY only. Cline spawns stdio servers via cross-spawn, so bare 'npx'/'uvx'/'docker' commands resolve .cmd shims on Windows; if a command ever fails to spawn, wrap it as cmd /c npx ...",
+  "mcpServers": {
+    "aspire": {
+      "type": "stdio",
+      "command": "aspire",
+      "args": ["mcp", "start"],
+      "disabled": true,
+      "timeout": 60,
+      "autoApprove": []
+    },
+    "chrome-devtools": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "chrome-devtools-mcp@1.17.0", "--isolated"],
+      "disabled": false,
+      "timeout": 60,
+      "autoApprove": []
+    },
+    "context7": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@4.9.17"],
+      "disabled": false,
+      "timeout": 60,
+      "autoApprove": []
+    },
+    "deepwiki": {
+      "type": "streamableHttp",
+      "url": "https://mcp.deepwiki.com/mcp",
+      "disabled": false,
+      "autoApprove": []
+    },
+    "ESLint": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "eslint@10.17.0", "--mcp"],
+      "disabled": false,
+      "timeout": 60,
+      "autoApprove": []
+    },
+    "huggingface": {
+      "type": "streamableHttp",
+      "url": "https://huggingface.co/mcp",
+      "headers": { "Authorization": "Bearer __HF_TOKEN__" },
+      "disabled": true,
+      "autoApprove": []
+    },
+    "markitdown": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--prerelease=allow", "markitdown-mcp==0.0.1a9"],
+      "disabled": false,
+      "timeout": 60,
+      "autoApprove": []
+    },
+    "memory": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-memory@2.2.4"],
+      "env": { "MEMORY_FILE_PATH": "__MEMORY_FILE_PATH__" },
+      "disabled": false,
+      "timeout": 60,
+      "autoApprove": []
+    },
+    "playwright": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@0.0.88", "--browser", "chrome", "--isolated"],
+      "disabled": false,
+      "timeout": 60,
+      "autoApprove": []
+    },
+    "sequentialthinking": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-sequential-thinking@2.2.2"],
+      "disabled": false,
+      "timeout": 60,
+      "autoApprove": []
+    },
+    "svelte": {
+      "type": "streamableHttp",
+      "url": "https://mcp.svelte.dev/mcp",
+      "disabled": false,
+      "autoApprove": []
+    },
+    "terraform": {
+      "type": "stdio",
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "hashicorp/terraform-mcp-server"],
+      "disabled": false,
+      "timeout": 60,
+      "autoApprove": []
+    }
+  }
+}
