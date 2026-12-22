@@ -24,6 +24,64 @@ Version-controlled capability registry for synchronising skills across
   license presence, sha256 pins, dependency tokens).
 - `pre-install-snapshot-2d.json` — sha256 snapshot of `~/.agents` before Phase 2D
   install (additive-only proof input).
+- `scripts/install_ms_skills.py` — Phase 3: reproducible microsoft/skills→Cline
+  registration (install / --verify / --rollback). Additive-only, idempotent,
+  disabled-first, commit-pinned; never overwrites existing skills or
+  `.skill-lock.json`.
+- `scripts/check_additive_3ms.py` — Phase 3 additive-only proof against
+  `pre-install-snapshot-3ms.json`.
+- `scripts/apply_manifest_3ms.py` — Phase 3 manifest updater (adds the 205
+  MS entries + `sources.microsoft_skills` block; anchor-based, not line-based).
+- `VALIDATION-REPORT-3MS.md` — Phase 3 Microsoft skills import validation.
+- `inventory-ms.json` — Phase 3 inventory of all 216 MS SKILL.md files.
+- `pre-install-snapshot-3ms.json` — sha256 snapshot of `~/.agents` before
+  Phase 3 install (additive-only proof input).
+
+## Phase 3 — Microsoft skills import (2026-12-22)
+
+All compatible skills from `microsoft/skills` @ `a50fc3f` are installed into
+`~/.agents/skills/`, each **installed-but-disabled** and individually
+toggleable in the Cline Skills panel. Managed total: **247 skill dirs**
+(42 pre-existing + 205 new MS skills; 251 manifest entries).
+
+Deferred / not promoted: `skill-creator` (MS copy skipped — name collision
+with the existing Phase 2C Cline skill; additive-only guarantee) and 8 nested
+sub-skills (finetuning, deploy-model, capacity, customize, preset,
+azure-kubernetes-app-deploy, azure-kubernetes-automatic-readiness,
+slack-to-teams — Cline discovery enumerates only one level of
+`~/.agents/skills`; they ship verbatim inside their parent skill dirs).
+
+### Verified facts
+
+- **Inventory:** 216 SKILL.md files / 214 unique top-level names
+  (`inventory-ms.json`); 205 installed, 1 skipped (collision), 8 nested not
+  promoted. Duplicate names resolved plugin-tree-first:
+  `applicationinsights-web-ts` (byte-identical) and `entra-agent-id` (plugin
+  copy is the v1.1.1 7-file superset → wins).
+- **Additive-only proof** (`scripts/check_additive_3ms.py`): all 763 files of
+  the pre-install snapshot byte-identical afterwards (0 changed/deleted);
+  `.skill-lock.json` unchanged (sha256 verified); 1906 files added; 247 skill
+  dirs, 0 missing SKILL.md.
+- **Idempotency:** re-running the installer reports `installed this run: 0;
+  skipped (already installed): 205`.
+- **Disabled state:** 245 of 247 dirs carry `^disabled: true`; the 2 without
+  it are `cline-sdk` and `math-olympiad` — pre-existing Phase 2 skills, never
+  MS installs (expected).
+- **Adapter notes:** `azure-ai-projects-py` ships an `ADAPTER-NOTES.md`
+  (upstream SKILL.md references the Codex `apply_patch` tool).
+- **Source pin:** `microsoft/skills` @ `a50fc3f32c922763fef923d8ce4623fd5badbf73`;
+  MIT LICENSE sha256 pinned in script and manifest; installer aborts on drift.
+  Symlinks in the vendor tree are never copied.
+
+### Installation
+
+```
+python3 scripts/install_ms_skills.py            # install (additive-only, idempotent)
+python3 scripts/install_ms_skills.py --verify   # validate installed state
+python3 scripts/install_ms_skills.py --rollback # remove the 205 managed dirs
+python3 scripts/check_additive_3ms.py           # additive-only proof
+```
+
 
 ## Phase 2C — Cline registration (2026-12-22)
 

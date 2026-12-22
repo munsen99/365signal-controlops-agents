@@ -1,11 +1,10 @@
 # ControlOps shared skills registry manifest
-# Status: Phase 2D — the complete compatible openai/skills catalogue is exposed
-# in Cline's Skills panel: 39 managed skills (Phase 2C: pdf, review-agent,
-# skill-creator, research-discovery thin adapter; Phase 2D: +35 skills from
-# openai/skills@49f948f curated tree and the codex-cli 0.177.1 system tree),
-# each installed-but-disabled and individually toggleable via the Cline Skills
-# panel (persistence format is Cline's own: `disabled: true` SKILL.md
-# frontmatter, verified in the saoudrizwan.claude-dev 4.1.30 bundle). Phase 2B:
+# Status: Phase 3 — Microsoft skills imported additively: 205 skills from
+# microsoft/skills@a50fc3f installed into ~/.agents/skills as disabled, joining
+# the pre-existing Phase 2B/2C/2D entries (251 total entries, 247 skill dirs).
+# Each installed skill is individually toggleable via the Cline Skills panel
+# (persistence format is Cline's own: `disabled: true` SKILL.md frontmatter,
+# verified in the saoudrizwan.claude-dev 4.1.30 bundle). Phase 2B:
 # math-olympiad and building-pydantic-ai-agents installed into Hermes
 # (dashboard-managed). Deferred skills are listed at the bottom with reasons.
 version: 1
@@ -17,6 +16,19 @@ sources:
     commit: 49f948faa9258a0c61caceaf225e179651397431
     local_path: /home/proteu5/.codex/vendor_imports/skills/skills/.curated
     note: blob:none partial clone; per-skill LICENSE.txt (case varies LICENSE.txt/LICENSE.TXT)
+  microsoft_skills:
+    repo: https://github.com/microsoft/skills.git
+    commit: a50fc3f32c922763fef923d8ce4623fd5badbf73
+    local_path: /home/proteu5/.codex/vendor_imports/skills-microsoft
+    license: MIT (repo LICENSE sha256 d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb)
+    note: >-
+      216 SKILL.md files / 214 unique names; 205 installed as disabled.
+      skill-creator skipped (collision with existing Cline skill — additive-only
+      guarantee); 8 nested sub-skills not promoted (Cline discovery enumerates
+      one level of ~/.agents/skills; they ship as content inside parent dirs);
+      2 duplicate names (applicationinsights-web-ts, entra-agent-id) resolved
+      plugin-tree-first.
+
   cline_lock:
     file: /home/proteu5/.agents/.skill-lock.json
     version: 3
@@ -612,6 +624,2674 @@ skills:
       source_pin: "openai/skills @ 49f948f; SKILL.md sha256 4829d4909081e1abf91507fb581e6f566ce7064001892414f32191895b08a595"
       dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
 
+# Phase 3 (MS): 205 skills from microsoft/skills@a50fc3f (MIT; installed disabled):
+  - name: agent-framework-azure-ai-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/agent-framework-azure-ai-py (full dir: 5 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 d79a8fefd6753474846e72b926437d7bbcddef5cd3f4fb89fb7c03f38ac4434e"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: airunway-aks-setup
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/airunway-aks-setup (full dir: 12 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 cb076706a81bef96568a0f71fdda9e44ab67bc76a3c40541d20046ae129f29df"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: aks-cost-optimization
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/aks-cost-optimization (full dir: 14 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 ea9fe2e1883532a1e8d9a8a33d174a00498363733b0ea74fdc8f8eae1303f4c7"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: aks-gpu-inference
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/aks-gpu-inference (full dir: 5 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 0968850f574d452300a063c8b73f708a1cc54a7ba6adc103ce3c5a601f1a3f3e"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: aks-known-issues
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/aks-known-issues (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 cb8520de767456a29e99e4321903e501946b3b8de06c0cc79fa0f2b938521791"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: aks-network-capture
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/aks-network-capture (full dir: 13 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 afa6c749b8a502cb580b8a5eaee036a288ad0dcfd95da1c7723d5ef1add03087"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: aks-troubleshooting
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/aks-troubleshooting (full dir: 20 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 fdf30800f2ce84a13ea3c126c8f6e00ed88123d400596a78c6a2e63f173e9dbc"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: appinsights-instrumentation
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/appinsights-instrumentation (full dir: 13 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 8865590c029e53142edc56634914625fe23869baf7828a8181aed67e096a9e31"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: applicationinsights-web-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/applicationinsights-web-ts (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 05ec3512a9d20bbc1e63aebc1e721ecfc26be2c0332e3e9affb6e6975e3f657d"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: assess-observability-health
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/assess-observability-health (full dir: 13 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 0931c3bb3d3060de0edd7357bc5545d64e1370c98191d8afb56e928bdbfcbf76"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-advisor
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-advisor (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 d448eed6264b2f9b37385997a76aa88f9ed1200fec23d44fa51111629ddb36e4"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-advisor-actionability
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-advisor-actionability (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 fd350560b4a3bfe408003366f52071db76297f0f01bb08bd3c092642985e4e90"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-advisor-cost-optimization
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-advisor-cost-optimization (full dir: 11 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 145b8817fbfe0e3c41d4b5390dae785a8171e3e349927f1ee0993052a13616b8"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai (full dir: 93 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 e9133a0cdc43100e2f43bd89e4f491d4bd29c9727787e83b2503c277d46766bf"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-agents-persistent-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-agents-persistent-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 108f198e45b9cd7029768e149f0cd58b0ef5b58efd66ce61c0b2698f69860c26"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-agents-persistent-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-agents-persistent-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 02ddb9920cf6432b1bac4ff90564365878a1b7341cda4afa989e795458e6978c"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-anomalydetector-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-anomalydetector-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 e39cb5855a4e4240e037110b74abcc1b850e28761d95c668ac0568b64ca40d6e"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-contentsafety-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-contentsafety-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 43822acf1e76afe9daaa6ecdba222cfe8dee0cce0c4ffc3405cad38991e1a0a5"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-contentsafety-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-contentsafety-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 a87b5c2b469ddb77776770d12b7a3a1a481c72af6300b6aac96887825df063fb"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-contentsafety-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-contentsafety-ts (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 0d9d14bc3d32c6793a6c7e8aba29757f6a7d5105b68532a04a566420d03ecc59"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-contentunderstanding-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-contentunderstanding-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 3bb3d811f73db5724d3d64d572819a43467803e3e15ce20024845e9bb0a534a7"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-document-intelligence-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-document-intelligence-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 1001dec59391d6c024c21d74db6f99cbf92c9ff868e18cd2d57cde4ea743c5d6"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-document-intelligence-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-document-intelligence-ts (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 170b437bc1a60e84a9258f1f1a0d452ab4faf043c46cc97286bb5ca3939509e7"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-formrecognizer-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-formrecognizer-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 7fbec12baeb4ccefe06786137317afb1bc7cf310362f0a38085d1ff9858b129b"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-language-conversations-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-language-conversations-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 4b51c68f15f6155f4621be975bdbb9f41ce79097c9a7cd1784669d8f87cae665"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-ml-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-ml-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 07491b57acea5747c3474bc1401e4813ce292dcf35658b33512aebd73d21609f"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-openai-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-openai-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 bc1147d6376fa147d04dc218a2b65062d03880502fccda146d26c5d7e951b16b"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-projects-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-projects-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 c928d09ea1c62c55b4582e53582e3f8a97fa7df84a6102be8e33aba9b1926058"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-projects-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-projects-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 43679ee1835646c49366ded8024246d57478a1591f75e08933ef7702c5e2a16d"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-projects-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-projects-py (full dir: 13 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 a44de7c651217482c7ed9321d24a6d77604869886e0038307eb4ea202178d4b4"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+      adaptation_note: "ADAPTER-NOTES.md shipped in the installed dir (Codex apply_patch references mapped to Cline file-edit tools)"
+  - name: azure-ai-projects-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-projects-ts (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 d8b87cebdb290487cc2720b2a8a2f5c1888234f7e09e4fec679b0035d776b931"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-textanalytics-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-textanalytics-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 6d4a9cbb3889a3dd6beca505dbc6c240454a7432f9460195c68f9b54f0a89396"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-transcription-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-transcription-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 3e2f90f372f71323b46d9f2988f955dc8e3722a9306fcd2f6b29a8bc15babf8a"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-translation-document-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-translation-document-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 6dd015ac34065253ff022f579a3c5af02aed4e495a587895acbe7a33f1c8205d"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-translation-text-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-translation-text-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 d0560012981e8e97f68c2eb69a1ad0875ec87a4d9e1f5c59fc6366b1d78dae06"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-translation-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-translation-ts (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 cc67e765bcbdc359e61d43f5d02b76110f0880f5058f3118e76deaacd53c0ba0"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-vision-imageanalysis-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-vision-imageanalysis-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 ea209e06fc0dc906227ed226f6ea7a73c2352ae0aac251c9e1f30bbc0455ae37"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-vision-imageanalysis-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-vision-imageanalysis-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 b6bcdb76e29ccc125741a75a07f0f65ee971086749a72a87d0b83c20bf9f6ea5"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-voicelive-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-voicelive-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 3731d251910cb49587a0a83839e532fb1e70baa7750824d35b2a5e545c38da7a"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-voicelive-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-voicelive-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 78ae78efd24e6742b80d83f2578f1b50560c017a51a00fa21a401d9310db9538"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-voicelive-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-voicelive-py (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 8a765d22c122b71f8726aded787a45e248ed3823fdf373cc041d3adc2a5814f5"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-ai-voicelive-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-ai-voicelive-ts (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 d288827a7769dba34a4154b0981feee766ecefcd64ccd5e052f21d5e064d4d04"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-aigateway
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-aigateway (full dir: 9 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 05acd88e75ab23776d2876a1f91f6cfe2fd666c48f4f45176e7ea9d3d873b9be"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-app-onboard
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-app-onboard (full dir: 68 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 eaa8d29e5353d59ec7a63bdf8060c220dfa3251f387e8b1d480a93594a9ec149"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-app-onboard-prereq
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-app-onboard-prereq (full dir: 16 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 5b834656c41d2e7a63078824c165040b03ab5ba6026f55110832cd9eade0f795"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-appconfiguration-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-appconfiguration-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 e50e155ebeb050ed77d8d3ed17bc0ddbec46bb09830fa926bca53b4cc4ac99bf"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-appconfiguration-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-appconfiguration-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 4ac56c42ed0d45adf51f98f4b4150290ab98c22c2f5b7fe367f8746d48e670f3"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-appconfiguration-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-appconfiguration-ts (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 9e3d2e976b1ed5ed25786a9a1df704a448408c7c0eea0a1f1c277bbf89d439e3"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-appservice-deploy
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-appservice-deploy (full dir: 26 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 f12534556fb21c0e4e6c2e658c15e928c4ba8f909404b66929854451346e7b83"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-cloud-migrate
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-cloud-migrate (full dir: 31 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 b945cd3c343395e4618ea818d5527e1c7bf6374aed3e9fd7056572aa28701191"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-communication-callautomation-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-communication-callautomation-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 2b0a220f3ec73a263cdddb7748943b445b2a10efa5385f950d0fc6730bafadc8"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-communication-callingserver-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-communication-callingserver-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 15e43981fbfcc9b9da3ca63e55a6953a5201626c7135fee578fc3224825440ea"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-communication-chat-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-communication-chat-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 6b4cf495990c027f146f4dab11b17a2d04c21e67fcf96af26ad56260f7a764fd"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-communication-common-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-communication-common-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 aa84ee9ea16a5663b2971f4f3c66b6fcaa901d067d9d3ffdabe24dc4b22593db"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-communication-sms-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-communication-sms-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 78116489577296fe710c3dbd1f50e55536f612b71b26db2d5f56ddb8bc9b95ae"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-compliance
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-compliance (full dir: 16 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 f5ef52fa1c810d80ffb89d1dd0cc427f43f88849a6aa32fd7a6ee358e8d1eef4"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-compute
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-compute (full dir: 41 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 a628ba7b4ed8aee7eb7a559b99f776a909bd6d7cac0f6a3fc19053a42d5ee60f"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-compute-batch-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-compute-batch-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 a64ad3c273875782b51595a54968d108eaa7081dd7007bf3c3cb05040aaf7456"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-containerregistry-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-containerregistry-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 15bb9f18c67f30940b36edd5a2c050c05153ce2b3626d8ebf55604a9fbe946b2"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-cosmos-db-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-cosmos-db-py (full dir: 9 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 3dd01706390b4b1765ae1a7b3829878c4d0ba8485228f824e817287c4f8990d4"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-cosmos-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-cosmos-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 44598c07681d06e88d7a26ad5a11e18170ea5cf65c1457a2bce5742dad9bbbbf"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-cosmos-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-cosmos-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 7b3c8cbbee11c4900cec94db00927a60f69d002385194df953af665768281925"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-cosmos-rust
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-cosmos-rust (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 1e50ff1d6b290ba30644fb6c501802d0c689b2df0e8ed8aaab14f4f57fa5e4cd"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-cosmos-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-cosmos-ts (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 352aefc8d088cdc851baf3a38d60124bbf77bc0f273c2522500967d5bd515da2"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-data-tables-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-data-tables-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 257cca211f25374b4cfa2662c667659cbe54e9422656b990aad623aa242d8782"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-data-tables-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-data-tables-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 e28e8908e2a19511abab4ede57bfb967e75dba99b92b242c97c0eb23d729cc7a"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-deploy
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-deploy (full dir: 41 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 d44c25fde43a5ccfa4c16975ea75518e1d963e1c84f1da2545fb970ef79dd066"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-diagnostics
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-diagnostics (full dir: 54 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 31d5fe597458076b12ed6194b8f581dd78acd88a5382c910d2b2d76a08764c29"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-enterprise-infra-planner
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-enterprise-infra-planner (full dir: 41 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 d378e313e247c42d33250a4f20b9b20deb0e6c7fa118ef267a8683965b15a70b"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-eventgrid-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-eventgrid-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 898e9dd9acece95418989c09e3e9824fbe81c8ecb3bb4279003edff334f63e24"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-eventgrid-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-eventgrid-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 55f7bee669c8c15e804990b6a5c8a31a8063db0c22e594cba802f4c0e274e792"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-eventgrid-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-eventgrid-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 9c216f29155345129844628e6137de6d3593690e9ce6bae80e543aff84fbb933"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-eventhub-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-eventhub-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 f9b30ce076b96ee944e8863b553d48851a6ffaf6ab0e94acff72745b41ccf686"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-eventhub-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-eventhub-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 ef3200235c5e38f311fb6af505f0193166b9b2f99326cea3410c8ecc7f743255"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-eventhub-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-eventhub-py (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 fd26cd3d54d9e92d3d8989b0c2be8f54ab140f41837ba1f4a03da40659f64d03"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-eventhub-rust
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-eventhub-rust (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 ebfc903a96b4aa25c2ef83021ef90e02306ce56cf01943244f4bc3f4f3980278"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-eventhub-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-eventhub-ts (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 6f452bd5f842bafc697edbb8201a091a360584c7a03881bfb63c38745899de2a"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-identity-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-identity-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 34946fe159707d9ba75e040b654d89a2bede4b408945e476f4f88432dbc0cbfb"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-identity-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-identity-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 17659e2590c0a2ee45d3d630badbecad24315ac73d5aed6b5aabdf43e1e48dd8"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-identity-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-identity-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 b10709c8cadc23134bfee415010f9f0292e39f06c216df3f3dd6fc826897414c"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-identity-rust
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-identity-rust (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 a8012a1c4324eee8b38daf43ce1f6400ecb3fa8c64763399f4247155627024ac"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-identity-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-identity-ts (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 779d1684a34a4a051e23835b99ce51909d4485d88db44df9508e3a4debdf729b"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-keyvault-certificates-rust
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-keyvault-certificates-rust (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 f98f25489aec42b2fd43856ad9766982a35d9ec39d28a7d51f4bc3b29ffd1f1e"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-keyvault-keys-rust
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-keyvault-keys-rust (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 24e1f152af7ecb5dbb37a84456b596c1ebc78773b9e1f1e32e4b223931a9a2c0"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-keyvault-keys-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-keyvault-keys-ts (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 fea0132867c93d93ad3d36617d66ce66c7e68c1e26046daa9324b676bd8e00cb"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-keyvault-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-keyvault-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 5300434b6d8025604bfb4e16514b27d1e380255f0a587c65d000cbdf59248ce1"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-keyvault-secrets-rust
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-keyvault-secrets-rust (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 d246f8bf17b28cca1e9d06548bb64e71b0945ea5aadfdfb3e1327e7bff30c7a2"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-keyvault-secrets-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-keyvault-secrets-ts (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 ca54524438e60e0cbb4465acf8f42169b83df157c7b38a4c2bdd817a03a5da06"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-kubernetes
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-kubernetes (full dir: 56 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 e3c45752a59fd9257df4e9766c37993df06aca8657f44da063dcab4f65a719b8"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-kusto
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-kusto (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 f0920e96ac8a4b8941e0bc29591d53bcfdd3a3a61e713249d3d489c55f6d98c8"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-kusto-graph
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-kusto-graph (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 6878ae49f9bdc1ed9ada3ef9c59e83450bc96751da73d44c4bfe5a1a47e14bde"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-kusto-irql
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-kusto-irql (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 3708f24ab3a0754dbd862efbd94740e01f619590567c9ff45243435ac8394e96"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-kusto-irql-graph
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-kusto-irql-graph (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 0de50b51c08581507b497152b4fc7ac02d2c72a12dfc33c6a9782b3131abcd66"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-local
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-local (full dir: 10 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 f921b771ccbad9938d0bc4984fc54a6878d4c5cb253542ef676d740060bc67ca"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-local-multi-rack
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-local-multi-rack (full dir: 9 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 b544007ce978993de57d9d1a23b0667ef9c0b8f33120cc79f537586bcccd3768"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-maps-search-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-maps-search-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 81c4043ecf3d0b86a31468de4d37ee5109052cd58ca757bf3c035c493118b869"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-messaging
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-messaging (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 36f2b20f79c68f86a8dfe4d539c64971eecece198646dfb9080d7afa233210fa"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-messaging-webpubsub-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-messaging-webpubsub-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 9bb62a43834be7a0095dc995fa5f703329114aa47f9ccdebe227a8a8c48bd374"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-messaging-webpubsubservice-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-messaging-webpubsubservice-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 c44dffb388765c125899343027db5276366a5c11b5993b11b07acb06ce235527"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-mgmt-apicenter-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-mgmt-apicenter-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 e902c513aee8662f55c2d3d36b6e38da6dc174198942858e95980c2173635b06"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-mgmt-apicenter-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-mgmt-apicenter-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 1f6aa252243b60aad3dd879b24e9fcba51b6833861baa5ee97b74ff2f0b3a726"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-mgmt-apimanagement-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-mgmt-apimanagement-dotnet (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 71718aef3ae2343f90c9db33dee8ed9cbe146e66128c624cac069bf23d2083fe"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-mgmt-apimanagement-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-mgmt-apimanagement-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 f81c64f9313e75483ab37a657556eb9a9dfaa5c82d733e96bab7289ab78c4860"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-mgmt-applicationinsights-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-mgmt-applicationinsights-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 ef6c083b7ddabc0c89856e6755914b2619f93efb8948e70f1bcc458c1126ecca"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-mgmt-arizeaiobservabilityeval-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-mgmt-arizeaiobservabilityeval-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 511734ed1e019e27b301693309e426985f15ae71d1d14697c6eadbaf7416ddf9"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-mgmt-botservice-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-mgmt-botservice-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 63b889425dca9f3584ba88f509374ede0364ee48d71616c52902c44bc1882691"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-mgmt-botservice-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-mgmt-botservice-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 39f0df196360a96e17b32f32481c696943e1176f19e8ec1f8de4942299db82c2"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-mgmt-fabric-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-mgmt-fabric-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 88fcd541f96a973d546da7f0d06db97df5cc9b8e1a99a4790458a6ef2abbf74d"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-mgmt-fabric-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-mgmt-fabric-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 0f746e9585020361bef8893f523c07782e200840da2770f7bff85290e939954c"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-mgmt-mongodbatlas-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-mgmt-mongodbatlas-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 e5ba18cfeb3a559ed87db8927938c2f41dabd4349c35d15a352cf81d1d864fa2"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-mgmt-weightsandbiases-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-mgmt-weightsandbiases-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 f39181f45fd5882cc12cd513c22760f7c1d399ac4568d22e7bbf5e44311a89db"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-microsoft-playwright-testing-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-microsoft-playwright-testing-ts (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 0dc8c8b6b89db75fa1aa0890e777a7989960804dafd4aa4b02cc4ffa64476434"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-monitor-ingestion-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-monitor-ingestion-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 edc52c6adc3d7503cfce4bee6fca0357f98f003b3555b4b2867daace43210f5f"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-monitor-ingestion-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-monitor-ingestion-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 e9686a6ef133b735704d1f677fb926857a056b8b1bb80e085d495d9136c52eae"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-monitor-opentelemetry-exporter-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-monitor-opentelemetry-exporter-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 2ecdd3db79950efc38de599e90887a41f34e9a670949b9be8e6708578dbad6df"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-monitor-opentelemetry-exporter-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-monitor-opentelemetry-exporter-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 0442148cb6e845b4c682e1adf7e253fef2dab295a47a48da210d91970205178b"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-monitor-opentelemetry-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-monitor-opentelemetry-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 5f3da3c631f76fe4a52a159c8eb055e54819eb6fd5269803b4106773a70f98fd"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-monitor-opentelemetry-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-monitor-opentelemetry-ts (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 330aa4ea6110ffca30ef3a8e227d60fe6a3e44ee44b25560b1b5aade427dc476"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-monitor-query-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-monitor-query-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 924066d2c6056b8e528fc8b7654b91646c4c37717dd10a96e7545fe244733a06"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-monitor-query-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-monitor-query-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 02a36d349fa9ce1b194f032975ad82cd04d95598059f6d14902872162688edbd"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-postgres-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-postgres-ts (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 b2098d835acf3cf6cee62ae79044c0180aee037231ef0afa1589fed1fc9c4ab3"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-prepare
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-prepare (full dir: 166 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 1386b3669dec7685bba305c121d925c97e325e99f31b842a61a8b0888cd49893"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-quotas
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-quotas (full dir: 5 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 82ac42524b655f947bdd6bbd6b86a670145d296a3447555f510e37ea2d377733"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-reliability
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-reliability (full dir: 13 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 a70f0a799c8f3cf805ada741e82af31a149b57cb1e2388d7805036492cdceb71"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-resource-lookup
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-resource-lookup (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 932029f4b71ec59213a538549d8a30b5bb9161479a6b2cd6d2cd6a1e9be224e1"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-resource-manager-cosmosdb-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-resource-manager-cosmosdb-dotnet (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 d44c0e53406799c89d0bb75def5eb150b21447405aa8df6c5596e577678a7f3f"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-resource-manager-durabletask-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-resource-manager-durabletask-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 9e993db6caaba2620cf6232aa350619634ad104e61473f28e640091d39d8675b"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-resource-manager-mysql-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-resource-manager-mysql-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 b84da3a18d7e44d9598c9462a085638a7e0a8b4cfe020767ef844321960e346e"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-resource-manager-playwright-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-resource-manager-playwright-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 019b205f338274a141a25801d9d4320a9d2e65e44f175a2012ede29d58c374d2"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-resource-manager-postgresql-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-resource-manager-postgresql-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 53303c564f27e2ccbcef3f8d35a8ac5d8f0cac18745ec2aba9bd91ba8c27200a"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-resource-manager-redis-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-resource-manager-redis-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 8d60556c55795f4ccaca1907e108e98d7469ff64bea8aaa62cb9b8a19615e024"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-resource-manager-sql-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-resource-manager-sql-dotnet (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 95f952b72a93affd41483f7a44f1bb4043942794fc1d3ed070cde247e2cf1854"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-resource-visualizer
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-resource-visualizer (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 110c607c2626505931621c42f6cb21f2be9f35a2d35cf828b61f5562485ec8c4"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-search-documents-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-search-documents-dotnet (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 16933eb5a595834dfe70c40c0b60b20aac61e6ace1c68a741a61858ccd543cd9"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-search-documents-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-search-documents-py (full dir: 6 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 4a8d46e6e8def539b71987804fdc2d0946948e6e332c98ca831eeaea9e596401"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-search-documents-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-search-documents-ts (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 b6a0a3f657d9b31b7eb59363f9bc10b688f99b1de035f581bfd765d3edc8d654"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-search-nav
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-search-nav (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 7e869e37173d7608320554e85a444aa337c3e66cc3b7145cd33caae67b5c0abd"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-security-keyvault-keys-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-security-keyvault-keys-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 68d52c6b0b786508071895979907eab932b92bfd55eee35ac30f018acafe23e5"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-security-keyvault-keys-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-security-keyvault-keys-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 ad00eabdfbfbf51ee4b58d53a5444e44be2725a6d4c2603d88de1c04816ea5b4"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-security-keyvault-secrets-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-security-keyvault-secrets-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 2684f5cb2ee3ee30f225451c6d0d99245b82d95ca10bb8897d3902a0819ebf17"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-servicebus-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-servicebus-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 6a16e0ef96cb683daaf6787e488fc65fbfd69d9b220fdb1b4ef5ecee9d36e9ba"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-servicebus-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-servicebus-py (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 6d1905fe12c4c84a3e4520ee6c03d21b205111b0c394c14e4a0d5bb322c94435"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-servicebus-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-servicebus-ts (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 7abee3d8459e716a5e0b3d46fccf2f1e0db7c128e843b2981f2dbe97eef1a60e"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-speech-to-text-rest-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-speech-to-text-rest-py (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 e19f62d6ccb67623f28c72715cab0b8ee8b378b9d2a2bcd0d848241c8b3af5df"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-storage
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-storage (full dir: 14 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 cf527b7c89b54194a9e2475dfaa25a454ef8f8417d7674b3a714d34368f613f9"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-storage-blob-java
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-storage-blob-java (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 677a18b27f976c62c8cc3276637319bbb581dc2860750941f7ba3b688e0f9f8a"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-storage-blob-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-storage-blob-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 036cde228f87b9e6aacbd3ec317bd504cb5639e04aec81f1b3ef631a9b240622"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-storage-blob-rust
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-storage-blob-rust (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 6750e050df436fe23223dfe4cacaf9067f3d16ed10f6b9137453b0cb7bcd0b9b"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-storage-blob-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-storage-blob-ts (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 180a75a03963329bd2671651ab1b90ab7e21c1307e7f822a3f649d5bebf367d1"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-storage-file-datalake-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-storage-file-datalake-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 a8a7321f17a1097d0c418cf1e57b3c8758f25e986fb4f35f8de408f6d8c43d95"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-storage-file-share-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-storage-file-share-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 428aed569ce9865e7629c565eff62cedbcdb1155533603ed9aa75f888d8c8730"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-storage-file-share-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-storage-file-share-ts (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 9a0e4d4a1940c40420d292b311bf23c62e7b855506459984382d9dfcae3f140f"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-storage-queue-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-storage-queue-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 7a348472e13aaafa5d631b39dc9198d5b90123ea00b4cac4d359cbcaf886bc45"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-storage-queue-rust
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-storage-queue-rust (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 75f05006d817cfd262462fda75d0e0a4495d90665cbf79e37f83fe7d96a68c3d"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-storage-queue-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-storage-queue-ts (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 9b8fd8572cc134d45d4a7efdaca82a9628a26dd1bc4f2b51935b79fc9baa27c3"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-support
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-support (full dir: 8 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 006c6b549972a52e052331c4f071ce9bd1686bca60f8236f095e04e914e63e81"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-upgrade
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-upgrade (full dir: 50 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 58ed42a87e5b5aee1cc07f970f05da8fd860037f8a0201ce7e68a88fbee79063"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-validate
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-validate (full dir: 27 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 83964928d33e8d938e5150020f804b06ab6c4e2ed7bdbe3e4db9b4038bcd3023"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: azure-web-pubsub-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/azure-web-pubsub-ts (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 e422b13b05cb0b17c35c49d75f307127dbe1cc65735f07556d46daee82f0bdc5"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: cloud-solution-architect
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/cloud-solution-architect (full dir: 8 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 6087d00943083bd26c5b025597a8e56c034b6c6263b0a4c0fcfa23722a1461db"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: connect-observability
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/connect-observability (full dir: 25 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 2a6dea0344385bad0847762aa7bea2a4099a1201b945384c6de33eb37212f3ce"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: continual-learning
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/continual-learning (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 c918bfc5a79fb08641f1a6ccb7529685b5ec438453edf96e96b4290871602a40"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: copilot-sdk
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/copilot-sdk (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 9bec8025d0ccf14b3c2f66754966781ba42d08a57b86b103bb9ef98d9f05c58b"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: cost-analysis
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/cost-analysis (full dir: 13 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 800136a20b458fc322b03149237944465b1dfb1175f7f4dae2cdfec77ef4fab2"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: cost-estimation
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/cost-estimation (full dir: 8 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 17f6d77d27ede847ce910183a232d4fdcd999a7501d9a5a13391e51a91231f16"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: cost-governance
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/cost-governance (full dir: 5 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 4241add12fefc5e51afc1a925426dd5f7d3494e642753fedb03273a3f2fcd30a"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: cost-optimization
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/cost-optimization (full dir: 9 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 daa95985eb65fade1c5bfd4de8280c864da06f56d9ce7633e032c1e7ae3717b5"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: debugview
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/debugview (full dir: 7 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 4694de74b7a67f15c59ea9a6af7d916920380b7ab54b201f6e37ab24e04ca12d"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: declarative-agent-developer
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/declarative-agent-developer (full dir: 14 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 13d2af8dd44cca049c8ebf8a8880cca304fc3dc419c926ef146dba35b14df412"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: discover-azure-skills
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/discover-azure-skills (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 830fc757ce19bd9d71a879ebe1afd83cd393c2175cf35108826bf4a365c3a4d0"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: entra-agent-id
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/entra-agent-id (full dir: 7 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 ae56d3b42323dd25ed5ab7988fad3810487d3fbadfcb348b086182305d4e0784"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: entra-app-registration
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/entra-app-registration (full dir: 17 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 8f8e7b7429b04c3150c7393997d6ccd433defd497ad22a7e43979cc43e309c32"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: fastapi-router-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/fastapi-router-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 a8c5911b2c67af768af99d0a1972e16c364ddd8194506d574ae90f375dca6bdf"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: foundry-iq
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/foundry-iq (full dir: 74 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 5a536ee63d11e23ba001e171d6235d812632ee7dc78e1c739aed9cc2df724d3c"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: frontend-design-review
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/frontend-design-review (full dir: 5 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 639b68cdc6f9b4cdd66a111851555afee2eb82d4de37bf9cbad3be845bb00c2d"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: frontend-ui-dark-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/frontend-ui-dark-ts (full dir: 10 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 ae89e5f7592c2ec2c279bac49b85c0eac2c269eb6331a45a33eea185a46e172b"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: github-issue-creator
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/github-issue-creator (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 b6515408456d0eccf77ebd8418aec34f3f0ccdf25919a9486da24a8d0f029da8"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: install-atk
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/install-atk (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 86498df46a34070e105af3f9283cb3a51f6c4c5cb489bceb092a2566efbbb527"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: kql
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/kql (full dir: 5 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 ffc1f17ed69d34dd5e8130cf1fc4adf9f3ea27410e8aa90f0cc1e5385f315ce2"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: m365-agent-evaluator
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/m365-agent-evaluator (full dir: 17 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 5a1da9a62088eb7518937e1cba1d66e5a644083d82a22aa51f242f5915ca21ee"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: m365-agents-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/m365-agents-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 1f29376692b66b1bfc1f3d7074457eb7c4f3606ae9e32f56c2aba600bca8503b"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: m365-agents-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/m365-agents-py (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 cd3b4a536bab82b795960a3ba728bf74345729a6cb278a50913639d5d77609a0"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: m365-agents-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/m365-agents-ts (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 6e4d92ab2e19baa8136419195394789218c2a9157ddd87100cf352870b379bdc"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: mcp-builder
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/mcp-builder (full dir: 10 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 621e771c22224140752ddf933923467b2d1148580194ad59d3f1f21f9f27bdc9"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: microsoft-azure-webjobs-extensions-authentication-events-dotnet
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/microsoft-azure-webjobs-extensions-authentication-events-dotnet (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 b14e4f567c11c8c2a9d06baefc9095ab1cf7ec8e0f5851f271d77d4491ca86e4"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: microsoft-docs
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/microsoft-docs (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 23d6c309124c4dd7f96ef7166a1998814b4eaeca7e3d654bdac2feacde7e16d1"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: microsoft-foundry
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/microsoft-foundry (full dir: 232 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 981cc2b98d56e93715516208fc3a2ffe4ac3a3a61466c05f90d3bb9a3e8c28bc"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: podcast-generation
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/podcast-generation (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 5719cfda0fd19819d52702426992551224060ce1cb4618ed8356785b6bb010fc"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: pydantic-models-py
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/pydantic-models-py (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 a0d914a4de405961e793895e027c43f34ef9306dc544de14ed5d17570c01a315"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: react-flow-node-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/react-flow-node-ts (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 f0a4f37df3e8e7ed9645e947c08470fd78483f18b9587ae8cd20720022110781"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: teams-app-developer
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/teams-app-developer (full dir: 148 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 0577a016f73f918981667f7d773035d04e7b21baa2423894f87771fb8e608b4b"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: troubleshoot-observability
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/troubleshoot-observability (full dir: 24 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 1ff20590304700c1e9359a76aa7a48d18ec25ee1a654c3dd7fb70a5d29e6bccb"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: ui-widget-developer
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/ui-widget-developer (full dir: 7 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 b24d0babae9e85054d30765abca0043a2c310ba7dc980d1da258c39b87f8cd12"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: verify-observability-fix
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/verify-observability-fix (full dir: 23 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 ca714227913c2c128c62118574c1d93a4a00d638d23fe5f9481a024fd89eb71f"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: wiki-ado-convert
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/wiki-ado-convert (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 afb330d4d5b43c470e83693ef73caee21f99c149dd5011f8543c424a751cebc3"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: wiki-agents-md
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/wiki-agents-md (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 0345a27f116f3217e121f0ff110f8e92ac9f9c72b1fd7b3e8c61639550db3e63"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: wiki-architect
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/wiki-architect (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 e439354d8a650cf147ef008222b80e28414c1e295381616639890f901a653226"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: wiki-changelog
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/wiki-changelog (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 c2c5da0e585855d44f831859a163ef1fa931df56ec3fb9d6d86ff6929f0a4e9a"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: wiki-llms-txt
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/wiki-llms-txt (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 62f14490deb8e0713eca06ab576f6fe45d081f1cbb9452a45389a9540f39ab69"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: wiki-onboarding
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/wiki-onboarding (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 5dde78db7c75f3265025c1410818d25abbed7a0bb3b5fa33c2c25ae0fbe7df50"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: wiki-page-writer
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/wiki-page-writer (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 f1270ea4123116e846bf2dc7a53a9e396ed43d694cdb7be22b9a35da9a40feb6"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: wiki-qa
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/wiki-qa (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 e509864c9561b98dc3f6e9d8bf80824f07a1fe78978dea9ed849959c34b6f7b4"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: wiki-researcher
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/wiki-researcher (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 3793d737ccb3e2c24d2de919f19ef59c35cc73598be8fdc8eb69693820ae29b5"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: wiki-vitepress
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/wiki-vitepress (full dir: 1 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 00d9f1678f604787f86026d26a5ebdec4573880e9e4ef44853820788584bbb36"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: zustand-store-ts
+    origin: microsoft_skills(microsoft/skills@a50fc3f)
+    classification: share
+    license: MIT (repo LICENSE; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/zustand-store-ts (full dir: 2 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "microsoft/skills @ a50fc3f; SKILL.md sha256 dd69536e2f18a09eac999d036f963dbbf6874f44fe4ac73a6df89170de4a542b"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+
 deferred:
   # Phase 2D deferrals (7 skills) — hard Codex-runtime assumptions or no Cline-side equivalent:
   - "migrate-to-codex: Codex-specific migration tooling (CODEX_HOME, codex config); DEFER"
@@ -624,3 +3304,7 @@ deferred:
   # Superseded by Phase 2D (previously deferred in 2C, now installed disabled):
   - "security-threat-model, security-best-practices, security-ownership-map: INSTALLED in Phase 2D (disabled); MS-validation adaptation remains a future enhancement"
   - "figma*, notion*, linear, sentry, chatgpt-apps, winui-app, aspnet-core, yeet, cli-creator, cloudflare-deploy, netlify-deploy, render-deploy, vercel-deploy, define-goal, speech, transcribe, playwright, screenshot, jupyter-notebook, gh-address-comments, gh-fix-ci: INSTALLED in Phase 2D (disabled); dependency-readiness recorded per entry above"
+
+  # Phase 3 (MS) deferrals:
+  - "skill-creator (microsoft/skills copy): SKIPPED — name collision with existing Cline skill-creator (Phase 2C); additive-only guarantee; MS copy remains in the vendor clone"
+  - "finetuning, deploy-model, capacity, customize, preset, azure-kubernetes-app-deploy, azure-kubernetes-automatic-readiness, slack-to-teams: nested sub-skills NOT promoted to top level (Cline discovery enumerates one level of ~/.agents/skills); they ship verbatim as content inside their parent skill dirs"
