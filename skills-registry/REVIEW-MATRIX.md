@@ -1,6 +1,6 @@
 # Codex / Cline / Hermes Skills Review Matrix
 
-Status: REVIEW PENDING — no skills promoted or installed into any runtime yet.
+Status: PHASE 2C — pdf, review-agent, skill-creator, research-discovery (thin adapter) installed into **Cline** as installed-but-disabled (activation via the Cline Skills panel toggle; persistence format is Cline's own `disabled: true` SKILL.md frontmatter, verified in the saoudrizwan.claude-dev 4.1.30 bundle). Phase 2B: math-olympiad + building-pydantic-ai-agents installed into Hermes (dashboard-managed). Remaining entries pending review or deferred with reasons.
 Generated from live evidence on 2026-12-22. Sources pinned in `manifest.yaml`.
 
 ## Runtime discovery paths (verified)
@@ -23,8 +23,8 @@ Classification key: SHARE = share unchanged · ADAPT = adapt for other runtimes 
 | Skill | Present in | Classification | Notes |
 |---|---|---|---|
 | openai-docs | Codex system + curated (contents differ) | SPECIFIC | Codex/ChatGPT Work product knowledge. Duplicate name across the two Codex trees — Codex-internal, not a registry conflict |
-| review-agent | Codex | ADAPT | Read-only defect-first code review; generic git workflow. Overlaps Hermes `requesting-code-review` + `codebase-inspection`. Candidate for shared registry |
-| skill-creator | Codex | ADAPT | Codex skill authoring guidance; overlaps Hermes `hermes-agent-skill-authoring`. Methodology portable, examples Codex-specific |
+| review-agent | Codex | ADAPT | Read-only defect-first code review; generic git workflow. Overlaps Hermes `requesting-code-review` + `codebase-inspection`. Candidate for shared registry. **Phase 2C: INSTALLED into Cline (disabled).** SKILL.md body verified runtime-neutral (no Codex-specific references) |
+| skill-creator | Codex | ADAPT | Codex skill authoring guidance; overlaps Hermes `hermes-agent-skill-authoring`. Methodology portable, examples Codex-specific. **Phase 2C: INSTALLED into Cline (disabled).** Apache-2.0 license.txt bundled |
 | skill-installer | Codex | SPECIFIC | Codex install flow |
 | create-statusline | Codex | SPECIFIC | Codex TUI |
 | imagegen | Codex | DEFER | OpenAI imagegen dependency |
@@ -34,8 +34,8 @@ Classification key: SHARE = share unchanged · ADAPT = adapt for other runtimes 
 
 | Skill(s) | Classification | Notes |
 |---|---|---|
-| **pdf** | **SHARE (priority)** | Document/report generation: reportlab, pdfplumber, pypdf, Poppler rendering. Apache-2.0 (LICENSE.txt). No Cline/Hermes equivalent. Highest-value candidate for ControlOps report writing. Deps: python packages + poppler-utils (verify in hermes container) |
-| security-threat-model, security-best-practices, security-ownership-map | ADAPT | Generic security review methodology; valuable for 365signal / MS validation workflows. Check per-skill license files before redistribution |
+| **pdf** | **SHARE (priority)** | Document/report generation: reportlab, pdfplumber, pypdf, Poppler rendering. Apache-2.0 (LICENSE.txt). No Cline/Hermes equivalent. Highest-value candidate for ControlOps report writing. **Phase 2C: INSTALLED into Cline (disabled).** Deps: python packages + poppler-utils (host has poppler; reportlab/pdfplumber/pypdf must be pip-installed before enabling) |
+| security-threat-model, security-best-practices, security-ownership-map | ADAPT | Generic security review methodology; valuable for 365signal / MS validation workflows. **Licenses verified Apache-2.0 (2026-12-22).** Deferred to a later phase: ADAPT classification (MS-validation adaptation) still pending — not license-blocked |
 | playwright, playwright-interactive, screenshot | ADAPT | Browser automation; Hermes container has playwright browsers path env; verify before promoting |
 | jupyter-notebook | ADAPT | Generic; low priority |
 | gh-address-comments, gh-fix-ci | ADAPT | GitHub workflows; overlaps Hermes bundled `github` category |
@@ -62,7 +62,7 @@ Classification key: SHARE = share unchanged · ADAPT = adapt for other runtimes 
 
 | Skill | Classification | Assessment |
 |---|---|---|
-| `365signal-research/skills/research/research-discovery` | SPECIFIC + thin-wrapper pattern | **Baseline research methodology.** Hermes-specific couplings: `/opt/data/workspace` container paths, 365signal-research profile, Qwen3.8-27B via LM Studio, WP02 driver (`tools/research_catalogue.py`). Execution limits to preserve: ≤10 queries/topic, 5 retrieval attempts/query, citation depth ≤2, ≤50 unique HTTPS URLs, Retrieved-vs-Unverified evidence rules, untrusted-content handling. Portable core = methodology + evidence rules; runtime couplings = paths/profile/model. For Cline/Codex use: thin wrapper SKILL.md that references this file and the same driver, never a duplicated methodology. RAG-MCP compatibility: catalogue output is markdown of URLs; controlops-rag MCP ingest is out of scope of this skill (it explicitly stops before ingestion) — no conflict. Reusability for MS technical validation: high (source selection + provenance rules are domain-neutral) |
+| `365signal-research/skills/research/research-discovery` | SPECIFIC + thin-wrapper pattern | **Baseline research methodology.** Hermes-specific couplings: `/opt/data/workspace` container paths, 365signal-research profile, Qwen3.8-27B via LM Studio, WP02 driver (`tools/research_catalogue.py`). Execution limits to preserve: ≤10 queries/topic, 5 retrieval attempts/query, citation depth ≤2, ≤50 unique HTTPS URLs, Retrieved-vs-Unverified evidence rules, untrusted-content handling. Portable core = methodology + evidence rules; runtime couplings = paths/profile/model. For Cline/Codex use: thin wrapper SKILL.md that references this file and the same driver, never a duplicated methodology. **Phase 2C: thin Cline adapter installed at `~/.agents/skills/research-discovery/` (disabled)** — references the canonical file by absolute path + sha256 pin, restates all execution limits as binding, maps container→host paths; canonical file untouched. RAG-MCP compatibility: catalogue output is markdown of URLs; controlops-rag MCP ingest is out of scope of this skill (it explicitly stops before ingestion) — no conflict. Reusability for MS technical validation: high (source selection + provenance rules are domain-neutral) |
 | `365signal-research/skills/research/365signal-research` | SPECIFIC | Profile mission/editorial skill; keep in profile scope |
 | `agents/economic-agent/skills/idle-research` | SPECIFIC + metadata defect | EconoMist-specific hard limits; **missing YAML frontmatter** — flag to owner; do not promote |
 
@@ -74,17 +74,24 @@ Classification key: SHARE = share unchanged · ADAPT = adapt for other runtimes 
 4. Research writing: Hermes `research-paper-writing`/`grounded-citations` ↔ project `research-discovery` ↔ Codex `notion-research-documentation` (deferred, vendor-locked).
 5. No name collisions between Cline skills and Hermes bundled categories.
 
-## Recommendations (awaiting review — nothing installed)
+## Recommendations (Phase 2C status)
 
 Priority order for ControlOps:
-1. **pdf** (Apache-2.0) → shared registry → install into Cline + Hermes as read-only reference.
-2. **research-discovery** → keep baseline; author thin wrappers for Cline/Codex that invoke the same WP02 driver and preserve all execution limits.
-3. **security-threat-model / security-best-practices / security-ownership-map** → adapt for MS validation (license check per skill first).
-4. **review-agent** → adapt (strip Codex-only references) as shared review skill.
-5. **math-olympiad** → share unchanged (pure reasoning).
-6. **building-pydantic-ai-agents** → adapt only if `pydantic_ai` framework adoption is planned.
-7. Everything vendor/SaaS-specific → DEFER.
+1. **pdf** (Apache-2.0) → **DONE (Phase 2C): installed into Cline, disabled.** Enable via Skills panel after `pip install reportlab pdfplumber pypdf` on the host.
+2. **research-discovery** → **DONE (Phase 2C): thin Cline adapter installed (disabled).** Baseline remains canonical; wrapper references it, never duplicates it.
+3. **security-threat-model / security-best-practices / security-ownership-map** → licenses verified Apache-2.0; ADAPT work (MS-validation) still pending — deferred to a later phase.
+4. **review-agent** → **DONE (Phase 2C): installed into Cline, disabled.** SKILL.md verified runtime-neutral; no Codex-specific references found.
+5. **skill-creator** → **DONE (Phase 2C): installed into Cline, disabled.** Apache-2.0 license.txt bundled; examples are Codex-flavoured (methodology portable).
+6. **math-olympiad** → Phase 2B: installed into Hermes (dashboard-managed).
+7. **building-pydantic-ai-agents** → Phase 2B: installed into Hermes (dashboard-managed, currently disabled).
+8. Everything vendor/SaaS-specific → DEFER.
 
 ## Rollback
 
-This registry contains no runtime changes. Rollback = `git revert` of the registry commit or delete `workspace/skills-registry/`. No Hermes/Cline/Codex configuration was modified.
+Phase 2C runtime changes are confined to four new directories under
+`~/.agents/skills/` (pdf, review-agent, skill-creator, research-discovery),
+each installed disabled. Rollback: `python3 scripts/register_codex_skills.py
+--rollback` (removes exactly those four directories; existing Cline skills and
+`.skill-lock.json` are never touched). Registry content rollback = `git revert`
+of the Phase 2C commit or delete `workspace/skills-registry/`. No Hermes/Cline
+configuration, MCP config, profiles, Docker mounts or credentials were modified.

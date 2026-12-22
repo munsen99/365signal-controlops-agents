@@ -1,7 +1,11 @@
 # ControlOps shared skills registry manifest
-# Status: Phase 2B PARTIAL — math-olympiad and building-pydantic-ai-agents are
-# APPROVED and INSTALLED into Hermes (installed-but-disabled; activation is a
-# dashboard-managed per-profile state). All other entries remain pending review.
+# Status: Phase 2C — pdf, review-agent, skill-creator, research-discovery (thin
+# adapter) are APPROVED and INSTALLED into Cline as installed-but-disabled
+# (activation via the Cline Skills panel toggle; persistence format is Cline's
+# own: `disabled: true` SKILL.md frontmatter, verified in the
+# saoudrizwan.claude-dev 4.1.30 bundle). Phase 2B: math-olympiad and
+# building-pydantic-ai-agents installed into Hermes (dashboard-managed).
+# All other entries remain pending review or deferred with reasons.
 version: 1
 generated: "2026-12-22"
 
@@ -14,6 +18,16 @@ sources:
   cline_lock:
     file: /home/proteu5/.agents/.skill-lock.json
     version: 3
+  cline_runtime:
+    extension: saoudrizwan.claude-dev 4.1.30
+    discovery_dir: /home/proteu5/.agents/skills
+    enable_disable_mechanism: >-
+      SKILL.md YAML frontmatter key `disabled: true`. Cline's own toggle
+      (toggleSkill -> OWo -> gUt in dist/extension.js) writes exactly this
+      key; parser yLt reads `disabled ?? (enabled === false)`; toggle-managed
+      keys gRp=["disabled","enabled"]. .skill-lock.json is bookkeeping for
+      GitHub-sourced installs only and was NOT modified; global-skill
+      discovery is a directory scan (loader umn.list).
   hermes_bundled:
     image: hermes-agent:v0.22.5-fixed
     path: /mnt/Storage/AI/Hermes/data/skills
@@ -29,7 +43,26 @@ skills:
     priority: 1
     dependencies: [reportlab, pdfplumber, pypdf, poppler-utils]
     targets: [cline, hermes]
-    status: pending-review
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/pdf (full dir: SKILL.md, LICENSE.txt, agents/, assets/)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked        # excluded from agent skill list while disabled
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 d108cf2b36355ab37eb5962933f4d09785ec002f3105c506129320209306b9d2"
+      runtime_deps_note: "host python3 lacks reportlab/pdfplumber/pypdf (poppler-utils present: pdftoppm/pdftotext). Install before enabling: pip install reportlab pdfplumber pypdf"
+  - name: skill-creator
+    origin: codex_system (codex-cli 0.177.1)
+    classification: adapt
+    license: Apache-2.0 (license.txt bundled)
+    priority: 4
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/skill-creator (full dir: SKILL.md, license.txt, agents/, assets/, references/, scripts/)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "codex-cli 0.177.1 system tree; SKILL.md sha256 6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66"
+      adaptation_note: "guidance text references Codex-specific paths ($CODEX_HOME); methodology portable — adapt examples in a later phase if desired"
   - name: research-discovery
     origin: project (365signal-research/skills/research/research-discovery)
     classification: specific-with-thin-wrappers
@@ -38,35 +71,46 @@ skills:
     dependencies: [wp02-driver:365signal-research/tools/research_catalogue.py, hermes-profile:365signal-research, lmstudio-model:Qwen3.8-27B]
     execution_limits: {max_queries_per_topic: 10, max_retrieval_attempts_per_query: 5, max_citation_depth: 2, max_catalogue_urls: 50}
     targets: [hermes-native, cline-wrapper, codex-wrapper]
-    status: pending-review
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/research-discovery (thin adapter, single SKILL.md by design)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      adapter_note: "thin adapter references the canonical methodology by absolute path + sha256 pin (ac8165c0…); execution limits restated verbatim and binding; canonical file untouched"
   - name: security-threat-model
     origin: codex_vendor
     classification: adapt
-    license: per-skill LICENSE.txt (verify)
+    license: Apache-2.0 (verified 2026-12-22)
     priority: 3
     targets: [cline, hermes]
     status: pending-review
   - name: security-best-practices
     origin: codex_vendor
     classification: adapt
-    license: per-skill LICENSE.txt (verify)
+    license: Apache-2.0 (verified 2026-12-22)
     priority: 3
     targets: [cline, hermes]
     status: pending-review
   - name: security-ownership-map
     origin: codex_vendor
     classification: adapt
-    license: per-skill LICENSE.txt (verify)
+    license: Apache-2.0 (verified 2026-12-22)
     priority: 3
     targets: [cline, hermes]
     status: pending-review
   - name: review-agent
-    origin: codex_system
+    origin: codex_system (codex-cli 0.177.1)
     classification: adapt
-    license: internal (OpenAI)
+    license: internal (OpenAI); no license file shipped with the system skill
     priority: 4
     targets: [cline, hermes]
-    status: pending-review
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/review-agent (full dir: SKILL.md, agents/openai.yaml)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "codex-cli 0.177.1 system tree; SKILL.md sha256 07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228"
+      adaptation_note: "SKILL.md body is runtime-neutral (no Codex-specific references found); agents/openai.yaml preserved for completeness"
   - name: math-olympiad
     origin: cline (cline/skills @ 0fab8dec73dbdc12804dbf6d77d6ab407b8742e2)
     classification: share
@@ -122,6 +166,7 @@ skills:
     status: keep-runtime-specific (curator-managed; never overwrite)
 
 deferred:
+  - "security-threat-model, security-best-practices, security-ownership-map: licenses VERIFIED Apache-2.0 (2026-12-22) and compatible, but classification is ADAPT (need MS-validation workflow adaptation) — deferred to a later phase, not license-blocked"
   - "codex curated vendor/SaaS skills: figma*, notion*, linear, sentry, chatgpt-apps, winui-app, aspnet-core, migrate-to-codex, yeet, hatch-pet, cli-creator, cloudflare-deploy, netlify-deploy, render-deploy, vercel-deploy, define-goal"
   - "codex system: imagegen, match-settings-to-the-task, skill-installer, create-statusline"
   - "codex curated: speech, transcribe, playwright*, screenshot, jupyter-notebook, gh-address-comments, gh-fix-ci"

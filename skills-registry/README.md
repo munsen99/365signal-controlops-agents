@@ -11,9 +11,56 @@ Version-controlled capability registry for synchronising skills across
   classifications, dependencies, execution limits.
 - `scripts/validate_registry.py` — re-validates frontmatter of every registered
   skill and checks pinned source hashes.
+- `scripts/register_codex_skills.py` — Phase 2C: reproducible Codex→Cline
+  registration (install / --verify / --rollback). Additive-only, disabled-first,
+  version-pinned; never touches existing Cline skills or `.skill-lock.json`.
 - `scripts/set_skill_state.py` — sets Hermes skill enable/disable state through
   the dashboard's own write path (`config_write_scope` → `load_config` →
   `save_disabled_skills` → `save_config`). Run inside the hermes container.
+- `VALIDATION-REPORT-2C.md` — Phase 2C installed/discoverable/disabled validation.
+
+## Phase 2C — Cline registration (2026-12-22)
+
+`pdf`, `review-agent`, `skill-creator` and `research-discovery` (thin adapter)
+are approved and installed into Cline's global discovery directory
+(`~/.agents/skills/`), each **installed-but-disabled**.
+
+### Verified facts (code-level, saoudrizwan.claude-dev 4.1.30)
+
+- Global-skill discovery is a **directory scan** of `~/.agents/skills/` (loader
+  `umn.list` in `dist/extension.js`); each subdirectory with a valid
+  `SKILL.md` frontmatter (name + description) appears individually in the
+  Skills panel.
+- Enable/disable persistence is **Cline's own format**: the toggle
+  (`toggleSkill` → `OWo` → `gUt`) writes a `disabled: true` key into the
+  SKILL.md YAML frontmatter (toggle-managed keys `gRp=["disabled","enabled"]`;
+  parser `yLt` reads `disabled ?? (enabled === false)`). Empirical proof:
+  `building-pydantic-ai-agents` carries `disabled: true` and is absent from
+  the agent's skill list. The registration script writes exactly these bytes —
+  no assumed persistence format.
+- `~/.agents/.skill-lock.json` is bookkeeping for GitHub-sourced installs only
+  and was **not** modified (hash-verified before/after).
+
+### Installation
+
+```
+python3 scripts/register_codex_skills.py            # install (additive-only)
+python3 scripts/register_codex_skills.py --verify   # validate state
+python3 scripts/register_codex_skills.py --rollback # remove the 4 managed dirs
+```
+
+Source pins (verified 2026-12-22): curated tree = `openai/skills` @
+`49f948faa9258a0c61caceaf225e179651397431`; system tree = codex-cli 0.177.1;
+`research-discovery` adapter pins the canonical file by sha256
+(`ac8165c0…`). The script aborts if any pin drifts. Codex source trees are
+read-only inputs and were never modified.
+
+### Enabling a skill (Cline Skills panel)
+
+Toggle individually in the Cline Skills panel. Before enabling `pdf`, install
+its runtime deps on the host: `pip install reportlab pdfplumber pypdf`
+(poppler-utils already present). Disabled skills are excluded from the agent's
+skill list and cannot be auto-activated.
 
 ## Phase 2B — Hermes promotion (2026-12-22)
 
