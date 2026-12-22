@@ -16,7 +16,10 @@ import os
 import re
 import sys
 
-HOME = os.path.expanduser("~")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _portable
+
+HOME = _portable.home()
 CODEX_SYSTEM = os.path.join(HOME, ".codex", "skills", ".system")
 CODEX_CURATED = os.path.join(HOME, ".codex", "vendor_imports", "skills", "skills", ".curated")
 CLINE_SKILLS_DIR = os.path.join(HOME, ".agents", "skills")
@@ -34,11 +37,10 @@ DEP_TOKENS = [
 
 
 def sha256_file(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+    """CRLF-normalised SHA-256 (see _portable): the recorded pins are canonical
+    LF hashes, so re-running the inventory on Windows reproduces them exactly
+    instead of hashing platform-translated CRLF bytes."""
+    return _portable.sha256_file_lf(path)
 
 
 def parse_frontmatter(text):

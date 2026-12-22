@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Phase 2D: remove duplicate security-* entries from manifest.yaml, keeping the
 first occurrence (the in-place upgraded one with priority 3, targets [cline, hermes])."""
-import re, sys
+import os, re, sys
 
-MAN = "/mnt/Storage/AI/Hermes/workspace/skills-registry/manifest.yaml"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _portable
+
+MAN = os.path.join(_portable.registry_dir(), "manifest.yaml")
 text = open(MAN).read()
 
 for name in ("security-best-practices", "security-ownership-map", "security-threat-model"):

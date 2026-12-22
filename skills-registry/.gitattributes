@@ -1,0 +1,7 @@
+# Deterministic line endings for the registry tooling and data files:
+# the integrity pins are canonical LF hashes; keeping these files LF in the
+# working tree on every platform avoids platform-translated byte drift.
+*.py text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.md text eol=lf

@@ -56,11 +56,14 @@ import os
 import shutil
 import sys
 
-HOME = os.path.expanduser("~")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _portable
+
+HOME = _portable.home()
 CLINE_SKILLS_DIR = os.path.join(HOME, ".agents", "skills")
 AGENTS_DIR = os.path.join(HOME, ".agents")
 MS_CLONE = os.path.join(HOME, ".codex", "vendor_imports", "skills-microsoft")
-REGISTRY_DIR = "/mnt/Storage/AI/Hermes/workspace/skills-registry"
+REGISTRY_DIR = _portable.registry_dir()
 INVENTORY = os.path.join(REGISTRY_DIR, "inventory-ms.json")
 SNAPSHOT = os.path.join(REGISTRY_DIR, "pre-install-snapshot-3ms.json")
 REPORT = os.path.join(REGISTRY_DIR, "ms-install-report-3ms.json")
@@ -184,8 +187,7 @@ def install(best):
         skill_md = os.path.join(dest, "SKILL.md")
         with open(skill_md, "r", encoding="utf-8") as f:
             text = f.read()
-        with open(skill_md, "w", encoding="utf-8") as f:
-            f.write(inject_disabled_frontmatter(text))
+        _portable.write_text_lf(skill_md, inject_disabled_frontmatter(text))
         notes = ADAPT_NOTES.get(name)
         if notes:
             with open(os.path.join(dest, "ADAPTER-NOTES.md"), "w", encoding="utf-8") as f:
@@ -247,7 +249,7 @@ def verify(best):
             failures.append(f"protected skill missing: {name}")
             ok = False
     dirs = sorted(d for d in os.listdir(CLINE_SKILLS_DIR) if os.path.isdir(os.path.join(CLINE_SKILLS_DIR, d)))
-    print(f"skill dirs now: {len(dirs)} (expected 42 pre-existing + {len(best)} MS = {42 + len(best)})")
+    print(f"skill dirs now: {len(dirs)} ({len(dirs) - len(best)} pre-existing + {len(best)} MS)")
     if failures:
         print(f"VERIFICATION FAILURES ({len(failures)}):", file=sys.stderr)
         for f in failures[:20]:
@@ -278,9 +280,11 @@ if __name__ == "__main__":
     g.add_argument("--rollback", action="store_true", help="remove the managed installs")
     args = ap.parse_args()
     inv = json.load(open(INVENTORY))
-    # pin guard: repo LICENSE hash must match the inventory record
+    # pin guard: repo LICENSE hash must match the inventory record.
+    # Normalised (CRLF->LF) comparison: pins are canonical LF hashes; on
+    # Windows with core.autocrlf=true the checkout materialises CRLF bytes.
     lic = os.path.join(MS_CLONE, "LICENSE")
-    if sha256_file(lic) != inv.get("repo_license_sha256", LICENSE_SHA256):
+    if _portable.sha256_file_lf(lic) != inv.get("repo_license_sha256", LICENSE_SHA256):
         print("LICENSE hash drift — aborting", file=sys.stderr)
         sys.exit(1)
     best, nested = build_install_map(inv)

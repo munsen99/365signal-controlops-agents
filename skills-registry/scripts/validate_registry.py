@@ -11,26 +11,39 @@ Exit code 0 = pass. Read-only; never modifies skills or runtimes.
 """
 import glob
 import json
+import os
 import re
 import sys
 
 import yaml
 
-REGISTRY = "/mnt/Storage/AI/Hermes/workspace/skills-registry/manifest.yaml"
-LOCK = "/home/proteu5/.agents/.skill-lock.json"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _portable
 
+REGISTRY = os.path.join(_portable.registry_dir(), "manifest.yaml")
+LOCK = os.path.join(_portable.home(), ".agents", ".skill-lock.json")
+
+HOME = _portable.home()
 ORIGIN_GLOBS = {
-    "codex_vendor": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/{name}/SKILL.md",
-    "codex_system": "/home/proteu5/.codex/skills/.system/{name}/SKILL.md",
-    "cline": "/home/proteu5/.agents/skills/{name}/SKILL.md",
+    "codex_vendor": os.path.join(HOME, ".codex", "vendor_imports", "skills", "skills", ".curated", "{name}", "SKILL.md"),
+    "codex_system": os.path.join(HOME, ".codex", "skills", ".system", "{name}", "SKILL.md"),
+    "cline": os.path.join(HOME, ".agents", "skills", "{name}", "SKILL.md"),
     "project": None,  # resolved manually below
 }
 
-PROJECT_SKILLS = {
-    "research-discovery": "/mnt/Storage/AI/Hermes/workspace/365signal-research/skills/research/research-discovery/SKILL.md",
-    "365signal-research": "/mnt/Storage/AI/Hermes/workspace/365signal-research/skills/research/365signal-research/SKILL.md",
-    "idle-research": "/mnt/Storage/AI/Hermes/workspace/agents/economic-agent/skills/idle-research/SKILL.md",
-}
+# Deployment scope: research-discovery / 365signal-research / idle-research
+# have canonical sources in the Linux/Hermes 365signal-research workspace
+# only. On Windows these are SKIPPED — PLATFORM EXCLUDED (a deliberate
+# deployment-scope decision, never a validation failure). On Linux the
+# original canonical paths and behaviour are preserved exactly.
+if _portable.IS_WINDOWS:
+    PROJECT_SKILLS = {}
+else:
+    PROJECT_SKILLS = {
+        "research-discovery": "/mnt/Storage/AI/Hermes/workspace/365signal-research/skills/research/research-discovery/SKILL.md",
+        "365signal-research": "/mnt/Storage/AI/Hermes/workspace/365signal-research/skills/research/365signal-research/SKILL.md",
+        "idle-research": "/mnt/Storage/AI/Hermes/workspace/agents/economic-agent/skills/idle-research/SKILL.md",
+    }
 
 
 def main() -> int:
@@ -39,7 +52,11 @@ def main() -> int:
     print(f"manifest version: {manifest['version']}, skills: {len(manifest['skills'])}")
 
     # 1. pinned lock-file hashes still match
-    lock = json.load(open(LOCK, encoding="utf-8"))
+    if os.path.isfile(LOCK):
+        lock = json.load(open(LOCK, encoding="utf-8"))
+    else:
+        print(f"NOTE: no Cline lock file at {LOCK} — lock-hash comparison skipped")
+        lock = {}
     for entry in manifest["skills"]:
         origin = str(entry.get("origin", ""))
         m = re.search(r"@( [0-9a-f]{40})", origin)
@@ -66,6 +83,9 @@ def main() -> int:
                 break
         if path is None:
             path = PROJECT_SKILLS.get(name)
+        if path is None and _portable.is_platform_excluded(name):
+            _portable.skip_report(name)
+            continue
         if path is None:
             hits = glob.glob(path if path else f"/nonexistent/{name}")
             if not hits:

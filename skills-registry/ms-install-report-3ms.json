@@ -1,6 +1,1237 @@
 {
- "files_added_this_run": 0,
- "installed": [],
+ "files_added_this_run": 1906,
+ "installed": [
+  {
+   "dest_file_count": 5,
+   "name": "agent-framework-azure-ai-py",
+   "skill_md_sha256": "d79a8fefd6753474846e72b926437d7bbcddef5cd3f4fb89fb7c03f38ac4434e",
+   "src_file_count": 5
+  },
+  {
+   "dest_file_count": 12,
+   "name": "airunway-aks-setup",
+   "skill_md_sha256": "cb076706a81bef96568a0f71fdda9e44ab67bc76a3c40541d20046ae129f29df",
+   "src_file_count": 12
+  },
+  {
+   "dest_file_count": 14,
+   "name": "aks-cost-optimization",
+   "skill_md_sha256": "ea9fe2e1883532a1e8d9a8a33d174a00498363733b0ea74fdc8f8eae1303f4c7",
+   "src_file_count": 14
+  },
+  {
+   "dest_file_count": 5,
+   "name": "aks-gpu-inference",
+   "skill_md_sha256": "0968850f574d452300a063c8b73f708a1cc54a7ba6adc103ce3c5a601f1a3f3e",
+   "src_file_count": 5
+  },
+  {
+   "dest_file_count": 2,
+   "name": "aks-known-issues",
+   "skill_md_sha256": "cb8520de767456a29e99e4321903e501946b3b8de06c0cc79fa0f2b938521791",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 13,
+   "name": "aks-network-capture",
+   "skill_md_sha256": "afa6c749b8a502cb580b8a5eaee036a288ad0dcfd95da1c7723d5ef1add03087",
+   "src_file_count": 13
+  },
+  {
+   "dest_file_count": 20,
+   "name": "aks-troubleshooting",
+   "skill_md_sha256": "fdf30800f2ce84a13ea3c126c8f6e00ed88123d400596a78c6a2e63f173e9dbc",
+   "src_file_count": 20
+  },
+  {
+   "dest_file_count": 13,
+   "name": "appinsights-instrumentation",
+   "skill_md_sha256": "8865590c029e53142edc56634914625fe23869baf7828a8181aed67e096a9e31",
+   "src_file_count": 13
+  },
+  {
+   "dest_file_count": 4,
+   "name": "applicationinsights-web-ts",
+   "skill_md_sha256": "05ec3512a9d20bbc1e63aebc1e721ecfc26be2c0332e3e9affb6e6975e3f657d",
+   "src_file_count": 4
+  },
+  {
+   "dest_file_count": 13,
+   "name": "assess-observability-health",
+   "skill_md_sha256": "0931c3bb3d3060de0edd7357bc5545d64e1370c98191d8afb56e928bdbfcbf76",
+   "src_file_count": 13
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-advisor",
+   "skill_md_sha256": "d448eed6264b2f9b37385997a76aa88f9ed1200fec23d44fa51111629ddb36e4",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-advisor-actionability",
+   "skill_md_sha256": "fd350560b4a3bfe408003366f52071db76297f0f01bb08bd3c092642985e4e90",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 11,
+   "name": "azure-advisor-cost-optimization",
+   "skill_md_sha256": "145b8817fbfe0e3c41d4b5390dae785a8171e3e349927f1ee0993052a13616b8",
+   "src_file_count": 11
+  },
+  {
+   "dest_file_count": 93,
+   "name": "azure-ai",
+   "skill_md_sha256": "e9133a0cdc43100e2f43bd89e4f491d4bd29c9727787e83b2503c277d46766bf",
+   "src_file_count": 93
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-ai-agents-persistent-dotnet",
+   "skill_md_sha256": "108f198e45b9cd7029768e149f0cd58b0ef5b58efd66ce61c0b2698f69860c26",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-ai-agents-persistent-java",
+   "skill_md_sha256": "02ddb9920cf6432b1bac4ff90564365878a1b7341cda4afa989e795458e6978c",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-ai-anomalydetector-java",
+   "skill_md_sha256": "e39cb5855a4e4240e037110b74abcc1b850e28761d95c668ac0568b64ca40d6e",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-ai-contentsafety-java",
+   "skill_md_sha256": "43822acf1e76afe9daaa6ecdba222cfe8dee0cce0c4ffc3405cad38991e1a0a5",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-ai-contentsafety-py",
+   "skill_md_sha256": "a87b5c2b469ddb77776770d12b7a3a1a481c72af6300b6aac96887825df063fb",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-ai-contentsafety-ts",
+   "skill_md_sha256": "0d9d14bc3d32c6793a6c7e8aba29757f6a7d5105b68532a04a566420d03ecc59",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-ai-contentunderstanding-py",
+   "skill_md_sha256": "3bb3d811f73db5724d3d64d572819a43467803e3e15ce20024845e9bb0a534a7",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-ai-document-intelligence-dotnet",
+   "skill_md_sha256": "1001dec59391d6c024c21d74db6f99cbf92c9ff868e18cd2d57cde4ea743c5d6",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-ai-document-intelligence-ts",
+   "skill_md_sha256": "170b437bc1a60e84a9258f1f1a0d452ab4faf043c46cc97286bb5ca3939509e7",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-ai-formrecognizer-java",
+   "skill_md_sha256": "7fbec12baeb4ccefe06786137317afb1bc7cf310362f0a38085d1ff9858b129b",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-ai-language-conversations-py",
+   "skill_md_sha256": "4b51c68f15f6155f4621be975bdbb9f41ce79097c9a7cd1784669d8f87cae665",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-ai-ml-py",
+   "skill_md_sha256": "07491b57acea5747c3474bc1401e4813ce292dcf35658b33512aebd73d21609f",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-ai-openai-dotnet",
+   "skill_md_sha256": "bc1147d6376fa147d04dc218a2b65062d03880502fccda146d26c5d7e951b16b",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-ai-projects-dotnet",
+   "skill_md_sha256": "c928d09ea1c62c55b4582e53582e3f8a97fa7df84a6102be8e33aba9b1926058",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-ai-projects-java",
+   "skill_md_sha256": "43679ee1835646c49366ded8024246d57478a1591f75e08933ef7702c5e2a16d",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 13,
+   "name": "azure-ai-projects-py",
+   "skill_md_sha256": "a44de7c651217482c7ed9321d24a6d77604869886e0038307eb4ea202178d4b4",
+   "src_file_count": 12
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-ai-projects-ts",
+   "skill_md_sha256": "d8b87cebdb290487cc2720b2a8a2f5c1888234f7e09e4fec679b0035d776b931",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-ai-textanalytics-py",
+   "skill_md_sha256": "6d4a9cbb3889a3dd6beca505dbc6c240454a7432f9460195c68f9b54f0a89396",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-ai-transcription-py",
+   "skill_md_sha256": "3e2f90f372f71323b46d9f2988f955dc8e3722a9306fcd2f6b29a8bc15babf8a",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-ai-translation-document-py",
+   "skill_md_sha256": "6dd015ac34065253ff022f579a3c5af02aed4e495a587895acbe7a33f1c8205d",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-ai-translation-text-py",
+   "skill_md_sha256": "d0560012981e8e97f68c2eb69a1ad0875ec87a4d9e1f5c59fc6366b1d78dae06",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-ai-translation-ts",
+   "skill_md_sha256": "cc67e765bcbdc359e61d43f5d02b76110f0880f5058f3118e76deaacd53c0ba0",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-ai-vision-imageanalysis-java",
+   "skill_md_sha256": "ea209e06fc0dc906227ed226f6ea7a73c2352ae0aac251c9e1f30bbc0455ae37",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-ai-vision-imageanalysis-py",
+   "skill_md_sha256": "b6bcdb76e29ccc125741a75a07f0f65ee971086749a72a87d0b83c20bf9f6ea5",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-ai-voicelive-dotnet",
+   "skill_md_sha256": "3731d251910cb49587a0a83839e532fb1e70baa7750824d35b2a5e545c38da7a",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-ai-voicelive-java",
+   "skill_md_sha256": "78ae78efd24e6742b80d83f2578f1b50560c017a51a00fa21a401d9310db9538",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 4,
+   "name": "azure-ai-voicelive-py",
+   "skill_md_sha256": "8a765d22c122b71f8726aded787a45e248ed3823fdf373cc041d3adc2a5814f5",
+   "src_file_count": 4
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-ai-voicelive-ts",
+   "skill_md_sha256": "d288827a7769dba34a4154b0981feee766ecefcd64ccd5e052f21d5e064d4d04",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 9,
+   "name": "azure-aigateway",
+   "skill_md_sha256": "05acd88e75ab23776d2876a1f91f6cfe2fd666c48f4f45176e7ea9d3d873b9be",
+   "src_file_count": 9
+  },
+  {
+   "dest_file_count": 68,
+   "name": "azure-app-onboard",
+   "skill_md_sha256": "eaa8d29e5353d59ec7a63bdf8060c220dfa3251f387e8b1d480a93594a9ec149",
+   "src_file_count": 68
+  },
+  {
+   "dest_file_count": 16,
+   "name": "azure-app-onboard-prereq",
+   "skill_md_sha256": "5b834656c41d2e7a63078824c165040b03ab5ba6026f55110832cd9eade0f795",
+   "src_file_count": 16
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-appconfiguration-java",
+   "skill_md_sha256": "e50e155ebeb050ed77d8d3ed17bc0ddbec46bb09830fa926bca53b4cc4ac99bf",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-appconfiguration-py",
+   "skill_md_sha256": "4ac56c42ed0d45adf51f98f4b4150290ab98c22c2f5b7fe367f8746d48e670f3",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-appconfiguration-ts",
+   "skill_md_sha256": "9e3d2e976b1ed5ed25786a9a1df704a448408c7c0eea0a1f1c277bbf89d439e3",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 26,
+   "name": "azure-appservice-deploy",
+   "skill_md_sha256": "f12534556fb21c0e4e6c2e658c15e928c4ba8f909404b66929854451346e7b83",
+   "src_file_count": 26
+  },
+  {
+   "dest_file_count": 31,
+   "name": "azure-cloud-migrate",
+   "skill_md_sha256": "b945cd3c343395e4618ea818d5527e1c7bf6374aed3e9fd7056572aa28701191",
+   "src_file_count": 31
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-communication-callautomation-java",
+   "skill_md_sha256": "2b0a220f3ec73a263cdddb7748943b445b2a10efa5385f950d0fc6730bafadc8",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-communication-callingserver-java",
+   "skill_md_sha256": "15e43981fbfcc9b9da3ca63e55a6953a5201626c7135fee578fc3224825440ea",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-communication-chat-java",
+   "skill_md_sha256": "6b4cf495990c027f146f4dab11b17a2d04c21e67fcf96af26ad56260f7a764fd",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-communication-common-java",
+   "skill_md_sha256": "aa84ee9ea16a5663b2971f4f3c66b6fcaa901d067d9d3ffdabe24dc4b22593db",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-communication-sms-java",
+   "skill_md_sha256": "78116489577296fe710c3dbd1f50e55536f612b71b26db2d5f56ddb8bc9b95ae",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 16,
+   "name": "azure-compliance",
+   "skill_md_sha256": "f5ef52fa1c810d80ffb89d1dd0cc427f43f88849a6aa32fd7a6ee358e8d1eef4",
+   "src_file_count": 16
+  },
+  {
+   "dest_file_count": 41,
+   "name": "azure-compute",
+   "skill_md_sha256": "a628ba7b4ed8aee7eb7a559b99f776a909bd6d7cac0f6a3fc19053a42d5ee60f",
+   "src_file_count": 41
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-compute-batch-java",
+   "skill_md_sha256": "a64ad3c273875782b51595a54968d108eaa7081dd7007bf3c3cb05040aaf7456",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-containerregistry-py",
+   "skill_md_sha256": "15bb9f18c67f30940b36edd5a2c050c05153ce2b3626d8ebf55604a9fbe946b2",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 9,
+   "name": "azure-cosmos-db-py",
+   "skill_md_sha256": "3dd01706390b4b1765ae1a7b3829878c4d0ba8485228f824e817287c4f8990d4",
+   "src_file_count": 9
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-cosmos-java",
+   "skill_md_sha256": "44598c07681d06e88d7a26ad5a11e18170ea5cf65c1457a2bce5742dad9bbbbf",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-cosmos-py",
+   "skill_md_sha256": "7b3c8cbbee11c4900cec94db00927a60f69d002385194df953af665768281925",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-cosmos-rust",
+   "skill_md_sha256": "1e50ff1d6b290ba30644fb6c501802d0c689b2df0e8ed8aaab14f4f57fa5e4cd",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-cosmos-ts",
+   "skill_md_sha256": "352aefc8d088cdc851baf3a38d60124bbf77bc0f273c2522500967d5bd515da2",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-data-tables-java",
+   "skill_md_sha256": "257cca211f25374b4cfa2662c667659cbe54e9422656b990aad623aa242d8782",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-data-tables-py",
+   "skill_md_sha256": "e28e8908e2a19511abab4ede57bfb967e75dba99b92b242c97c0eb23d729cc7a",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 41,
+   "name": "azure-deploy",
+   "skill_md_sha256": "d44c25fde43a5ccfa4c16975ea75518e1d963e1c84f1da2545fb970ef79dd066",
+   "src_file_count": 41
+  },
+  {
+   "dest_file_count": 54,
+   "name": "azure-diagnostics",
+   "skill_md_sha256": "31d5fe597458076b12ed6194b8f581dd78acd88a5382c910d2b2d76a08764c29",
+   "src_file_count": 54
+  },
+  {
+   "dest_file_count": 41,
+   "name": "azure-enterprise-infra-planner",
+   "skill_md_sha256": "d378e313e247c42d33250a4f20b9b20deb0e6c7fa118ef267a8683965b15a70b",
+   "src_file_count": 41
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-eventgrid-dotnet",
+   "skill_md_sha256": "898e9dd9acece95418989c09e3e9824fbe81c8ecb3bb4279003edff334f63e24",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-eventgrid-java",
+   "skill_md_sha256": "55f7bee669c8c15e804990b6a5c8a31a8063db0c22e594cba802f4c0e274e792",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-eventgrid-py",
+   "skill_md_sha256": "9c216f29155345129844628e6137de6d3593690e9ce6bae80e543aff84fbb933",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-eventhub-dotnet",
+   "skill_md_sha256": "f9b30ce076b96ee944e8863b553d48851a6ffaf6ab0e94acff72745b41ccf686",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-eventhub-java",
+   "skill_md_sha256": "ef3200235c5e38f311fb6af505f0193166b9b2f99326cea3410c8ecc7f743255",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 4,
+   "name": "azure-eventhub-py",
+   "skill_md_sha256": "fd26cd3d54d9e92d3d8989b0c2be8f54ab140f41837ba1f4a03da40659f64d03",
+   "src_file_count": 4
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-eventhub-rust",
+   "skill_md_sha256": "ebfc903a96b4aa25c2ef83021ef90e02306ce56cf01943244f4bc3f4f3980278",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-eventhub-ts",
+   "skill_md_sha256": "6f452bd5f842bafc697edbb8201a091a360584c7a03881bfb63c38745899de2a",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-identity-dotnet",
+   "skill_md_sha256": "34946fe159707d9ba75e040b654d89a2bede4b408945e476f4f88432dbc0cbfb",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-identity-java",
+   "skill_md_sha256": "17659e2590c0a2ee45d3d630badbecad24315ac73d5aed6b5aabdf43e1e48dd8",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-identity-py",
+   "skill_md_sha256": "b10709c8cadc23134bfee415010f9f0292e39f06c216df3f3dd6fc826897414c",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-identity-rust",
+   "skill_md_sha256": "a8012a1c4324eee8b38daf43ce1f6400ecb3fa8c64763399f4247155627024ac",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-identity-ts",
+   "skill_md_sha256": "779d1684a34a4a051e23835b99ce51909d4485d88db44df9508e3a4debdf729b",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-keyvault-certificates-rust",
+   "skill_md_sha256": "f98f25489aec42b2fd43856ad9766982a35d9ec39d28a7d51f4bc3b29ffd1f1e",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-keyvault-keys-rust",
+   "skill_md_sha256": "24e1f152af7ecb5dbb37a84456b596c1ebc78773b9e1f1e32e4b223931a9a2c0",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-keyvault-keys-ts",
+   "skill_md_sha256": "fea0132867c93d93ad3d36617d66ce66c7e68c1e26046daa9324b676bd8e00cb",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-keyvault-py",
+   "skill_md_sha256": "5300434b6d8025604bfb4e16514b27d1e380255f0a587c65d000cbdf59248ce1",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-keyvault-secrets-rust",
+   "skill_md_sha256": "d246f8bf17b28cca1e9d06548bb64e71b0945ea5aadfdfb3e1327e7bff30c7a2",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-keyvault-secrets-ts",
+   "skill_md_sha256": "ca54524438e60e0cbb4465acf8f42169b83df157c7b38a4c2bdd817a03a5da06",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 56,
+   "name": "azure-kubernetes",
+   "skill_md_sha256": "e3c45752a59fd9257df4e9766c37993df06aca8657f44da063dcab4f65a719b8",
+   "src_file_count": 56
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-kusto",
+   "skill_md_sha256": "f0920e96ac8a4b8941e0bc29591d53bcfdd3a3a61e713249d3d489c55f6d98c8",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 4,
+   "name": "azure-kusto-graph",
+   "skill_md_sha256": "6878ae49f9bdc1ed9ada3ef9c59e83450bc96751da73d44c4bfe5a1a47e14bde",
+   "src_file_count": 4
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-kusto-irql",
+   "skill_md_sha256": "3708f24ab3a0754dbd862efbd94740e01f619590567c9ff45243435ac8394e96",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 4,
+   "name": "azure-kusto-irql-graph",
+   "skill_md_sha256": "0de50b51c08581507b497152b4fc7ac02d2c72a12dfc33c6a9782b3131abcd66",
+   "src_file_count": 4
+  },
+  {
+   "dest_file_count": 10,
+   "name": "azure-local",
+   "skill_md_sha256": "f921b771ccbad9938d0bc4984fc54a6878d4c5cb253542ef676d740060bc67ca",
+   "src_file_count": 10
+  },
+  {
+   "dest_file_count": 9,
+   "name": "azure-local-multi-rack",
+   "skill_md_sha256": "b544007ce978993de57d9d1a23b0667ef9c0b8f33120cc79f537586bcccd3768",
+   "src_file_count": 9
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-maps-search-dotnet",
+   "skill_md_sha256": "81c4043ecf3d0b86a31468de4d37ee5109052cd58ca757bf3c035c493118b869",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-messaging",
+   "skill_md_sha256": "36f2b20f79c68f86a8dfe4d539c64971eecece198646dfb9080d7afa233210fa",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-messaging-webpubsub-java",
+   "skill_md_sha256": "9bb62a43834be7a0095dc995fa5f703329114aa47f9ccdebe227a8a8c48bd374",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-messaging-webpubsubservice-py",
+   "skill_md_sha256": "c44dffb388765c125899343027db5276366a5c11b5993b11b07acb06ce235527",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-mgmt-apicenter-dotnet",
+   "skill_md_sha256": "e902c513aee8662f55c2d3d36b6e38da6dc174198942858e95980c2173635b06",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-mgmt-apicenter-py",
+   "skill_md_sha256": "1f6aa252243b60aad3dd879b24e9fcba51b6833861baa5ee97b74ff2f0b3a726",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 4,
+   "name": "azure-mgmt-apimanagement-dotnet",
+   "skill_md_sha256": "71718aef3ae2343f90c9db33dee8ed9cbe146e66128c624cac069bf23d2083fe",
+   "src_file_count": 4
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-mgmt-apimanagement-py",
+   "skill_md_sha256": "f81c64f9313e75483ab37a657556eb9a9dfaa5c82d733e96bab7289ab78c4860",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-mgmt-applicationinsights-dotnet",
+   "skill_md_sha256": "ef6c083b7ddabc0c89856e6755914b2619f93efb8948e70f1bcc458c1126ecca",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-mgmt-arizeaiobservabilityeval-dotnet",
+   "skill_md_sha256": "511734ed1e019e27b301693309e426985f15ae71d1d14697c6eadbaf7416ddf9",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-mgmt-botservice-dotnet",
+   "skill_md_sha256": "63b889425dca9f3584ba88f509374ede0364ee48d71616c52902c44bc1882691",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-mgmt-botservice-py",
+   "skill_md_sha256": "39f0df196360a96e17b32f32481c696943e1176f19e8ec1f8de4942299db82c2",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-mgmt-fabric-dotnet",
+   "skill_md_sha256": "88fcd541f96a973d546da7f0d06db97df5cc9b8e1a99a4790458a6ef2abbf74d",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-mgmt-fabric-py",
+   "skill_md_sha256": "0f746e9585020361bef8893f523c07782e200840da2770f7bff85290e939954c",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-mgmt-mongodbatlas-dotnet",
+   "skill_md_sha256": "e5ba18cfeb3a559ed87db8927938c2f41dabd4349c35d15a352cf81d1d864fa2",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-mgmt-weightsandbiases-dotnet",
+   "skill_md_sha256": "f39181f45fd5882cc12cd513c22760f7c1d399ac4568d22e7bbf5e44311a89db",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-microsoft-playwright-testing-ts",
+   "skill_md_sha256": "0dc8c8b6b89db75fa1aa0890e777a7989960804dafd4aa4b02cc4ffa64476434",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-monitor-ingestion-java",
+   "skill_md_sha256": "edc52c6adc3d7503cfce4bee6fca0357f98f003b3555b4b2867daace43210f5f",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-monitor-ingestion-py",
+   "skill_md_sha256": "e9686a6ef133b735704d1f677fb926857a056b8b1bb80e085d495d9136c52eae",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-monitor-opentelemetry-exporter-java",
+   "skill_md_sha256": "2ecdd3db79950efc38de599e90887a41f34e9a670949b9be8e6708578dbad6df",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-monitor-opentelemetry-exporter-py",
+   "skill_md_sha256": "0442148cb6e845b4c682e1adf7e253fef2dab295a47a48da210d91970205178b",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-monitor-opentelemetry-py",
+   "skill_md_sha256": "5f3da3c631f76fe4a52a159c8eb055e54819eb6fd5269803b4106773a70f98fd",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-monitor-opentelemetry-ts",
+   "skill_md_sha256": "330aa4ea6110ffca30ef3a8e227d60fe6a3e44ee44b25560b1b5aade427dc476",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-monitor-query-java",
+   "skill_md_sha256": "924066d2c6056b8e528fc8b7654b91646c4c37717dd10a96e7545fe244733a06",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-monitor-query-py",
+   "skill_md_sha256": "02a36d349fa9ce1b194f032975ad82cd04d95598059f6d14902872162688edbd",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-postgres-ts",
+   "skill_md_sha256": "b2098d835acf3cf6cee62ae79044c0180aee037231ef0afa1589fed1fc9c4ab3",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 166,
+   "name": "azure-prepare",
+   "skill_md_sha256": "1386b3669dec7685bba305c121d925c97e325e99f31b842a61a8b0888cd49893",
+   "src_file_count": 166
+  },
+  {
+   "dest_file_count": 5,
+   "name": "azure-quotas",
+   "skill_md_sha256": "82ac42524b655f947bdd6bbd6b86a670145d296a3447555f510e37ea2d377733",
+   "src_file_count": 5
+  },
+  {
+   "dest_file_count": 13,
+   "name": "azure-reliability",
+   "skill_md_sha256": "a70f0a799c8f3cf805ada741e82af31a149b57cb1e2388d7805036492cdceb71",
+   "src_file_count": 13
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-resource-lookup",
+   "skill_md_sha256": "932029f4b71ec59213a538549d8a30b5bb9161479a6b2cd6d2cd6a1e9be224e1",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 4,
+   "name": "azure-resource-manager-cosmosdb-dotnet",
+   "skill_md_sha256": "d44c0e53406799c89d0bb75def5eb150b21447405aa8df6c5596e577678a7f3f",
+   "src_file_count": 4
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-resource-manager-durabletask-dotnet",
+   "skill_md_sha256": "9e993db6caaba2620cf6232aa350619634ad104e61473f28e640091d39d8675b",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-resource-manager-mysql-dotnet",
+   "skill_md_sha256": "b84da3a18d7e44d9598c9462a085638a7e0a8b4cfe020767ef844321960e346e",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-resource-manager-playwright-dotnet",
+   "skill_md_sha256": "019b205f338274a141a25801d9d4320a9d2e65e44f175a2012ede29d58c374d2",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-resource-manager-postgresql-dotnet",
+   "skill_md_sha256": "53303c564f27e2ccbcef3f8d35a8ac5d8f0cac18745ec2aba9bd91ba8c27200a",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-resource-manager-redis-dotnet",
+   "skill_md_sha256": "8d60556c55795f4ccaca1907e108e98d7469ff64bea8aaa62cb9b8a19615e024",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 4,
+   "name": "azure-resource-manager-sql-dotnet",
+   "skill_md_sha256": "95f952b72a93affd41483f7a44f1bb4043942794fc1d3ed070cde247e2cf1854",
+   "src_file_count": 4
+  },
+  {
+   "dest_file_count": 4,
+   "name": "azure-resource-visualizer",
+   "skill_md_sha256": "110c607c2626505931621c42f6cb21f2be9f35a2d35cf828b61f5562485ec8c4",
+   "src_file_count": 4
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-search-documents-dotnet",
+   "skill_md_sha256": "16933eb5a595834dfe70c40c0b60b20aac61e6ace1c68a741a61858ccd543cd9",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 6,
+   "name": "azure-search-documents-py",
+   "skill_md_sha256": "4a8d46e6e8def539b71987804fdc2d0946948e6e332c98ca831eeaea9e596401",
+   "src_file_count": 6
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-search-documents-ts",
+   "skill_md_sha256": "b6a0a3f657d9b31b7eb59363f9bc10b688f99b1de035f581bfd765d3edc8d654",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 4,
+   "name": "azure-search-nav",
+   "skill_md_sha256": "7e869e37173d7608320554e85a444aa337c3e66cc3b7145cd33caae67b5c0abd",
+   "src_file_count": 4
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-security-keyvault-keys-dotnet",
+   "skill_md_sha256": "68d52c6b0b786508071895979907eab932b92bfd55eee35ac30f018acafe23e5",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-security-keyvault-keys-java",
+   "skill_md_sha256": "ad00eabdfbfbf51ee4b58d53a5444e44be2725a6d4c2603d88de1c04816ea5b4",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-security-keyvault-secrets-java",
+   "skill_md_sha256": "2684f5cb2ee3ee30f225451c6d0d99245b82d95ca10bb8897d3902a0819ebf17",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-servicebus-dotnet",
+   "skill_md_sha256": "6a16e0ef96cb683daaf6787e488fc65fbfd69d9b220fdb1b4ef5ecee9d36e9ba",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 4,
+   "name": "azure-servicebus-py",
+   "skill_md_sha256": "6d1905fe12c4c84a3e4520ee6c03d21b205111b0c394c14e4a0d5bb322c94435",
+   "src_file_count": 4
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-servicebus-ts",
+   "skill_md_sha256": "7abee3d8459e716a5e0b3d46fccf2f1e0db7c128e843b2981f2dbe97eef1a60e",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-speech-to-text-rest-py",
+   "skill_md_sha256": "e19f62d6ccb67623f28c72715cab0b8ee8b378b9d2a2bcd0d848241c8b3af5df",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 14,
+   "name": "azure-storage",
+   "skill_md_sha256": "cf527b7c89b54194a9e2475dfaa25a454ef8f8417d7674b3a714d34368f613f9",
+   "src_file_count": 14
+  },
+  {
+   "dest_file_count": 2,
+   "name": "azure-storage-blob-java",
+   "skill_md_sha256": "677a18b27f976c62c8cc3276637319bbb581dc2860750941f7ba3b688e0f9f8a",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-storage-blob-py",
+   "skill_md_sha256": "036cde228f87b9e6aacbd3ec317bd504cb5639e04aec81f1b3ef631a9b240622",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-storage-blob-rust",
+   "skill_md_sha256": "6750e050df436fe23223dfe4cacaf9067f3d16ed10f6b9137453b0cb7bcd0b9b",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-storage-blob-ts",
+   "skill_md_sha256": "180a75a03963329bd2671651ab1b90ab7e21c1307e7f822a3f649d5bebf367d1",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-storage-file-datalake-py",
+   "skill_md_sha256": "a8a7321f17a1097d0c418cf1e57b3c8758f25e986fb4f35f8de408f6d8c43d95",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-storage-file-share-py",
+   "skill_md_sha256": "428aed569ce9865e7629c565eff62cedbcdb1155533603ed9aa75f888d8c8730",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-storage-file-share-ts",
+   "skill_md_sha256": "9a0e4d4a1940c40420d292b311bf23c62e7b855506459984382d9dfcae3f140f",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 3,
+   "name": "azure-storage-queue-py",
+   "skill_md_sha256": "7a348472e13aaafa5d631b39dc9198d5b90123ea00b4cac4d359cbcaf886bc45",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-storage-queue-rust",
+   "skill_md_sha256": "75f05006d817cfd262462fda75d0e0a4495d90665cbf79e37f83fe7d96a68c3d",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-storage-queue-ts",
+   "skill_md_sha256": "9b8fd8572cc134d45d4a7efdaca82a9628a26dd1bc4f2b51935b79fc9baa27c3",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 8,
+   "name": "azure-support",
+   "skill_md_sha256": "006c6b549972a52e052331c4f071ce9bd1686bca60f8236f095e04e914e63e81",
+   "src_file_count": 8
+  },
+  {
+   "dest_file_count": 50,
+   "name": "azure-upgrade",
+   "skill_md_sha256": "58ed42a87e5b5aee1cc07f970f05da8fd860037f8a0201ce7e68a88fbee79063",
+   "src_file_count": 50
+  },
+  {
+   "dest_file_count": 27,
+   "name": "azure-validate",
+   "skill_md_sha256": "83964928d33e8d938e5150020f804b06ab6c4e2ed7bdbe3e4db9b4038bcd3023",
+   "src_file_count": 27
+  },
+  {
+   "dest_file_count": 1,
+   "name": "azure-web-pubsub-ts",
+   "skill_md_sha256": "e422b13b05cb0b17c35c49d75f307127dbe1cc65735f07556d46daee82f0bdc5",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 8,
+   "name": "cloud-solution-architect",
+   "skill_md_sha256": "6087d00943083bd26c5b025597a8e56c034b6c6263b0a4c0fcfa23722a1461db",
+   "src_file_count": 8
+  },
+  {
+   "dest_file_count": 25,
+   "name": "connect-observability",
+   "skill_md_sha256": "2a6dea0344385bad0847762aa7bea2a4099a1201b945384c6de33eb37212f3ce",
+   "src_file_count": 25
+  },
+  {
+   "dest_file_count": 1,
+   "name": "continual-learning",
+   "skill_md_sha256": "c918bfc5a79fb08641f1a6ccb7529685b5ec438453edf96e96b4290871602a40",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "copilot-sdk",
+   "skill_md_sha256": "9bec8025d0ccf14b3c2f66754966781ba42d08a57b86b103bb9ef98d9f05c58b",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 13,
+   "name": "cost-analysis",
+   "skill_md_sha256": "800136a20b458fc322b03149237944465b1dfb1175f7f4dae2cdfec77ef4fab2",
+   "src_file_count": 13
+  },
+  {
+   "dest_file_count": 8,
+   "name": "cost-estimation",
+   "skill_md_sha256": "17f6d77d27ede847ce910183a232d4fdcd999a7501d9a5a13391e51a91231f16",
+   "src_file_count": 8
+  },
+  {
+   "dest_file_count": 5,
+   "name": "cost-governance",
+   "skill_md_sha256": "4241add12fefc5e51afc1a925426dd5f7d3494e642753fedb03273a3f2fcd30a",
+   "src_file_count": 5
+  },
+  {
+   "dest_file_count": 9,
+   "name": "cost-optimization",
+   "skill_md_sha256": "daa95985eb65fade1c5bfd4de8280c864da06f56d9ce7633e032c1e7ae3717b5",
+   "src_file_count": 9
+  },
+  {
+   "dest_file_count": 7,
+   "name": "debugview",
+   "skill_md_sha256": "4694de74b7a67f15c59ea9a6af7d916920380b7ab54b201f6e37ab24e04ca12d",
+   "src_file_count": 7
+  },
+  {
+   "dest_file_count": 14,
+   "name": "declarative-agent-developer",
+   "skill_md_sha256": "13d2af8dd44cca049c8ebf8a8880cca304fc3dc419c926ef146dba35b14df412",
+   "src_file_count": 14
+  },
+  {
+   "dest_file_count": 4,
+   "name": "discover-azure-skills",
+   "skill_md_sha256": "830fc757ce19bd9d71a879ebe1afd83cd393c2175cf35108826bf4a365c3a4d0",
+   "src_file_count": 4
+  },
+  {
+   "dest_file_count": 7,
+   "name": "entra-agent-id",
+   "skill_md_sha256": "ae56d3b42323dd25ed5ab7988fad3810487d3fbadfcb348b086182305d4e0784",
+   "src_file_count": 7
+  },
+  {
+   "dest_file_count": 17,
+   "name": "entra-app-registration",
+   "skill_md_sha256": "8f8e7b7429b04c3150c7393997d6ccd433defd497ad22a7e43979cc43e309c32",
+   "src_file_count": 17
+  },
+  {
+   "dest_file_count": 3,
+   "name": "fastapi-router-py",
+   "skill_md_sha256": "a8c5911b2c67af768af99d0a1972e16c364ddd8194506d574ae90f375dca6bdf",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 74,
+   "name": "foundry-iq",
+   "skill_md_sha256": "5a536ee63d11e23ba001e171d6235d812632ee7dc78e1c739aed9cc2df724d3c",
+   "src_file_count": 74
+  },
+  {
+   "dest_file_count": 5,
+   "name": "frontend-design-review",
+   "skill_md_sha256": "639b68cdc6f9b4cdd66a111851555afee2eb82d4de37bf9cbad3be845bb00c2d",
+   "src_file_count": 5
+  },
+  {
+   "dest_file_count": 10,
+   "name": "frontend-ui-dark-ts",
+   "skill_md_sha256": "ae89e5f7592c2ec2c279bac49b85c0eac2c269eb6331a45a33eea185a46e172b",
+   "src_file_count": 10
+  },
+  {
+   "dest_file_count": 1,
+   "name": "github-issue-creator",
+   "skill_md_sha256": "b6515408456d0eccf77ebd8418aec34f3f0ccdf25919a9486da24a8d0f029da8",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "install-atk",
+   "skill_md_sha256": "86498df46a34070e105af3f9283cb3a51f6c4c5cb489bceb092a2566efbbb527",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 5,
+   "name": "kql",
+   "skill_md_sha256": "ffc1f17ed69d34dd5e8130cf1fc4adf9f3ea27410e8aa90f0cc1e5385f315ce2",
+   "src_file_count": 5
+  },
+  {
+   "dest_file_count": 17,
+   "name": "m365-agent-evaluator",
+   "skill_md_sha256": "5a1da9a62088eb7518937e1cba1d66e5a644083d82a22aa51f242f5915ca21ee",
+   "src_file_count": 17
+  },
+  {
+   "dest_file_count": 1,
+   "name": "m365-agents-dotnet",
+   "skill_md_sha256": "1f29376692b66b1bfc1f3d7074457eb7c4f3606ae9e32f56c2aba600bca8503b",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "m365-agents-py",
+   "skill_md_sha256": "cd3b4a536bab82b795960a3ba728bf74345729a6cb278a50913639d5d77609a0",
+   "src_file_count": 2
+  },
+  {
+   "dest_file_count": 1,
+   "name": "m365-agents-ts",
+   "skill_md_sha256": "6e4d92ab2e19baa8136419195394789218c2a9157ddd87100cf352870b379bdc",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 10,
+   "name": "mcp-builder",
+   "skill_md_sha256": "621e771c22224140752ddf933923467b2d1148580194ad59d3f1f21f9f27bdc9",
+   "src_file_count": 10
+  },
+  {
+   "dest_file_count": 1,
+   "name": "microsoft-azure-webjobs-extensions-authentication-events-dotnet",
+   "skill_md_sha256": "b14e4f567c11c8c2a9d06baefc9095ab1cf7ec8e0f5851f271d77d4491ca86e4",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "microsoft-docs",
+   "skill_md_sha256": "23d6c309124c4dd7f96ef7166a1998814b4eaeca7e3d654bdac2feacde7e16d1",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 232,
+   "name": "microsoft-foundry",
+   "skill_md_sha256": "981cc2b98d56e93715516208fc3a2ffe4ac3a3a61466c05f90d3bb9a3e8c28bc",
+   "src_file_count": 232
+  },
+  {
+   "dest_file_count": 4,
+   "name": "podcast-generation",
+   "skill_md_sha256": "5719cfda0fd19819d52702426992551224060ce1cb4618ed8356785b6bb010fc",
+   "src_file_count": 4
+  },
+  {
+   "dest_file_count": 3,
+   "name": "pydantic-models-py",
+   "skill_md_sha256": "a0d914a4de405961e793895e027c43f34ef9306dc544de14ed5d17570c01a315",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 3,
+   "name": "react-flow-node-ts",
+   "skill_md_sha256": "f0a4f37df3e8e7ed9645e947c08470fd78483f18b9587ae8cd20720022110781",
+   "src_file_count": 3
+  },
+  {
+   "dest_file_count": 148,
+   "name": "teams-app-developer",
+   "skill_md_sha256": "0577a016f73f918981667f7d773035d04e7b21baa2423894f87771fb8e608b4b",
+   "src_file_count": 148
+  },
+  {
+   "dest_file_count": 24,
+   "name": "troubleshoot-observability",
+   "skill_md_sha256": "1ff20590304700c1e9359a76aa7a48d18ec25ee1a654c3dd7fb70a5d29e6bccb",
+   "src_file_count": 24
+  },
+  {
+   "dest_file_count": 7,
+   "name": "ui-widget-developer",
+   "skill_md_sha256": "b24d0babae9e85054d30765abca0043a2c310ba7dc980d1da258c39b87f8cd12",
+   "src_file_count": 7
+  },
+  {
+   "dest_file_count": 23,
+   "name": "verify-observability-fix",
+   "skill_md_sha256": "ca714227913c2c128c62118574c1d93a4a00d638d23fe5f9481a024fd89eb71f",
+   "src_file_count": 23
+  },
+  {
+   "dest_file_count": 1,
+   "name": "wiki-ado-convert",
+   "skill_md_sha256": "afb330d4d5b43c470e83693ef73caee21f99c149dd5011f8543c424a751cebc3",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "wiki-agents-md",
+   "skill_md_sha256": "0345a27f116f3217e121f0ff110f8e92ac9f9c72b1fd7b3e8c61639550db3e63",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "wiki-architect",
+   "skill_md_sha256": "e439354d8a650cf147ef008222b80e28414c1e295381616639890f901a653226",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "wiki-changelog",
+   "skill_md_sha256": "c2c5da0e585855d44f831859a163ef1fa931df56ec3fb9d6d86ff6929f0a4e9a",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "wiki-llms-txt",
+   "skill_md_sha256": "62f14490deb8e0713eca06ab576f6fe45d081f1cbb9452a45389a9540f39ab69",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "wiki-onboarding",
+   "skill_md_sha256": "5dde78db7c75f3265025c1410818d25abbed7a0bb3b5fa33c2c25ae0fbe7df50",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "wiki-page-writer",
+   "skill_md_sha256": "f1270ea4123116e846bf2dc7a53a9e396ed43d694cdb7be22b9a35da9a40feb6",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "wiki-qa",
+   "skill_md_sha256": "e509864c9561b98dc3f6e9d8bf80824f07a1fe78978dea9ed849959c34b6f7b4",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "wiki-researcher",
+   "skill_md_sha256": "3793d737ccb3e2c24d2de919f19ef59c35cc73598be8fdc8eb69693820ae29b5",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 1,
+   "name": "wiki-vitepress",
+   "skill_md_sha256": "00d9f1678f604787f86026d26a5ebdec4573880e9e4ef44853820788584bbb36",
+   "src_file_count": 1
+  },
+  {
+   "dest_file_count": 2,
+   "name": "zustand-store-ts",
+   "skill_md_sha256": "dd69536e2f18a09eac999d036f963dbbf6874f44fe4ac73a6df89170de4a542b",
+   "src_file_count": 2
+  }
+ ],
  "nested_not_promoted": [
   "azure-kubernetes-app-deploy",
   "azure-kubernetes-automatic-readiness",
@@ -11,213 +1242,7 @@
   "preset",
   "slack-to-teams"
  ],
- "skipped_already_installed": [
-  "agent-framework-azure-ai-py",
-  "airunway-aks-setup",
-  "aks-cost-optimization",
-  "aks-gpu-inference",
-  "aks-known-issues",
-  "aks-network-capture",
-  "aks-troubleshooting",
-  "appinsights-instrumentation",
-  "applicationinsights-web-ts",
-  "assess-observability-health",
-  "azure-advisor",
-  "azure-advisor-actionability",
-  "azure-advisor-cost-optimization",
-  "azure-ai",
-  "azure-ai-agents-persistent-dotnet",
-  "azure-ai-agents-persistent-java",
-  "azure-ai-anomalydetector-java",
-  "azure-ai-contentsafety-java",
-  "azure-ai-contentsafety-py",
-  "azure-ai-contentsafety-ts",
-  "azure-ai-contentunderstanding-py",
-  "azure-ai-document-intelligence-dotnet",
-  "azure-ai-document-intelligence-ts",
-  "azure-ai-formrecognizer-java",
-  "azure-ai-language-conversations-py",
-  "azure-ai-ml-py",
-  "azure-ai-openai-dotnet",
-  "azure-ai-projects-dotnet",
-  "azure-ai-projects-java",
-  "azure-ai-projects-py",
-  "azure-ai-projects-ts",
-  "azure-ai-textanalytics-py",
-  "azure-ai-transcription-py",
-  "azure-ai-translation-document-py",
-  "azure-ai-translation-text-py",
-  "azure-ai-translation-ts",
-  "azure-ai-vision-imageanalysis-java",
-  "azure-ai-vision-imageanalysis-py",
-  "azure-ai-voicelive-dotnet",
-  "azure-ai-voicelive-java",
-  "azure-ai-voicelive-py",
-  "azure-ai-voicelive-ts",
-  "azure-aigateway",
-  "azure-app-onboard",
-  "azure-app-onboard-prereq",
-  "azure-appconfiguration-java",
-  "azure-appconfiguration-py",
-  "azure-appconfiguration-ts",
-  "azure-appservice-deploy",
-  "azure-cloud-migrate",
-  "azure-communication-callautomation-java",
-  "azure-communication-callingserver-java",
-  "azure-communication-chat-java",
-  "azure-communication-common-java",
-  "azure-communication-sms-java",
-  "azure-compliance",
-  "azure-compute",
-  "azure-compute-batch-java",
-  "azure-containerregistry-py",
-  "azure-cosmos-db-py",
-  "azure-cosmos-java",
-  "azure-cosmos-py",
-  "azure-cosmos-rust",
-  "azure-cosmos-ts",
-  "azure-data-tables-java",
-  "azure-data-tables-py",
-  "azure-deploy",
-  "azure-diagnostics",
-  "azure-enterprise-infra-planner",
-  "azure-eventgrid-dotnet",
-  "azure-eventgrid-java",
-  "azure-eventgrid-py",
-  "azure-eventhub-dotnet",
-  "azure-eventhub-java",
-  "azure-eventhub-py",
-  "azure-eventhub-rust",
-  "azure-eventhub-ts",
-  "azure-identity-dotnet",
-  "azure-identity-java",
-  "azure-identity-py",
-  "azure-identity-rust",
-  "azure-identity-ts",
-  "azure-keyvault-certificates-rust",
-  "azure-keyvault-keys-rust",
-  "azure-keyvault-keys-ts",
-  "azure-keyvault-py",
-  "azure-keyvault-secrets-rust",
-  "azure-keyvault-secrets-ts",
-  "azure-kubernetes",
-  "azure-kusto",
-  "azure-kusto-graph",
-  "azure-kusto-irql",
-  "azure-kusto-irql-graph",
-  "azure-local",
-  "azure-local-multi-rack",
-  "azure-maps-search-dotnet",
-  "azure-messaging",
-  "azure-messaging-webpubsub-java",
-  "azure-messaging-webpubsubservice-py",
-  "azure-mgmt-apicenter-dotnet",
-  "azure-mgmt-apicenter-py",
-  "azure-mgmt-apimanagement-dotnet",
-  "azure-mgmt-apimanagement-py",
-  "azure-mgmt-applicationinsights-dotnet",
-  "azure-mgmt-arizeaiobservabilityeval-dotnet",
-  "azure-mgmt-botservice-dotnet",
-  "azure-mgmt-botservice-py",
-  "azure-mgmt-fabric-dotnet",
-  "azure-mgmt-fabric-py",
-  "azure-mgmt-mongodbatlas-dotnet",
-  "azure-mgmt-weightsandbiases-dotnet",
-  "azure-microsoft-playwright-testing-ts",
-  "azure-monitor-ingestion-java",
-  "azure-monitor-ingestion-py",
-  "azure-monitor-opentelemetry-exporter-java",
-  "azure-monitor-opentelemetry-exporter-py",
-  "azure-monitor-opentelemetry-py",
-  "azure-monitor-opentelemetry-ts",
-  "azure-monitor-query-java",
-  "azure-monitor-query-py",
-  "azure-postgres-ts",
-  "azure-prepare",
-  "azure-quotas",
-  "azure-reliability",
-  "azure-resource-lookup",
-  "azure-resource-manager-cosmosdb-dotnet",
-  "azure-resource-manager-durabletask-dotnet",
-  "azure-resource-manager-mysql-dotnet",
-  "azure-resource-manager-playwright-dotnet",
-  "azure-resource-manager-postgresql-dotnet",
-  "azure-resource-manager-redis-dotnet",
-  "azure-resource-manager-sql-dotnet",
-  "azure-resource-visualizer",
-  "azure-search-documents-dotnet",
-  "azure-search-documents-py",
-  "azure-search-documents-ts",
-  "azure-search-nav",
-  "azure-security-keyvault-keys-dotnet",
-  "azure-security-keyvault-keys-java",
-  "azure-security-keyvault-secrets-java",
-  "azure-servicebus-dotnet",
-  "azure-servicebus-py",
-  "azure-servicebus-ts",
-  "azure-speech-to-text-rest-py",
-  "azure-storage",
-  "azure-storage-blob-java",
-  "azure-storage-blob-py",
-  "azure-storage-blob-rust",
-  "azure-storage-blob-ts",
-  "azure-storage-file-datalake-py",
-  "azure-storage-file-share-py",
-  "azure-storage-file-share-ts",
-  "azure-storage-queue-py",
-  "azure-storage-queue-rust",
-  "azure-storage-queue-ts",
-  "azure-support",
-  "azure-upgrade",
-  "azure-validate",
-  "azure-web-pubsub-ts",
-  "cloud-solution-architect",
-  "connect-observability",
-  "continual-learning",
-  "copilot-sdk",
-  "cost-analysis",
-  "cost-estimation",
-  "cost-governance",
-  "cost-optimization",
-  "debugview",
-  "declarative-agent-developer",
-  "discover-azure-skills",
-  "entra-agent-id",
-  "entra-app-registration",
-  "fastapi-router-py",
-  "foundry-iq",
-  "frontend-design-review",
-  "frontend-ui-dark-ts",
-  "github-issue-creator",
-  "install-atk",
-  "kql",
-  "m365-agent-evaluator",
-  "m365-agents-dotnet",
-  "m365-agents-py",
-  "m365-agents-ts",
-  "mcp-builder",
-  "microsoft-azure-webjobs-extensions-authentication-events-dotnet",
-  "microsoft-docs",
-  "microsoft-foundry",
-  "podcast-generation",
-  "pydantic-models-py",
-  "react-flow-node-ts",
-  "teams-app-developer",
-  "troubleshoot-observability",
-  "ui-widget-developer",
-  "verify-observability-fix",
-  "wiki-ado-convert",
-  "wiki-agents-md",
-  "wiki-architect",
-  "wiki-changelog",
-  "wiki-llms-txt",
-  "wiki-onboarding",
-  "wiki-page-writer",
-  "wiki-qa",
-  "wiki-researcher",
-  "wiki-vitepress",
-  "zustand-store-ts"
- ],
+ "skipped_already_installed": [],
  "skipped_collision": [
   "skill-creator"
  ],

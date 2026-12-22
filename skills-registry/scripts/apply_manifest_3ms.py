@@ -18,9 +18,13 @@ import sys
 
 import yaml
 
-REGISTRY_DIR = "/mnt/Storage/AI/Hermes/workspace/skills-registry"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _portable
+
+REGISTRY_DIR = _portable.registry_dir()
 MANIFEST = os.path.join(REGISTRY_DIR, "manifest.yaml")
 REPORT = os.path.join(REGISTRY_DIR, "ms-install-report-3ms.json")
+MS_LOCAL_PATH = os.path.join(_portable.home(), ".codex", "vendor_imports", "skills-microsoft")
 VENDOR_COMMIT_SHORT = "a50fc3f"
 VENDOR_COMMIT = "a50fc3f32c922763fef923d8ce4623fd5badbf73"
 LICENSE_SHA256 = "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb"
@@ -41,7 +45,7 @@ SOURCE_BLOCK = """\
   microsoft_skills:
     repo: https://github.com/microsoft/skills.git
     commit: {commit}
-    local_path: /home/proteu5/.codex/vendor_imports/skills-microsoft
+    local_path: {local_path}
     license: MIT (repo LICENSE sha256 {lic})
     note: >-
       216 SKILL.md files / 214 unique names; 205 installed as disabled.
@@ -103,7 +107,8 @@ def main():
         ms_block.extend(ms_entry(e))
     ms_block.append("")
 
-    src_block = SOURCE_BLOCK.format(commit=VENDOR_COMMIT, lic=LICENSE_SHA256).split("\n")
+    src_block = SOURCE_BLOCK.format(commit=VENDOR_COMMIT, lic=LICENSE_SHA256,
+                                    local_path=MS_LOCAL_PATH).split("\n")
     header = [h for h in HEADER_NEW.format(pre=pre_entries + 205, dirs=247).split("\n") if h != ""]
 
     out = []

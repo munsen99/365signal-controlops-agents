@@ -33,17 +33,29 @@ import os
 import shutil
 import sys
 
-HOME = os.path.expanduser("~")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _portable
+
+HOME = _portable.home()
 CLINE_SKILLS_DIR = os.path.join(HOME, ".agents", "skills")
 CODEX_SYSTEM = os.path.join(HOME, ".codex", "skills", ".system")
 CODEX_CURATED = os.path.join(HOME, ".codex", "vendor_imports", "skills", "skills", ".curated")
-CANONICAL_RD = "/mnt/Storage/AI/Hermes/workspace/365signal-research/skills/research/research-discovery/SKILL.md"
-CANONICAL_RD_DRIVER = "/mnt/Storage/AI/Hermes/workspace/365signal-research/tools/research_catalogue.py"
+CODEX_VENDOR_CLONE = os.path.join(HOME, ".codex", "vendor_imports", "skills")
+# research-discovery's canonical source lives in the Linux/Hermes
+# 365signal-research workspace only. Deployment scope: on Windows the skill is
+# SKIPPED — PLATFORM EXCLUDED (reported, never a failure); on Linux behaviour
+# is unchanged (canonical paths resolve as before).
+if _portable.IS_WINDOWS:
+    CANONICAL_RD = None
+    CANONICAL_RD_DRIVER = None
+else:
+    CANONICAL_RD = "/mnt/Storage/AI/Hermes/workspace/365signal-research/skills/research/research-discovery/SKILL.md"
+    CANONICAL_RD_DRIVER = "/mnt/Storage/AI/Hermes/workspace/365signal-research/tools/research_catalogue.py"
 
 # Version pins (verified 2026-12-22):
 #   curated tree  = github.com/openai/skills @ 49f948faa9258a0c61caceaf225e179651397431
 #   system tree   = codex-cli 0.177.1 (~/.codex/skills/.system)
-VENDOR_COMMIT = "49f948faa9258a0c61caceaf225e179651397431"
+VENDOR_COMMIT = _portable.VENDOR_COMMIT
 CODEX_CLI_VERSION = "0.177.1"
 
 # name -> (source SKILL.md path or dir, expected SKILL.md sha256, mode)
@@ -107,6 +119,12 @@ REGISTRY_2D = {
     "yeet": (os.path.join(CODEX_CURATED, "yeet"), "4829d4909081e1abf91507fb581e6f566ce7064001892414f32191895b08a595", "copy"),
 }
 REGISTRY.update(REGISTRY_2D)
+
+# Deployment scope: research-discovery is Linux/Hermes-only (its canonical
+# source does not exist on Windows). On Windows it is SKIPPED — PLATFORM
+# EXCLUDED; on Linux the entry above stays registered exactly as before.
+if _portable.IS_WINDOWS:
+    REGISTRY.pop("research-discovery", None)
 
 # Skills that must never be created/modified by this script (existing Cline skills).
 PROTECTED = {"cline-sdk", "math-olympiad", "building-pydantic-ai-agents"}
@@ -181,22 +199,40 @@ def sha256_file(path):
 
 
 def check_source_pins():
-    """Abort if any pinned source drifted (version-pinning guard)."""
+    """Abort if any pinned source drifted (version-pinning guard).
+
+    Hash comparison is CRLF-normalised (see _portable): the pins are canonical
+    LF hashes computed on Linux; with core.autocrlf=true a Windows checkout
+    materialises CRLF working-tree bytes. Normalising undoes the platform's own
+    translation — expected hashes are never regenerated, so integrity checking
+    is preserved exactly (any real content drift still fails).
+    """
     failures = []
     for name, (src, expected, mode) in REGISTRY.items():
+        if _portable.is_platform_excluded(name):
+            continue  # not in deployment scope on this platform
         skill_md = os.path.join(src, "SKILL.md") if mode == "copy" else src
         if not os.path.isfile(skill_md):
             failures.append(f"{name}: source missing: {skill_md}")
             continue
-        actual = sha256_file(skill_md)
+        actual = _portable.sha256_file_lf(skill_md)
         if actual != expected:
             failures.append(f"{name}: SKILL.md hash drift\n  expected {expected}\n  actual   {actual}")
+    # vendor clone must sit exactly on the pinned commit (strong provenance check)
+    head = _portable.git_head(CODEX_VENDOR_CLONE)
+    if head is None:
+        print("WARNING: could not read vendor clone HEAD (git unavailable?) — "
+              "relying on SKILL.md hash pins only", file=sys.stderr)
+    elif head != VENDOR_COMMIT:
+        failures.append(f"vendor clone HEAD drift: expected {VENDOR_COMMIT}, got {head}")
     if failures:
         print("SOURCE PIN FAILURE — refusing to install:", file=sys.stderr)
         for f in failures:
             print("  " + f, file=sys.stderr)
         sys.exit(1)
-    print(f"source pins OK ({len(REGISTRY)} skills; vendor {VENDOR_COMMIT[:7]}, codex-cli {CODEX_CLI_VERSION})")
+    excluded = [n for n in _portable.PLATFORM_EXCLUDED if _portable.is_platform_excluded(n)]
+    note = f" (SKIPPED — PLATFORM EXCLUDED: {', '.join(excluded)})" if excluded else ""
+    print(f"source pins OK ({len(REGISTRY)} skills; vendor {VENDOR_COMMIT[:7]}, codex-cli {CODEX_CLI_VERSION}){note}")
 
 
 def inject_disabled_frontmatter(text):
@@ -233,12 +269,14 @@ def install_copy(name, src_dir, dest_dir):
             if "disabled: true" not in f.read():
                 raise RuntimeError(f"collision: {dest_dir} is installed but not disabled — inspect manually")
         return "skipped (already installed, disabled)"
-    shutil.copytree(src_dir, dest_dir, symlinks=True)
+    # symlinks=False (dereference): Windows symlink creation requires elevated
+    # privileges/developer mode; sources are real directories, so dereferencing
+    # yields identical installed content on every platform.
+    shutil.copytree(src_dir, dest_dir, symlinks=False)
     skill_md = os.path.join(dest_dir, "SKILL.md")
     with open(skill_md, "r", encoding="utf-8") as f:
         text = f.read()
-    with open(skill_md, "w", encoding="utf-8") as f:
-        f.write(inject_disabled_frontmatter(text))
+    _portable.write_text_lf(skill_md, inject_disabled_frontmatter(text))
     notes = ADAPT_NOTES.get(name)
     if notes:
         with open(os.path.join(dest_dir, "ADAPTER-NOTES.md"), "w", encoding="utf-8") as f:
@@ -329,6 +367,9 @@ def install_adapter(name, canonical_path, dest_dir):
 
 def install():
     check_source_pins()
+    for name in ("research-discovery",):
+        if _portable.is_platform_excluded(name) and name not in REGISTRY:
+            _portable.skip_report(name)
     os.makedirs(CLINE_SKILLS_DIR, exist_ok=True)
     present = set(os.listdir(CLINE_SKILLS_DIR))
     for name in sorted(PROTECTED):
@@ -350,6 +391,9 @@ def install():
 def verify():
     """Validate installed state: frontmatter parses, disabled==true, sources intact."""
     import yaml
+    for name in ("research-discovery",):
+        if _portable.is_platform_excluded(name) and name not in REGISTRY:
+            _portable.skip_report(name)
     ok = True
     for name, (src, expected, mode) in sorted(REGISTRY.items()):
         skill_md = os.path.join(CLINE_SKILLS_DIR, name, "SKILL.md")
@@ -381,7 +425,7 @@ def verify():
             print(f"OK   {name}: installed, disabled:true, frontmatter valid")
         if mode == "copy":
             src_skill = os.path.join(src, "SKILL.md")
-            if sha256_file(src_skill) != expected:
+            if _portable.sha256_file_lf(src_skill) != expected:
                 print(f"FAIL {name}: source SKILL.md drift", file=sys.stderr)
                 ok = False
     for name in sorted(PROTECTED):

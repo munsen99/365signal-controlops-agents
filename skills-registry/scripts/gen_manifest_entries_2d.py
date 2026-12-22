@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """Phase 2D: generate the 35-skill YAML block for manifest.yaml from
-inventory-2d.json. Writes /tmp/manifest-2d-block.yaml."""
-import json, os, sys
+inventory-2d.json. Writes <tmpdir>/manifest-2d-block.yaml."""
+import json, os, sys, tempfile
 
-REG = "/mnt/Storage/AI/Hermes/workspace/skills-registry"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _portable
+
+REG = _portable.registry_dir()
 DEFER = {"migrate-to-codex", "openai-docs", "playwright-interactive", "hatch-pet",
          "create-statusline", "match-settings-to-the-task", "skill-installer"}
 ALREADY = {"pdf", "review-agent", "skill-creator", "research-discovery"}
@@ -62,6 +65,6 @@ def entry_yaml(r, priority=7, targets="[cline]"):
 
 out = ["# --- Phase 2D batch (35 skills, generated from inventory-2d.json 2026-12-22) ---"]
 out += [entry_yaml(r) for r in sorted(rows, key=lambda r: r["name"])]
-open("/tmp/manifest-2d-block.yaml", "w").write("\n".join(out) + "\n")
-json.dump(sorted(by_name), open("/tmp/manifest-2d-names.json", "w"))
+open(os.path.join(tempfile.gettempdir(), "manifest-2d-block.yaml"), "w").write("\n".join(out) + "\n")
+json.dump(sorted(by_name), open(os.path.join(tempfile.gettempdir(), "manifest-2d-names.json"), "w"))
 print("generated 35 entries; security-* present:", sorted(n for n in by_name if n.startswith("security")))

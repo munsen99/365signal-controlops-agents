@@ -8,11 +8,14 @@
 - Rewrites the deferred section.
 Validates the result with yaml.safe_load.
 """
-import json, re, sys, os
+import json, os, re, sys, tempfile
 
-REG = "/mnt/Storage/AI/Hermes/workspace/skills-registry"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _portable
+
+REG = _portable.registry_dir()
 MAN = os.path.join(REG, "manifest.yaml")
-BLOCK = open("/tmp/manifest-2d-block.yaml").read().rstrip("\n")
+BLOCK = open(os.path.join(tempfile.gettempdir(), "manifest-2d-block.yaml")).read().rstrip("\n")
 SECURITY = {"security-threat-model", "security-best-practices", "security-ownership-map"}
 
 text = open(MAN).read()
@@ -81,7 +84,7 @@ import yaml
 m = yaml.safe_load(open(MAN))
 names = [s["name"] for s in m["skills"]]
 print("manifest skills entries:", len(names))
-expected = set(json.load(open("/tmp/manifest-2d-names.json")))
+expected = set(json.load(open(os.path.join(tempfile.gettempdir(), "manifest-2d-names.json"))))
 print("missing from manifest:", sorted(expected - set(names)))
 dupes = sorted({n for n in names if names.count(n) > 1})
 print("duplicate entries:", dupes)

@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Fill the # PHASE2D_ENTRIES marker in register_codex_skills.py with the
 version-pinned catalogue entries generated from inventory-2d.json."""
-import json, re, sys
+import json, os, re, sys
 
-INV = "/mnt/Storage/AI/Hermes/workspace/skills-registry/inventory-2d.json"
-TARGET = "/mnt/Storage/AI/Hermes/workspace/skills-registry/scripts/register_codex_skills.py"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _portable
+
+REG = _portable.registry_dir()
+INV = os.path.join(REG, "inventory-2d.json")
+TARGET = os.path.join(REG, "scripts", "register_codex_skills.py")
 
 DEFER = {"migrate-to-codex", "openai-docs", "playwright-interactive", "hatch-pet",
          "create-statusline", "match-settings-to-the-task", "skill-installer"}
