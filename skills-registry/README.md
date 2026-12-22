@@ -11,13 +11,19 @@ Version-controlled capability registry for synchronising skills across
   classifications, dependencies, execution limits.
 - `scripts/validate_registry.py` — re-validates frontmatter of every registered
   skill and checks pinned source hashes.
-- `scripts/register_codex_skills.py` — Phase 2C: reproducible Codex→Cline
-  registration (install / --verify / --rollback). Additive-only, disabled-first,
-  version-pinned; never touches existing Cline skills or `.skill-lock.json`.
+- `scripts/register_codex_skills.py` — Phase 2D: reproducible Codex→Cline
+  registration (install / --verify / --rollback). Additive-only, idempotent,
+  disabled-first, version-pinned; never touches existing Cline skills or
+  `.skill-lock.json`.
 - `scripts/set_skill_state.py` — sets Hermes skill enable/disable state through
   the dashboard's own write path (`config_write_scope` → `load_config` →
   `save_disabled_skills` → `save_config`). Run inside the hermes container.
 - `VALIDATION-REPORT-2C.md` — Phase 2C installed/discoverable/disabled validation.
+- `VALIDATION-REPORT-2D.md` — Phase 2D full-catalogue install validation.
+- `inventory-2d.json` — Phase 2D inventory of all 46 Codex-tree skills (frontmatter,
+  license presence, sha256 pins, dependency tokens).
+- `pre-install-snapshot-2d.json` — sha256 snapshot of `~/.agents` before Phase 2D
+  install (additive-only proof input).
 
 ## Phase 2C — Cline registration (2026-12-22)
 
@@ -61,6 +67,49 @@ Toggle individually in the Cline Skills panel. Before enabling `pdf`, install
 its runtime deps on the host: `pip install reportlab pdfplumber pypdf`
 (poppler-utils already present). Disabled skills are excluded from the agent's
 skill list and cannot be auto-activated.
+
+## Phase 2D — Full compatible catalogue into Cline (2026-12-22)
+
+All 35 remaining compatible skills from the pinned sources are installed into
+`~/.agents/skills/`, each **installed-but-disabled** and individually
+toggleable in the Cline Skills panel. Managed total: **39** (4 from Phase 2C
++ 35 new). Every skill is independently toggleable; disabling one never affects
+the others (Cline's toggle writes only that skill's `disabled: true` frontmatter
+key).
+
+Deferred (7, hard Codex-runtime assumptions): `migrate-to-codex`, `openai-docs`
+(both trees), `playwright-interactive` (requires the Codex `js_repl` feature),
+`hatch-pet`, `create-statusline`, `match-settings-to-the-task`,
+`skill-installer`. The latter two also ship no license file.
+
+### Verified facts
+
+- **No upstream drift:** the local curated tree is byte-identical to upstream
+  pinned commit `49f948f` (739 files compared via `git hash-object`;
+  0 mismatches, 0 missing). The upstream repo README declares deprecation in
+  favour of `openai/plugins` — report only; the pinned commit remains the
+  source of record.
+- **Inventory audit:** 46 Codex-tree skills (`inventory-2d.json`); 0 invalid
+  frontmatter; 3 skills lack a license file (2 of them deferred anyway).
+- **Idempotency:** re-running the registration script reports every managed
+  skill as `skipped (already installed, disabled)`; `--verify` passes.
+- **Additive-only proof** (`scripts/check_additive_2d.py`): all 56 files of
+  the pre-install snapshot are byte-identical afterwards; `.skill-lock.json`
+  unchanged; 707 files added, 0 modified/deleted; 42 skill dirs total.
+- **Adapter notes:** 9 skills carrying Codex-runtime references ship an
+  `ADAPTER-NOTES.md` in their installed dir (jupyter-notebook, playwright,
+  speech, transcribe, imagegen, linear, define-goal, cli-creator, winui-app).
+- **Dependency readiness** is recorded per entry in `manifest.yaml` (MCP
+  servers, OPENAI_API_KEY, Playwright browsers, vendor CLI auth are user
+  actions — not provisioned by this phase).
+
+### Installation
+
+```
+python3 scripts/register_codex_skills.py            # install (additive-only, idempotent)
+python3 scripts/register_codex_skills.py --verify   # validate state
+python3 scripts/register_codex_skills.py --rollback # remove the 39 managed dirs
+```
 
 ## Phase 2B — Hermes promotion (2026-12-22)
 
@@ -115,7 +164,9 @@ docker exec hermes python3 /opt/data/workspace/skills-registry/scripts/set_skill
 ## Rules
 
 1. **Nothing is installed from this registry until `manifest.yaml` entries with
-   `status: pending-review` are approved.** Current status: review pending.
+   `status: pending-review` are approved.** Current status: Phase 2D — all
+   compatible entries are `approved-installed-disabled`; no pending-review
+   entries remain.
 2. Single canonical definition per skill; installation into each runtime is a
    controlled copy, never a move.
 3. Hermes bundled and profile-scoped skills are never overwritten.

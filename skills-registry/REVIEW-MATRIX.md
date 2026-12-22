@@ -1,6 +1,6 @@
 # Codex / Cline / Hermes Skills Review Matrix
 
-Status: PHASE 2C — pdf, review-agent, skill-creator, research-discovery (thin adapter) installed into **Cline** as installed-but-disabled (activation via the Cline Skills panel toggle; persistence format is Cline's own `disabled: true` SKILL.md frontmatter, verified in the saoudrizwan.claude-dev 4.1.30 bundle). Phase 2B: math-olympiad + building-pydantic-ai-agents installed into Hermes (dashboard-managed). Remaining entries pending review or deferred with reasons.
+Status: PHASE 2D — the complete compatible openai/skills catalogue is exposed in Cline's Skills panel: 39 managed skills (Phase 2C: pdf, review-agent, skill-creator, research-discovery thin adapter; Phase 2D: +35 from openai/skills@49f948f curated + codex-cli 0.177.1 system trees), each installed-but-disabled and individually toggleable via the Cline Skills panel (persistence format is Cline's own `disabled: true` SKILL.md frontmatter, verified in the saoudrizwan.claude-dev 4.1.30 bundle). Phase 2B: math-olympiad + building-pydantic-ai-agents installed into Hermes (dashboard-managed). 7 skills deferred with reasons (bottom of file).
 Generated from live evidence on 2026-12-22. Sources pinned in `manifest.yaml`.
 
 ## Runtime discovery paths (verified)
@@ -8,11 +8,11 @@ Generated from live evidence on 2026-12-22. Sources pinned in `manifest.yaml`.
 | Runtime | Version | Effective skill locations |
 |---|---|---|
 | Codex CLI | codex-cli 0.177.1 (`/home/proteu5/.local/bin/codex`) | `~/.codex/skills/.system/` (7 skills, marker file present); `~/.codex/vendor_imports/skills/skills/.curated/` (39 skills, git clone of `github.com/openai/skills` @ `49f948faa9258a0c61caceaf225e179651397431`, blob:none partial). No project-level `.codex/skills` in workspace. Config: `~/.codex/config.toml` |
-| Cline | VS Code ext `saoudrizwan.claude-dev` | `~/.agents/skills/` (3 skills, tracked by `.skill-lock.json` v3: cline-sdk, math-olympiad, building-pydantic-ai-agents). No workspace `.cline/skills` or `.agents/skills` |
+| Cline | VS Code ext `saoudrizwan.claude-dev` | `~/.agents/skills/` (42 skill dirs: 3 lock-tracked by `.skill-lock.json` v3 — cline-sdk, math-olympiad, building-pydantic-ai-agents — plus 39 registry-managed, all installed disabled; the lock file is GitHub-sourced-install bookkeeping only and was NOT modified, hash-verified). No workspace `.cline/skills` or `.agents/skills` |
 | Hermes | hermes-agent:v0.22.5-fixed (containers `hermes`, `hermes-dashboard`) | Bundled: `/mnt/Storage/AI/Hermes/data/skills/` (20 categories, curator-managed, `.bundled_manifest`); per-profile mirrors under `/mnt/Storage/AI/Hermes/data/profiles/*/skills/`; project-local: `workspace/365signal-research/skills/`, `workspace/agents/economic-agent/skills/`. NOTE: `/home/proteu5/.hermes` is a stale host-side install — NOT the live state |
 | ControlOps project | git `main` @ `8c93b05` | `365signal-research/skills/research/{research-discovery,365signal-research}` (untracked), `agents/economic-agent/skills/idle-research` (untracked) |
 
-Frontmatter validation: 52 SKILL.md scanned; 51 valid YAML frontmatter; **1 defect: `idle-research/SKILL.md` has no YAML frontmatter** (plain markdown headings) — flagged, not fixed (project-owned baseline).
+Frontmatter validation: 52 SKILL.md scanned in the 2C sweep; 51 valid YAML frontmatter; **1 defect: `idle-research/SKILL.md` has no YAML frontmatter** (plain markdown headings) — flagged, not fixed (project-owned baseline). Phase 2D inventory: 46 Codex-tree skills scanned; **0 invalid frontmatter** (name + description keys present; fm name matches directory in all cases).
 
 ## Review matrix
 
@@ -27,7 +27,7 @@ Classification key: SHARE = share unchanged · ADAPT = adapt for other runtimes 
 | skill-creator | Codex | ADAPT | Codex skill authoring guidance; overlaps Hermes `hermes-agent-skill-authoring`. Methodology portable, examples Codex-specific. **Phase 2C: INSTALLED into Cline (disabled).** Apache-2.0 license.txt bundled |
 | skill-installer | Codex | SPECIFIC | Codex install flow |
 | create-statusline | Codex | SPECIFIC | Codex TUI |
-| imagegen | Codex | DEFER | OpenAI imagegen dependency |
+| imagegen | Codex | ADAPT | **Phase 2D: INSTALLED into Cline (disabled).** The Codex built-in `image_gen` tool does not exist in Cline; the documented CLI fallback requires OPENAI_API_KEY (absent on this host). ADAPTER-NOTES.md shipped in the installed dir |
 | match-settings-to-the-task | Codex | DEFER | Codex settings helper |
 
 ### Codex curated (`openai/skills` @ 49f948f, 39 skills)
@@ -35,12 +35,13 @@ Classification key: SHARE = share unchanged · ADAPT = adapt for other runtimes 
 | Skill(s) | Classification | Notes |
 |---|---|---|
 | **pdf** | **SHARE (priority)** | Document/report generation: reportlab, pdfplumber, pypdf, Poppler rendering. Apache-2.0 (LICENSE.txt). No Cline/Hermes equivalent. Highest-value candidate for ControlOps report writing. **Phase 2C: INSTALLED into Cline (disabled).** Deps: python packages + poppler-utils (host has poppler; reportlab/pdfplumber/pypdf must be pip-installed before enabling) |
-| security-threat-model, security-best-practices, security-ownership-map | ADAPT | Generic security review methodology; valuable for 365signal / MS validation workflows. **Licenses verified Apache-2.0 (2026-12-22).** Deferred to a later phase: ADAPT classification (MS-validation adaptation) still pending — not license-blocked |
-| playwright, playwright-interactive, screenshot | ADAPT | Browser automation; Hermes container has playwright browsers path env; verify before promoting |
-| jupyter-notebook | ADAPT | Generic; low priority |
-| gh-address-comments, gh-fix-ci | ADAPT | GitHub workflows; overlaps Hermes bundled `github` category |
-| speech, transcribe | DEFER | Audio model dependencies |
-| figma ×7, notion ×4, linear, sentry, chatgpt-apps, winui-app, aspnet-core, migrate-to-codex, yeet, hatch-pet, cli-creator, cloudflare-deploy, netlify-deploy, render-deploy, vercel-deploy, define-goal, openai-docs | DEFER | Vendor/SaaS- or platform-specific; out of ControlOps scope; proprietary assets not copied |
+| security-threat-model, security-best-practices, security-ownership-map | ADAPT | Generic security review methodology; valuable for 365signal / MS validation workflows. **Licenses verified Apache-2.0 (2026-12-22). Phase 2D: INSTALLED into Cline (disabled).** MS-validation adaptation remains a future enhancement |
+| playwright, screenshot | ADAPT | **Phase 2D: INSTALLED into Cline (disabled).** playwright needs `npx playwright install chromium` at first use; screenshot has Linux fallbacks (scrot → gnome-screenshot → ImageMagick `import`; `--app/--window-name/--list-windows` flags are macOS-only). playwright-interactive DEFERRED (requires Codex `js_repl` feature) |
+| jupyter-notebook | ADAPT | **Phase 2D: INSTALLED into Cline (disabled).** Scripts runtime-agnostic (python3 + jupyter/nbformat via uv or pip); `$CODEX_HOME` path refs mapped in ADAPTER-NOTES.md |
+| gh-address-comments, gh-fix-ci | ADAPT | **Phase 2D: INSTALLED into Cline (disabled).** Requires authenticated `gh` CLI at use time; overlaps Hermes bundled `github` category |
+| speech, transcribe | ADAPT | **Phase 2D: INSTALLED into Cline (disabled).** Require OPENAI_API_KEY at runtime (absent on this host; not provisioned by this phase) |
+| figma ×8, notion ×4, linear, sentry, chatgpt-apps, winui-app, aspnet-core, yeet, cli-creator, cloudflare-deploy, netlify-deploy, render-deploy, vercel-deploy, define-goal | ADAPT | **Phase 2D: INSTALLED into Cline (disabled).** Vendor/SaaS skills become usable once their MCP server/CLI auth is configured (dependency-readiness recorded per entry in manifest.yaml). Proprietary assets not copied beyond the skill dirs themselves |
+| migrate-to-codex, openai-docs, hatch-pet, create-statusline, match-settings-to-the-task, skill-installer, playwright-interactive | DEFER | Hard Codex-runtime assumptions (CODEX_HOME / codex config / js_repl / TUI) or no Cline-side equivalent; create-statusline & match-settings-to-the-task also ship no license file |
 
 ### Cline skills (`~/.agents/skills/`)
 
@@ -74,24 +75,25 @@ Classification key: SHARE = share unchanged · ADAPT = adapt for other runtimes 
 4. Research writing: Hermes `research-paper-writing`/`grounded-citations` ↔ project `research-discovery` ↔ Codex `notion-research-documentation` (deferred, vendor-locked).
 5. No name collisions between Cline skills and Hermes bundled categories.
 
-## Recommendations (Phase 2C status)
+## Recommendations (Phase 2D status)
 
 Priority order for ControlOps:
 1. **pdf** (Apache-2.0) → **DONE (Phase 2C): installed into Cline, disabled.** Enable via Skills panel after `pip install reportlab pdfplumber pypdf` on the host.
 2. **research-discovery** → **DONE (Phase 2C): thin Cline adapter installed (disabled).** Baseline remains canonical; wrapper references it, never duplicates it.
-3. **security-threat-model / security-best-practices / security-ownership-map** → licenses verified Apache-2.0; ADAPT work (MS-validation) still pending — deferred to a later phase.
+3. **security-threat-model / security-best-practices / security-ownership-map** → **DONE (Phase 2D): installed into Cline, disabled.** MS-validation adaptation remains a future enhancement.
 4. **review-agent** → **DONE (Phase 2C): installed into Cline, disabled.** SKILL.md verified runtime-neutral; no Codex-specific references found.
 5. **skill-creator** → **DONE (Phase 2C): installed into Cline, disabled.** Apache-2.0 license.txt bundled; examples are Codex-flavoured (methodology portable).
 6. **math-olympiad** → Phase 2B: installed into Hermes (dashboard-managed).
 7. **building-pydantic-ai-agents** → Phase 2B: installed into Hermes (dashboard-managed, currently disabled).
-8. Everything vendor/SaaS-specific → DEFER.
+8. Vendor/SaaS- and platform-specific skills → **Phase 2D: installed disabled with per-entry dependency-readiness recorded** (MCP servers / API keys / vendor CLI auth are user actions, not provisioned by this phase). Only the 7 hard-runtime-assumption skills remain DEFER (see deferred section of manifest.yaml).
 
 ## Rollback
 
-Phase 2C runtime changes are confined to four new directories under
-`~/.agents/skills/` (pdf, review-agent, skill-creator, research-discovery),
-each installed disabled. Rollback: `python3 scripts/register_codex_skills.py
---rollback` (removes exactly those four directories; existing Cline skills and
-`.skill-lock.json` are never touched). Registry content rollback = `git revert`
-of the Phase 2C commit or delete `workspace/skills-registry/`. No Hermes/Cline
-configuration, MCP config, profiles, Docker mounts or credentials were modified.
+Phase 2D runtime changes are confined to 39 managed directories under
+`~/.agents/skills/` (4 from Phase 2C + 35 new), each installed disabled.
+Rollback: `python3 scripts/register_codex_skills.py --rollback` (removes exactly
+the managed directories; existing Cline skills and `.skill-lock.json` are never
+touched — hash-verified before/after via `scripts/check_additive_2d.py`).
+Registry content rollback = `git revert` of the Phase 2D commit or delete
+`workspace/skills-registry/`. No Hermes/Cline configuration, MCP config,
+profiles, Docker mounts or credentials were modified.

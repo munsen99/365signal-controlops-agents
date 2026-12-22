@@ -1,0 +1,2028 @@
+{
+  "curated_count": 39,
+  "system_count": 7,
+  "skills": [
+    {
+      "name": "aspnet-core",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/aspnet-core",
+      "skill_md_sha256": "1f487ef3565e5ac1ee6c93cbeb9ac666292b30285877c82ddb0a77c9777fe92f",
+      "frontmatter_ok": true,
+      "fm_name": "aspnet-core",
+      "fm_description": "Build, review, refactor, or architect ASP.NET Core web applications using current official guidance for .NET web development. Use when working on Blazor Web Apps, Razor Pages, MVC, Minimal APIs, contr",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "render"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/dotnet-logo.png",
+        "references/_sections.md",
+        "references/apis-minimal-and-controllers.md",
+        "references/data-state-and-services.md",
+        "references/program-and-pipeline.md",
+        "references/realtime-grpc-and-background-work.md",
+        "references/security-and-identity.md",
+        "references/source-map.md",
+        "references/stack-selection.md",
+        "references/testing-performance-and-operations.md",
+        "references/ui-blazor.md",
+        "references/ui-mvc.md",
+        "references/ui-razor-pages.md",
+        "references/versioning-and-upgrades.md"
+      ],
+      "file_count": 17,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "chatgpt-apps",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/chatgpt-apps",
+      "skill_md_sha256": "c3a13a659ce26e9d067b5a97c321e8abec6d8e878afce31b7e841dfcf2635c3a",
+      "frontmatter_ok": true,
+      "fm_name": "chatgpt-apps",
+      "fm_description": "Build, scaffold, refactor, and troubleshoot ChatGPT Apps SDK applications that combine an MCP server and widget UI. Use when Codex needs to design tools, register UI resources, wire the MCP Apps bridg",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "\\bpip\\b",
+        "render"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/app-archetypes.md",
+        "references/apps-sdk-docs-workflow.md",
+        "references/interactive-state-sync-patterns.md",
+        "references/repo-contract-and-validation.md",
+        "references/search-fetch-standard.md",
+        "references/upstream-example-workflow.md",
+        "references/window-openai-patterns.md",
+        "scripts/scaffold_node_ext_apps.mjs"
+      ],
+      "file_count": 11,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "cli-creator",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/cli-creator",
+      "skill_md_sha256": "24058eabf0aafce6def3fb937ac93cbe3fa341c653c658dc589edb77f73d6152",
+      "frontmatter_ok": true,
+      "fm_name": "cli-creator",
+      "fm_description": "Build a composable CLI for Codex from API docs, an OpenAPI spec, existing curl examples, an SDK, a web app, an admin tool, or a local script. Use when the user wants Codex to create a command-line too",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "CODEX_",
+        "\\$CODEX_HOME",
+        "\\.codex/",
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "\\buv\\b",
+        "npm ",
+        "sentry"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/agent-cli-patterns.md"
+      ],
+      "file_count": 4,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "cloudflare-deploy",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/cloudflare-deploy",
+      "skill_md_sha256": "d7632537cf19be17cf33d2c696b9d9c2ea3ee51026030e9b203d5b9255e75b15",
+      "frontmatter_ok": true,
+      "fm_name": "cloudflare-deploy",
+      "fm_description": "Deploy applications and infrastructure to Cloudflare using Workers, Pages, and related platform services. Use when the user asks to deploy, host, publish, or set up a project on Cloudflare.",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "\\bnpx\\b",
+        "\\bpip\\b",
+        "cloudflare",
+        "linear",
+        "npm ",
+        "playwright",
+        "render",
+        "whisper"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/cloudflare-small.svg",
+        "assets/cloudflare.png",
+        "references/agents-sdk/README.md",
+        "references/agents-sdk/api.md",
+        "references/agents-sdk/configuration.md",
+        "references/agents-sdk/gotchas.md",
+        "references/agents-sdk/patterns.md",
+        "references/ai-gateway/README.md",
+        "references/ai-gateway/configuration.md",
+        "references/ai-gateway/dynamic-routing.md",
+        "references/ai-gateway/features.md",
+        "references/ai-gateway/sdk-integration.md",
+        "references/ai-gateway/troubleshooting.md",
+        "references/ai-search/README.md",
+        "references/ai-search/api.md",
+        "references/ai-search/configuration.md",
+        "references/ai-search/gotchas.md",
+        "references/ai-search/patterns.md",
+        "references/analytics-engine/README.md",
+        "references/analytics-engine/api.md",
+        "references/analytics-engine/configuration.md",
+        "references/analytics-engine/gotchas.md",
+        "references/analytics-engine/patterns.md",
+        "references/api-shield/README.md",
+        "references/api-shield/api.md",
+        "references/api-shield/configuration.md",
+        "references/api-shield/gotchas.md",
+        "references/api-shield/patterns.md",
+        "references/api/README.md",
+        "references/api/api.md",
+        "references/api/configuration.md",
+        "references/api/gotchas.md",
+        "references/api/patterns.md",
+        "references/argo-smart-routing/README.md",
+        "references/argo-smart-routing/api.md",
+        "references/argo-smart-routing/configuration.md",
+        "references/argo-smart-routing/gotchas.md",
+        "references/argo-smart-routing/patterns.md",
+        "references/bindings/README.md",
+        "references/bindings/api.md",
+        "references/bindings/configuration.md",
+        "references/bindings/gotchas.md",
+        "references/bindings/patterns.md",
+        "references/bot-management/README.md",
+        "references/bot-management/api.md",
+        "references/bot-management/configuration.md",
+        "references/bot-management/gotchas.md",
+        "references/bot-management/patterns.md",
+        "references/browser-rendering/README.md",
+        "references/browser-rendering/api.md",
+        "references/browser-rendering/configuration.md",
+        "references/browser-rendering/gotchas.md",
+        "references/browser-rendering/patterns.md",
+        "references/c3/README.md",
+        "references/c3/api.md",
+        "references/c3/configuration.md",
+        "references/c3/gotchas.md",
+        "references/c3/patterns.md",
+        "references/cache-reserve/README.md",
+        "references/cache-reserve/api.md",
+        "references/cache-reserve/configuration.md",
+        "references/cache-reserve/gotchas.md",
+        "references/cache-reserve/patterns.md",
+        "references/containers/README.md",
+        "references/containers/api.md",
+        "references/containers/configuration.md",
+        "references/containers/gotchas.md",
+        "references/containers/patterns.md",
+        "references/cron-triggers/README.md",
+        "references/cron-triggers/api.md",
+        "references/cron-triggers/configuration.md",
+        "references/cron-triggers/gotchas.md",
+        "references/cron-triggers/patterns.md",
+        "references/d1/README.md",
+        "references/d1/api.md",
+        "references/d1/configuration.md",
+        "references/d1/gotchas.md",
+        "references/d1/patterns.md",
+        "references/ddos/README.md",
+        "references/ddos/api.md",
+        "references/ddos/configuration.md",
+        "references/ddos/gotchas.md",
+        "references/ddos/patterns.md",
+        "references/do-storage/README.md",
+        "references/do-storage/api.md",
+        "references/do-storage/configuration.md",
+        "references/do-storage/gotchas.md",
+        "references/do-storage/patterns.md",
+        "references/do-storage/testing.md",
+        "references/durable-objects/README.md",
+        "references/durable-objects/api.md",
+        "references/durable-objects/configuration.md",
+        "references/durable-objects/gotchas.md",
+        "references/durable-objects/patterns.md",
+        "references/email-routing/README.md",
+        "references/email-routing/api.md",
+        "references/email-routing/configuration.md",
+        "references/email-routing/gotchas.md",
+        "references/email-routing/patterns.md",
+        "references/email-workers/README.md",
+        "references/email-workers/api.md",
+        "references/email-workers/configuration.md",
+        "references/email-workers/gotchas.md",
+        "references/email-workers/patterns.md",
+        "references/hyperdrive/README.md",
+        "references/hyperdrive/api.md",
+        "references/hyperdrive/configuration.md",
+        "references/hyperdrive/gotchas.md",
+        "references/hyperdrive/patterns.md",
+        "references/images/README.md",
+        "references/images/api.md",
+        "references/images/configuration.md",
+        "references/images/gotchas.md",
+        "references/images/patterns.md",
+        "references/kv/README.md",
+        "references/kv/api.md",
+        "references/kv/configuration.md",
+        "references/kv/gotchas.md",
+        "references/kv/patterns.md",
+        "references/miniflare/README.md",
+        "references/miniflare/api.md",
+        "references/miniflare/configuration.md",
+        "references/miniflare/gotchas.md",
+        "references/miniflare/patterns.md",
+        "references/network-interconnect/README.md",
+        "references/network-interconnect/api.md",
+        "references/network-interconnect/configuration.md",
+        "references/network-interconnect/gotchas.md",
+        "references/network-interconnect/patterns.md",
+        "references/observability/README.md",
+        "references/observability/api.md",
+        "references/observability/configuration.md",
+        "references/observability/gotchas.md",
+        "references/observability/patterns.md",
+        "references/pages-functions/README.md",
+        "references/pages-functions/api.md",
+        "references/pages-functions/configuration.md",
+        "references/pages-functions/gotchas.md",
+        "references/pages-functions/patterns.md",
+        "references/pages/README.md",
+        "references/pages/api.md",
+        "references/pages/configuration.md",
+        "references/pages/gotchas.md",
+        "references/pages/patterns.md",
+        "references/pipelines/README.md",
+        "references/pipelines/api.md",
+        "references/pipelines/configuration.md",
+        "references/pipelines/gotchas.md",
+        "references/pipelines/patterns.md",
+        "references/pulumi/README.md",
+        "references/pulumi/api.md",
+        "references/pulumi/configuration.md",
+        "references/pulumi/gotchas.md",
+        "references/pulumi/patterns.md",
+        "references/queues/README.md",
+        "references/queues/api.md",
+        "references/queues/configuration.md",
+        "references/queues/gotchas.md",
+        "references/queues/patterns.md",
+        "references/r2-data-catalog/README.md",
+        "references/r2-data-catalog/api.md",
+        "references/r2-data-catalog/configuration.md",
+        "references/r2-data-catalog/gotchas.md",
+        "references/r2-data-catalog/patterns.md",
+        "references/r2-sql/README.md",
+        "references/r2-sql/api.md",
+        "references/r2-sql/configuration.md",
+        "references/r2-sql/gotchas.md",
+        "references/r2-sql/patterns.md",
+        "references/r2/README.md",
+        "references/r2/api.md",
+        "references/r2/configuration.md",
+        "references/r2/gotchas.md",
+        "references/r2/patterns.md",
+        "references/realtime-sfu/README.md",
+        "references/realtime-sfu/api.md",
+        "references/realtime-sfu/configuration.md",
+        "references/realtime-sfu/gotchas.md",
+        "references/realtime-sfu/patterns.md",
+        "references/realtimekit/README.md",
+        "references/realtimekit/api.md",
+        "references/realtimekit/configuration.md",
+        "references/realtimekit/gotchas.md",
+        "references/realtimekit/patterns.md",
+        "references/sandbox/README.md",
+        "references/sandbox/api.md",
+        "references/sandbox/configuration.md",
+        "references/sandbox/gotchas.md",
+        "references/sandbox/patterns.md",
+        "references/secrets-store/README.md",
+        "references/secrets-store/api.md",
+        "references/secrets-store/configuration.md",
+        "references/secrets-store/gotchas.md",
+        "references/secrets-store/patterns.md",
+        "references/smart-placement/README.md",
+        "references/smart-placement/api.md",
+        "references/smart-placement/configuration.md",
+        "references/smart-placement/gotchas.md",
+        "references/smart-placement/patterns.md",
+        "references/snippets/README.md",
+        "references/snippets/api.md",
+        "references/snippets/configuration.md",
+        "references/snippets/gotchas.md",
+        "references/snippets/patterns.md",
+        "references/spectrum/README.md",
+        "references/spectrum/api.md",
+        "references/spectrum/configuration.md",
+        "references/spectrum/gotchas.md",
+        "references/spectrum/patterns.md",
+        "references/static-assets/README.md",
+        "references/static-assets/api.md",
+        "references/static-assets/configuration.md",
+        "references/static-assets/gotchas.md",
+        "references/static-assets/patterns.md",
+        "references/stream/README.md",
+        "references/stream/api-live.md",
+        "references/stream/api.md",
+        "references/stream/configuration.md",
+        "references/stream/gotchas.md",
+        "references/stream/patterns.md",
+        "references/tail-workers/README.md",
+        "references/tail-workers/api.md",
+        "references/tail-workers/configuration.md",
+        "references/tail-workers/gotchas.md",
+        "references/tail-workers/patterns.md",
+        "references/terraform/README.md",
+        "references/terraform/api.md",
+        "references/terraform/configuration.md",
+        "references/terraform/gotchas.md",
+        "references/terraform/patterns.md",
+        "references/tunnel/README.md",
+        "references/tunnel/api.md",
+        "references/tunnel/configuration.md",
+        "references/tunnel/gotchas.md",
+        "references/tunnel/networking.md",
+        "references/tunnel/patterns.md",
+        "references/turn/README.md",
+        "references/turn/api.md",
+        "references/turn/configuration.md",
+        "references/turn/gotchas.md",
+        "references/turn/patterns.md",
+        "references/turnstile/README.md",
+        "references/turnstile/api.md",
+        "references/turnstile/configuration.md",
+        "references/turnstile/gotchas.md",
+        "references/turnstile/patterns.md",
+        "references/vectorize/README.md",
+        "references/vectorize/api.md",
+        "references/vectorize/configuration.md",
+        "references/vectorize/gotchas.md",
+        "references/vectorize/patterns.md",
+        "references/waf/README.md",
+        "references/waf/api.md",
+        "references/waf/configuration.md",
+        "references/waf/gotchas.md",
+        "references/waf/patterns.md",
+        "references/web-analytics/README.md",
+        "references/web-analytics/configuration.md",
+        "references/web-analytics/gotchas.md",
+        "references/web-analytics/integration.md",
+        "references/web-analytics/patterns.md",
+        "references/workerd/README.md",
+        "references/workerd/api.md",
+        "references/workerd/configuration.md",
+        "references/workerd/gotchas.md",
+        "references/workerd/patterns.md",
+        "references/workers-ai/README.md",
+        "references/workers-ai/api.md",
+        "references/workers-ai/configuration.md",
+        "references/workers-ai/gotchas.md",
+        "references/workers-ai/patterns.md",
+        "references/workers-for-platforms/README.md",
+        "references/workers-for-platforms/api.md",
+        "references/workers-for-platforms/configuration.md",
+        "references/workers-for-platforms/gotchas.md",
+        "references/workers-for-platforms/patterns.md",
+        "references/workers-playground/README.md",
+        "references/workers-playground/api.md",
+        "references/workers-playground/configuration.md",
+        "references/workers-playground/gotchas.md",
+        "references/workers-playground/patterns.md",
+        "references/workers-vpc/README.md",
+        "references/workers-vpc/api.md",
+        "references/workers-vpc/configuration.md",
+        "references/workers-vpc/gotchas.md",
+        "references/workers-vpc/patterns.md",
+        "references/workers/README.md",
+        "references/workers/api.md",
+        "references/workers/configuration.md",
+        "references/workers/frameworks.md",
+        "references/workers/gotchas.md",
+        "references/workers/patterns.md",
+        "references/workflows/README.md",
+        "references/workflows/api.md",
+        "references/workflows/configuration.md",
+        "references/workflows/gotchas.md",
+        "references/workflows/patterns.md",
+        "references/wrangler/README.md",
+        "references/wrangler/api.md",
+        "references/wrangler/auth.md",
+        "references/wrangler/configuration.md",
+        "references/wrangler/gotchas.md",
+        "references/wrangler/patterns.md",
+        "references/zaraz/IMPLEMENTATION_SUMMARY.md",
+        "references/zaraz/README.md",
+        "references/zaraz/api.md",
+        "references/zaraz/configuration.md",
+        "references/zaraz/gotchas.md",
+        "references/zaraz/patterns.md"
+      ],
+      "file_count": 312,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "define-goal",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/define-goal",
+      "skill_md_sha256": "708df89ff19cbae82a762efae036735d1914b5c7e44df1832e0b723f6cd9ee30",
+      "frontmatter_ok": true,
+      "fm_name": "define-goal",
+      "fm_description": "Help the user define a concrete, measurable goal before starting work, especially when they ask to use the goal tool, create a goal, set an objective, clarify success criteria, or turn a fuzzy intenti",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "npm "
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml"
+      ],
+      "file_count": 3,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "figma",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/figma",
+      "skill_md_sha256": "5b11f7c8d0ce4c047b401323e7b8fe6559bd3162a3397bf5248634a5444609d5",
+      "frontmatter_ok": true,
+      "fm_name": "figma",
+      "fm_description": "Use the Figma MCP server to fetch design context, screenshots, variables, and assets from Figma, and to translate Figma nodes into production code. Trigger when a task involves Figma URLs, node IDs, d",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "\\.codex/",
+        "\\bcodex\\b",
+        "~/.codex"
+      ],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "figma"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/figma-small.svg",
+        "assets/figma.png",
+        "assets/icon.svg",
+        "references/figma-mcp-config.md",
+        "references/figma-tools-and-prompts.md"
+      ],
+      "file_count": 8,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "figma-code-connect-components",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/figma-code-connect-components",
+      "skill_md_sha256": "0f19edad8aed28063a3517c419fbcbef5421d024f189fd02a17fae25093ec69d",
+      "frontmatter_ok": true,
+      "fm_name": "figma-code-connect-components",
+      "fm_description": "Connects Figma design components to code components using Code Connect mapping tools. Use when user says \"code connect\", \"connect this component to code\", \"map this component\", \"link component to code",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "figma"
+      ],
+      "files": [
+        "LICENSE.TXT",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/figma-small.svg",
+        "assets/figma.png",
+        "assets/icon.svg",
+        "references/mapping-checklist.md",
+        "scripts/normalize_node_id.py"
+      ],
+      "file_count": 8,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "figma-create-design-system-rules",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/figma-create-design-system-rules",
+      "skill_md_sha256": "1f4d7e16ba5325a80da32e2e6bde0ea850ba9287f35f4675d51d55d2f0dc6e2a",
+      "frontmatter_ok": true,
+      "fm_name": "figma-create-design-system-rules",
+      "fm_description": "Generates custom design system rules for the user's codebase. Use when user says \"create design system rules\", \"generate rules for my project\", \"set up design rules\", \"customize design system guidelin",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "figma",
+        "render"
+      ],
+      "files": [
+        "LICENSE.TXT",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/figma-small.svg",
+        "assets/figma.png",
+        "assets/icon.svg",
+        "references/rule-template.md",
+        "scripts/check_agents_md.sh"
+      ],
+      "file_count": 8,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "figma-create-new-file",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/figma-create-new-file",
+      "skill_md_sha256": "23f429203bd57f186905b2523d4ff8bdf10d3b85b39fc7eed4786097d81f1adc",
+      "frontmatter_ok": true,
+      "fm_name": "figma-create-new-file",
+      "fm_description": "Create a new blank Figma file. Use when the user wants to create a new Figma design or FigJam file, or when you need a new file before calling use_figma. Handles plan resolution via whoami if needed. ",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "figma"
+      ],
+      "files": [
+        "LICENSE.TXT",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/figma-small.svg",
+        "assets/figma.png",
+        "assets/icon.svg",
+        "maintainers.yml"
+      ],
+      "file_count": 7,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "figma-generate-design",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/figma-generate-design",
+      "skill_md_sha256": "45d2b97103bdeb31cb2744fca2c79bcefb659c88faca626bea30ec2f9342dcc9",
+      "frontmatter_ok": true,
+      "fm_name": "figma-generate-design",
+      "fm_description": "Use this skill alongside figma-use when the task involves translating an application page, view, or multi-section layout into Figma. Triggers: 'write to Figma', 'create in Figma from code', 'push page",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "figma",
+        "render"
+      ],
+      "files": [
+        "LICENSE.TXT",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/figma-small.svg",
+        "assets/figma.png",
+        "assets/icon.svg",
+        "maintainers.yml"
+      ],
+      "file_count": 7,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "figma-generate-library",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/figma-generate-library",
+      "skill_md_sha256": "7f42103c59fc181d7081404a56545f321c458d97f5ee7f7a0ab2af75ea69a85f",
+      "frontmatter_ok": true,
+      "fm_name": "figma-generate-library",
+      "fm_description": "Build or update a professional-grade design system in Figma from a codebase. Use when the user wants to create variables/tokens, build component libraries, set up theming (light/dark modes), document ",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "figma",
+        "render"
+      ],
+      "files": [
+        "LICENSE.TXT",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/figma-small.svg",
+        "assets/figma.png",
+        "assets/icon.svg",
+        "maintainers.yml",
+        "references/code-connect-setup.md",
+        "references/component-creation.md",
+        "references/discovery-phase.md",
+        "references/documentation-creation.md",
+        "references/error-recovery.md",
+        "references/naming-conventions.md",
+        "references/token-creation.md",
+        "scripts/bindVariablesToComponent.js",
+        "scripts/cleanupOrphans.js",
+        "scripts/createComponentWithVariants.js",
+        "scripts/createDocumentationPage.js",
+        "scripts/createSemanticTokens.js",
+        "scripts/createVariableCollection.js",
+        "scripts/inspectFileStructure.js",
+        "scripts/rehydrateState.js",
+        "scripts/validateCreation.js"
+      ],
+      "file_count": 23,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "figma-implement-design",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/figma-implement-design",
+      "skill_md_sha256": "63f3d12d444547bbf68c10a12982b1f42e0f6e26fc074324564a13184d4b15ad",
+      "frontmatter_ok": true,
+      "fm_name": "figma-implement-design",
+      "fm_description": "Translates Figma designs into production-ready application code with 1:1 visual fidelity. Use when implementing UI code from Figma files, when user mentions \"implement design\", \"generate code\", \"imple",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "figma",
+        "render"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/figma-small.svg",
+        "assets/figma.png",
+        "assets/icon.svg"
+      ],
+      "file_count": 6,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "figma-use",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/figma-use",
+      "skill_md_sha256": "afa9c4ae068a18b93e4914b2d224180ace113db7713dd66f4df397f16ba9c4b4",
+      "frontmatter_ok": true,
+      "fm_name": "figma-use",
+      "fm_description": "**MANDATORY prerequisite** \u2014 you MUST invoke this skill BEFORE every `use_figma` tool call. NEVER call `use_figma` directly without loading this skill first. Skipping it causes common, hard-to-debug f",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "figma",
+        "render"
+      ],
+      "files": [
+        "LICENSE.TXT",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/figma-small.svg",
+        "assets/figma.png",
+        "assets/icon.svg",
+        "maintainers.yml",
+        "references/api-reference.md",
+        "references/common-patterns.md",
+        "references/component-patterns.md",
+        "references/effect-style-patterns.md",
+        "references/gotchas.md",
+        "references/maintainers.yml",
+        "references/plugin-api-patterns.md",
+        "references/plugin-api-standalone.d.ts",
+        "references/plugin-api-standalone.index.md",
+        "references/text-style-patterns.md",
+        "references/validation-and-recovery.md",
+        "references/variable-patterns.md",
+        "references/working-with-design-systems/maintainers.yml",
+        "references/working-with-design-systems/wwds-components--creating.md",
+        "references/working-with-design-systems/wwds-components--using.md",
+        "references/working-with-design-systems/wwds-components.md",
+        "references/working-with-design-systems/wwds-effect-styles.md",
+        "references/working-with-design-systems/wwds-text-styles.md",
+        "references/working-with-design-systems/wwds-variables--creating.md",
+        "references/working-with-design-systems/wwds-variables--using.md",
+        "references/working-with-design-systems/wwds-variables.md",
+        "references/working-with-design-systems/wwds.md"
+      ],
+      "file_count": 29,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "gh-address-comments",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/gh-address-comments",
+      "skill_md_sha256": "77389eefd3fb6584210668ca8e43f4b8de87e7722ddd953474bc9e24cdfaaedd",
+      "frontmatter_ok": true,
+      "fm_name": "gh-address-comments",
+      "fm_description": "Help address review/issue comments on the open GitHub PR for the current branch using gh CLI; verify gh auth first and prompt the user to authenticate if not logged in.",
+      "fm_keys": [
+        "description",
+        "metadata",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/github-small.svg",
+        "assets/github.png",
+        "scripts/fetch_comments.py"
+      ],
+      "file_count": 6,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "gh-fix-ci",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/gh-fix-ci",
+      "skill_md_sha256": "7b326b4a2f0f5f85122144628ec02077e48841e0e0e82efce88b3415bcfb7c26",
+      "frontmatter_ok": true,
+      "fm_name": "gh-fix-ci",
+      "fm_description": "Use when a user asks to debug or fix failing GitHub PR checks that run in GitHub Actions; use `gh` to inspect checks and logs, summarize failure context, draft a fix plan, and implement only after exp",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "render"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/github-small.svg",
+        "assets/github.png",
+        "scripts/inspect_pr_checks.py"
+      ],
+      "file_count": 6,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "hatch-pet",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/hatch-pet",
+      "skill_md_sha256": "7ab0f01e8561085d1b494a6ca74abed766c655da8ec98284fb38a362c19d6871",
+      "frontmatter_ok": true,
+      "fm_name": "hatch-pet",
+      "fm_description": "Create, repair, validate, visually QA, and package Codex-compatible animated pets and pet spritesheets from character art, generated images, company or prospect brand cues, or visual references. Use w",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "CODEX_",
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "render"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/animation-rows.md",
+        "references/codex-pet-contract.md",
+        "references/qa-rubric.md",
+        "scripts/compose_atlas.py",
+        "scripts/derive_running_left_from_running_right.py",
+        "scripts/extract_strip_frames.py",
+        "scripts/inspect_frames.py",
+        "scripts/make_contact_sheet.py",
+        "scripts/prepare_pet_run.py",
+        "scripts/render_animation_previews.py",
+        "scripts/validate_atlas.py"
+      ],
+      "file_count": 14,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "jupyter-notebook",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/jupyter-notebook",
+      "skill_md_sha256": "62f102e8554b25716dccef0ffab4572d4e3eaf05ccc76562d33a065bc9c521fb",
+      "frontmatter_ok": true,
+      "fm_name": "jupyter-notebook",
+      "fm_description": "Use when the user asks to create, scaffold, or edit Jupyter notebooks (`.ipynb`) for experiments, explorations, or tutorials; prefer the bundled templates and run the helper script `new_notebook.py` t",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "CODEX_",
+        "\\$CODEX_HOME",
+        "\\.codex/",
+        "\\bcodex\\b",
+        "~/.codex"
+      ],
+      "dep_tokens": [
+        "\\bpip\\b",
+        "\\buv\\b"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/experiment-template.ipynb",
+        "assets/jupyter-small.svg",
+        "assets/jupyter.png",
+        "assets/tutorial-template.ipynb",
+        "references/experiment-patterns.md",
+        "references/notebook-structure.md",
+        "references/quality-checklist.md",
+        "references/tutorial-patterns.md",
+        "scripts/new_notebook.py"
+      ],
+      "file_count": 12,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "linear",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/linear",
+      "skill_md_sha256": "ce0f39c95b6c9190f8ea33614393cdb556b2684dd8388ded394e9cb915f42601",
+      "frontmatter_ok": true,
+      "fm_name": "linear",
+      "fm_description": "Manage issues, projects & team workflows in Linear. Use when the user wants to read, create or updates tickets in Linear.",
+      "fm_keys": [
+        "description",
+        "metadata",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "\\bnpx\\b",
+        "linear"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/linear-small.svg",
+        "assets/linear.png"
+      ],
+      "file_count": 5,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "migrate-to-codex",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/migrate-to-codex",
+      "skill_md_sha256": "145b7fe48360642cb7a42bad3a817f10833fa8a387ffcb4c2df8a47c01a832e2",
+      "frontmatter_ok": true,
+      "fm_name": "migrate-to-codex",
+      "fm_description": "Migrate supported instruction files, skills, agents, and MCP config into Codex project and global files.",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "CODEX_",
+        "\\.codex/",
+        "\\bcodex\\b",
+        "~/.codex"
+      ],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "render"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/differences.md",
+        "scripts/cli.py",
+        "scripts/migrate-to-codex.py",
+        "scripts/migrate/__init__.py",
+        "scripts/migrate/agents.py",
+        "scripts/migrate/codex_config.py",
+        "scripts/migrate/common.py",
+        "scripts/migrate/hooks.py",
+        "scripts/migrate/instructions.py",
+        "scripts/migrate/mcps.py",
+        "scripts/migrate/plugins.py",
+        "scripts/migrate/settings.py",
+        "scripts/migrate/skills.py",
+        "scripts/utils/__init__.py",
+        "scripts/utils/scan.py",
+        "scripts/utils/util.py"
+      ],
+      "file_count": 19,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "netlify-deploy",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/netlify-deploy",
+      "skill_md_sha256": "bb2c29bf599a043cade932f60cc64f632ca100e8767ccdfa2ba1a42c8d43958f",
+      "frontmatter_ok": true,
+      "fm_name": "netlify-deploy",
+      "fm_description": "Deploy web projects to Netlify using the Netlify CLI (`npx netlify`). Use when the user asks to deploy, host, publish, or link a site/repo on Netlify, including preview and production deploys.",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "\\bnpx\\b",
+        "netlify",
+        "npm "
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/netlify-small.svg",
+        "assets/netlify.png",
+        "references/cli-commands.md",
+        "references/deployment-patterns.md",
+        "references/netlify-toml.md"
+      ],
+      "file_count": 8,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "notion-knowledge-capture",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/notion-knowledge-capture",
+      "skill_md_sha256": "b49383b229bc766190ea22bb58502cfcf7e08449f5fce55a104eef1e54e27f00",
+      "frontmatter_ok": true,
+      "fm_name": "notion-knowledge-capture",
+      "fm_description": "Capture conversations and decisions into structured Notion pages; use when turning chats/notes into wiki entries, how-tos, decisions, or FAQs with proper linking.",
+      "fm_keys": [
+        "description",
+        "metadata",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "notion",
+        "npm "
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/notion-small.svg",
+        "assets/notion.png",
+        "evaluations/README.md",
+        "evaluations/conversation-to-wiki.json",
+        "evaluations/decision-record.json",
+        "examples/conversation-to-faq.md",
+        "examples/decision-capture.md",
+        "examples/how-to-guide.md",
+        "reference/database-best-practices.md",
+        "reference/decision-log-database.md",
+        "reference/documentation-database.md",
+        "reference/faq-database.md",
+        "reference/how-to-guide-database.md",
+        "reference/learning-database.md",
+        "reference/team-wiki-database.md"
+      ],
+      "file_count": 18,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "notion-meeting-intelligence",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/notion-meeting-intelligence",
+      "skill_md_sha256": "bad61faccbbe0f2cab53bcfbc4cb22f847ba8593ef14c2e37fea5b9b03346332",
+      "frontmatter_ok": true,
+      "fm_name": "notion-meeting-intelligence",
+      "fm_description": "Prepare meeting materials with Notion context and Codex research; use when gathering context, drafting agendas/pre-reads, and tailoring materials to attendees.",
+      "fm_keys": [
+        "description",
+        "metadata",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "notion"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/notion-small.svg",
+        "assets/notion.png",
+        "evaluations/README.md",
+        "evaluations/decision-meeting-prep.json",
+        "evaluations/status-meeting-prep.json",
+        "examples/customer-meeting.md",
+        "examples/executive-review.md",
+        "examples/project-decision.md",
+        "examples/sprint-planning.md",
+        "reference/brainstorming-template.md",
+        "reference/decision-meeting-template.md",
+        "reference/one-on-one-template.md",
+        "reference/retrospective-template.md",
+        "reference/sprint-planning-template.md",
+        "reference/status-update-template.md",
+        "reference/template-selection-guide.md"
+      ],
+      "file_count": 19,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "notion-research-documentation",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/notion-research-documentation",
+      "skill_md_sha256": "e88a46da978cf6f088a788fa92ee736df699a355a72f41f14bdc258bf3ef57e7",
+      "frontmatter_ok": true,
+      "fm_name": "notion-research-documentation",
+      "fm_description": "Research across Notion and synthesize into structured documentation; use when gathering info from multiple Notion sources to produce briefs, comparisons, or reports with citations.",
+      "fm_keys": [
+        "description",
+        "metadata",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "notion"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/notion-small.svg",
+        "assets/notion.png",
+        "evaluations/README.md",
+        "evaluations/basic-research.json",
+        "evaluations/research-to-database.json",
+        "examples/competitor-analysis.md",
+        "examples/market-research.md",
+        "examples/technical-investigation.md",
+        "examples/trip-planning.md",
+        "reference/advanced-search.md",
+        "reference/citations.md",
+        "reference/comparison-format.md",
+        "reference/comparison-template.md",
+        "reference/comprehensive-report-format.md",
+        "reference/comprehensive-report-template.md",
+        "reference/format-selection-guide.md",
+        "reference/quick-brief-format.md",
+        "reference/quick-brief-template.md",
+        "reference/research-summary-format.md",
+        "reference/research-summary-template.md"
+      ],
+      "file_count": 23,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "notion-spec-to-implementation",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/notion-spec-to-implementation",
+      "skill_md_sha256": "6e22c4c6df441e849fa6b4b825371b579c9bb4896f97bedca5f8536020427a81",
+      "frontmatter_ok": true,
+      "fm_name": "notion-spec-to-implementation",
+      "fm_description": "Turn Notion specs into implementation plans, tasks, and progress tracking; use when implementing PRDs/feature specs and creating Notion plans + tasks from them.",
+      "fm_keys": [
+        "description",
+        "metadata",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "notion"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/notion-small.svg",
+        "assets/notion.png",
+        "evaluations/README.md",
+        "evaluations/basic-spec-implementation.json",
+        "evaluations/spec-to-tasks.json",
+        "examples/api-feature.md",
+        "examples/database-migration.md",
+        "examples/ui-component.md",
+        "reference/milestone-summary-template.md",
+        "reference/progress-tracking.md",
+        "reference/progress-update-template.md",
+        "reference/quick-implementation-plan.md",
+        "reference/spec-parsing.md",
+        "reference/standard-implementation-plan.md",
+        "reference/task-creation-template.md",
+        "reference/task-creation.md"
+      ],
+      "file_count": 19,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "openai-docs",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/openai-docs",
+      "skill_md_sha256": "057d24b4f36dab38299857777e4c0ca5bcce65d8cf89d917c174c1a0ae23d9f8",
+      "frontmatter_ok": true,
+      "fm_name": "openai-docs",
+      "fm_description": "Use when the user asks how to build with OpenAI products or APIs, asks about Codex itself or choosing Codex surfaces, needs up-to-date official documentation with citations, help choosing the latest m",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "\\.codex/",
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "render"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/openai-small.svg",
+        "assets/openai.png",
+        "references/latest-model.md",
+        "references/prompting-guide.md",
+        "references/upgrade-guide.md",
+        "scripts/fetch-codex-manual.mjs",
+        "scripts/resolve-latest-model-info.js"
+      ],
+      "file_count": 10,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "pdf",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/pdf",
+      "skill_md_sha256": "d108cf2b36355ab37eb5962933f4d09785ec002f3105c506129320209306b9d2",
+      "frontmatter_ok": true,
+      "fm_name": "pdf",
+      "fm_description": "Use when tasks involve reading, creating, or reviewing PDF files where rendering and layout matter; prefer visual checks by rendering pages (Poppler) and use Python tools such as `reportlab`, `pdfplum",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "\\bpip\\b",
+        "\\buv\\b",
+        "pdfplumber",
+        "pdftoppm",
+        "poppler",
+        "pypdf",
+        "render",
+        "reportlab"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/pdf.png"
+      ],
+      "file_count": 4,
+      "has_license": true,
+      "collision_existing_cline": true
+    },
+    {
+      "name": "playwright",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/playwright",
+      "skill_md_sha256": "0ffaabcc8e0990627c4725f18bf1c7955534a796c1c199e872909de2013ce6a8",
+      "frontmatter_ok": true,
+      "fm_name": "playwright",
+      "fm_description": "Use when the task requires automating a real browser from the terminal (navigation, form filling, snapshots, screenshots, data extraction, UI-flow debugging) via `playwright-cli` or the bundled wrappe",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "CODEX_",
+        "\\$CODEX_HOME",
+        "\\.codex/",
+        "\\bcodex\\b",
+        "~/.codex"
+      ],
+      "dep_tokens": [
+        "\\bnpx\\b",
+        "npm ",
+        "playwright"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "NOTICE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/playwright-small.svg",
+        "assets/playwright.png",
+        "references/cli.md",
+        "references/workflows.md",
+        "scripts/playwright_cli.sh"
+      ],
+      "file_count": 9,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "playwright-interactive",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/playwright-interactive",
+      "skill_md_sha256": "f6c1155d923e6ae3ccc12abfef2266f119f8e9546df2ddeee1f5eb369845a0a1",
+      "frontmatter_ok": true,
+      "fm_name": "playwright-interactive",
+      "fm_description": "Persistent browser and Electron interaction through `js_repl` for fast iterative UI debugging.",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "\\.codex/",
+        "\\bcodex\\b",
+        "~/.codex"
+      ],
+      "dep_tokens": [
+        "\\bnpx\\b",
+        "npm ",
+        "playwright",
+        "render"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "NOTICE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/playwright-small.svg",
+        "assets/playwright.png"
+      ],
+      "file_count": 6,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "render-deploy",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/render-deploy",
+      "skill_md_sha256": "c17c75adeb1834ed5cee1e440a651ae476c4101cd63762fcd9a58eada917552d",
+      "frontmatter_ok": true,
+      "fm_name": "render-deploy",
+      "fm_description": "Deploy applications to Render by analyzing codebases, generating render.yaml Blueprints, and providing Dashboard deeplinks. Use when the user wants to deploy, host, publish, or set up their applicatio",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "\\bnpx\\b",
+        "\\bpip\\b",
+        "\\buv\\b",
+        "npm ",
+        "render"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/docker.yaml",
+        "assets/go-api.yaml",
+        "assets/nextjs-postgres.yaml",
+        "assets/node-express.yaml",
+        "assets/python-django.yaml",
+        "assets/render-small.svg",
+        "assets/render.png",
+        "assets/static-site.yaml",
+        "references/blueprint-spec.md",
+        "references/codebase-analysis.md",
+        "references/configuration-guide.md",
+        "references/deployment-details.md",
+        "references/direct-creation.md",
+        "references/error-patterns.md",
+        "references/post-deploy-checks.md",
+        "references/runtimes.md",
+        "references/service-types.md",
+        "references/troubleshooting-basics.md"
+      ],
+      "file_count": 21,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "screenshot",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/screenshot",
+      "skill_md_sha256": "081935a6a163277537d46365f49d6b4a3cb40b4748347e7e88759c5927fa8cf5",
+      "frontmatter_ok": true,
+      "fm_name": "screenshot",
+      "fm_description": "Use when the user explicitly asks for a desktop or system screenshot (full screen, specific app or window, or a pixel region), or when tool-specific capture capabilities are unavailable and an OS-leve",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "CODEX_",
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "MCP"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/screenshot-small.svg",
+        "assets/screenshot.png",
+        "scripts/ensure_macos_permissions.sh",
+        "scripts/macos_display_info.swift",
+        "scripts/macos_permissions.swift",
+        "scripts/macos_window_info.swift",
+        "scripts/take_screenshot.ps1",
+        "scripts/take_screenshot.py"
+      ],
+      "file_count": 11,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "security-best-practices",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/security-best-practices",
+      "skill_md_sha256": "7b3dae1ffc5434d890f3c65c8f552af52d0307fab3b35dec13013c9ca3844c4f",
+      "frontmatter_ok": true,
+      "fm_name": "security-best-practices",
+      "fm_description": "Perform language and framework specific security best-practice reviews and suggest improvements. Trigger only when the user explicitly requests security best practices guidance, a security review/repo",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "npm ",
+        "render",
+        "vercel"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/golang-general-backend-security.md",
+        "references/javascript-express-web-server-security.md",
+        "references/javascript-general-web-frontend-security.md",
+        "references/javascript-jquery-web-frontend-security.md",
+        "references/javascript-typescript-nextjs-web-server-security.md",
+        "references/javascript-typescript-react-web-frontend-security.md",
+        "references/javascript-typescript-vue-web-frontend-security.md",
+        "references/python-django-web-server-security.md",
+        "references/python-fastapi-web-server-security.md",
+        "references/python-flask-web-server-security.md"
+      ],
+      "file_count": 13,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "security-ownership-map",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/security-ownership-map",
+      "skill_md_sha256": "f06c1a59247569326702c945f397af163ea96cf2ecfdf2dde280605bf89a3ec8",
+      "frontmatter_ok": true,
+      "fm_name": "security-ownership-map",
+      "fm_description": "Analyze git repositories to build a security ownership topology (people-to-file), compute bus factor and sensitive-code ownership, and export CSV/JSON for graph databases and visualization. Trigger on",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "\\bpip\\b"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/neo4j-import.md",
+        "scripts/build_ownership_map.py",
+        "scripts/community_maintainers.py",
+        "scripts/query_ownership.py",
+        "scripts/run_ownership_map.py"
+      ],
+      "file_count": 8,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "security-threat-model",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/security-threat-model",
+      "skill_md_sha256": "1283c0dd62a8104d9edda4583569b5d8510b4ddaa45120687c999250fd96bad2",
+      "frontmatter_ok": true,
+      "fm_name": "security-threat-model",
+      "fm_description": "Repository-grounded threat modeling that enumerates trust boundaries, assets, attacker capabilities, abuse paths, and mitigations, and writes a concise Markdown threat model. Trigger only when the use",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "render"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "references/prompt-template.md",
+        "references/security-controls-and-assets.md"
+      ],
+      "file_count": 5,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "sentry",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/sentry",
+      "skill_md_sha256": "508c6f5c100586c81a34397d30f00f4b8771b66d698a7ac1836998df925dd007",
+      "frontmatter_ok": true,
+      "fm_name": "sentry",
+      "fm_description": "Use when the user asks to inspect Sentry issues or events, summarize recent production errors, or pull basic Sentry health data via the Sentry CLI; perform read-only queries using the `sentry` command",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "sentry"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/sentry-small.svg",
+        "assets/sentry.png"
+      ],
+      "file_count": 5,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "speech",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/speech",
+      "skill_md_sha256": "d6120efc03ea0e80204f687801cfaec8efc4519a3430b68e13e4ebd8e1c69b52",
+      "frontmatter_ok": true,
+      "fm_name": "speech",
+      "fm_description": "Use when the user asks for text-to-speech narration or voiceover, accessibility reads, audio prompts, or batch speech generation via the OpenAI Audio API; run the bundled CLI (`scripts/text_to_speech.",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "CODEX_",
+        "\\$CODEX_HOME",
+        "\\.codex/",
+        "\\bcodex\\b",
+        "~/.codex"
+      ],
+      "dep_tokens": [
+        "\\bpip\\b",
+        "\\buv\\b"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/speech-small.svg",
+        "assets/speech.png",
+        "references/accessibility.md",
+        "references/audio-api.md",
+        "references/cli.md",
+        "references/codex-network.md",
+        "references/ivr.md",
+        "references/narration.md",
+        "references/prompting.md",
+        "references/sample-prompts.md",
+        "references/voice-directions.md",
+        "references/voiceover.md",
+        "scripts/text_to_speech.py"
+      ],
+      "file_count": 16,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "transcribe",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/transcribe",
+      "skill_md_sha256": "f530021da9f377362ee4214e0bc689cbb5404640d2eb88ee272d51d61f530a09",
+      "frontmatter_ok": true,
+      "fm_name": "transcribe",
+      "fm_description": "Transcribe audio files to text with optional diarization and known-speaker hints. Use when a user asks to transcribe speech from audio/video, extract text from recordings, or label speakers in intervi",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "CODEX_",
+        "\\$CODEX_HOME",
+        "\\.codex/",
+        "\\bcodex\\b",
+        "~/.codex"
+      ],
+      "dep_tokens": [
+        "\\bpip\\b",
+        "\\buv\\b"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/transcribe-small.svg",
+        "assets/transcribe.png",
+        "references/api.md",
+        "scripts/transcribe_diarize.py"
+      ],
+      "file_count": 7,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "vercel-deploy",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/vercel-deploy",
+      "skill_md_sha256": "f4a6cbfbb378a320fae179a79f727a881d19677e9b3db96ed49d2dc02a74fa46",
+      "frontmatter_ok": true,
+      "fm_name": "vercel-deploy",
+      "fm_description": "Deploy applications and websites to Vercel. Use when the user requests deployment actions like \"deploy my app\", \"deploy and give me the link\", \"push this live\", or \"create a preview deployment\".",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "vercel"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/vercel-small.svg",
+        "assets/vercel.png",
+        "scripts/deploy.sh"
+      ],
+      "file_count": 6,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "winui-app",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/winui-app",
+      "skill_md_sha256": "917341ec9eb688d73e21362910a7178a92b2ae49544b7d8f17ee9e19adfe2ea8",
+      "frontmatter_ok": true,
+      "fm_name": "winui-app",
+      "fm_description": "Bootstrap, develop, and design modern WinUI 3 desktop applications with C# and the Windows App SDK using official Microsoft guidance, WinUI Gallery patterns, Windows App SDK samples, and CommunityTool",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [
+        "render"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/winui.png",
+        "config.yaml",
+        "references/_sections.md",
+        "references/accessibility-input-and-localization.md",
+        "references/build-run-and-launch-verification.md",
+        "references/community-toolkit-controls-and-helpers.md",
+        "references/controls-layout-and-adaptive-ui.md",
+        "references/foundation-environment-audit-and-remediation.md",
+        "references/foundation-setup-and-project-selection.md",
+        "references/foundation-template-first-recovery.md",
+        "references/foundation-winui-app-structure.md",
+        "references/motion-animations-and-polish.md",
+        "references/performance-diagnostics-and-responsiveness.md",
+        "references/sample-source-map.md",
+        "references/shell-navigation-and-windowing.md",
+        "references/styling-theming-materials-and-icons.md",
+        "references/testing-debugging-and-review-checklists.md",
+        "references/windows-app-sdk-lifecycle-notifications-and-deployment.md"
+      ],
+      "file_count": 21,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "yeet",
+      "tree": "codex_curated(openai/skills@49f948f)",
+      "path": "/home/proteu5/.codex/vendor_imports/skills/skills/.curated/yeet",
+      "skill_md_sha256": "4829d4909081e1abf91507fb581e6f566ce7064001892414f32191895b08a595",
+      "frontmatter_ok": true,
+      "fm_name": "yeet",
+      "fm_description": "Use only when the user explicitly asks to stage, commit, push, and open a GitHub pull request in one flow using the GitHub CLI (`gh`).",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/yeet-small.svg",
+        "assets/yeet.png"
+      ],
+      "file_count": 5,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "create-statusline",
+      "tree": "codex_system(codex-cli 0.177.1)",
+      "path": "/home/proteu5/.codex/skills/.system/create-statusline",
+      "skill_md_sha256": "5d1d616ab6d334ac8f6fcff6de7d21c974eb02a349e54b42538bf8aa8dcea26e",
+      "frontmatter_ok": true,
+      "fm_name": "create-statusline",
+      "fm_description": "Build and enable a custom MCP statusline for the Codex CLI. Use when someone wants a provider that displays information in the terminal footer.",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b",
+        "render"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/statusline.py",
+        "references/statusline.d.ts",
+        "references/ui-extensions-versioning.json"
+      ],
+      "file_count": 5,
+      "has_license": false,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "imagegen",
+      "tree": "codex_system(codex-cli 0.177.1)",
+      "path": "/home/proteu5/.codex/skills/.system/imagegen",
+      "skill_md_sha256": "681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba",
+      "frontmatter_ok": true,
+      "fm_name": "imagegen",
+      "fm_description": "Generate or edit raster images when the task benefits from AI-created bitmap visuals such as photos, illustrations, textures, sprites, mockups, or transparent-background cutouts. Use when Codex should",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "CODEX_",
+        "\\$CODEX_HOME",
+        "\\.codex/",
+        "\\bcodex\\b",
+        "~/.codex"
+      ],
+      "dep_tokens": [
+        "\\bpip\\b",
+        "\\buv\\b",
+        "render"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/imagegen-small.svg",
+        "assets/imagegen.png",
+        "references/cli.md",
+        "references/codex-network.md",
+        "references/image-api.md",
+        "references/prompting.md",
+        "references/sample-prompts.md",
+        "scripts/image_gen.py",
+        "scripts/remove_chroma_key.py"
+      ],
+      "file_count": 12,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "match-settings-to-the-task",
+      "tree": "codex_system(codex-cli 0.177.1)",
+      "path": "/home/proteu5/.codex/skills/.system/match-settings-to-the-task",
+      "skill_md_sha256": "4d901c4364191f7c79525ee7e8ab38807d5f3e9ec5b0aedc8340fbf6824bd901",
+      "frontmatter_ok": true,
+      "fm_name": "match-settings-to-the-task",
+      "fm_description": "Adjust your own Codex settings to match the task. Use when the user asks for a settings change or their goals for depth, speed, cost, or parallel work may call for one.",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ],
+      "file_count": 2,
+      "has_license": false,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "openai-docs",
+      "tree": "codex_system(codex-cli 0.177.1)",
+      "path": "/home/proteu5/.codex/skills/.system/openai-docs",
+      "skill_md_sha256": "4db32796ccb3a742a5cdccff3a74f23d24870a0bb2ae11d0b8447c9c210f600a",
+      "frontmatter_ok": true,
+      "fm_name": "openai-docs",
+      "fm_description": "API first-timers, Codex/Work Q&A. If the user already has an OpenAI API integration, skip this skill for API questions and use the developer docs. Read this skill before answering how Codex or ChatGPT",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "\\.codex/",
+        "\\bcodex\\b"
+      ],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b"
+      ],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/openai-small.svg",
+        "assets/openai.png",
+        "references/codex-self-knowledge.md",
+        "references/latest-model.md",
+        "references/mcp-diagnostics.md",
+        "references/model-migration.md",
+        "references/model-selection.md",
+        "references/official-docs.md",
+        "references/prompting-guide.md",
+        "references/upgrade-guide.md",
+        "references/upgrading-to-gpt-6-astra.md",
+        "scripts/fetch-codex-manual.mjs",
+        "scripts/resolve-latest-model-info",
+        "scripts/resolve-latest-model-info.cjs"
+      ],
+      "file_count": 17,
+      "has_license": true,
+      "collision_existing_cline": false
+    },
+    {
+      "name": "review-agent",
+      "tree": "codex_system(codex-cli 0.177.1)",
+      "path": "/home/proteu5/.codex/skills/.system/review-agent",
+      "skill_md_sha256": "07079efd0dc76f05fade424e5dfb048dce1de2df7626e1a4f56292a4f3f92228",
+      "frontmatter_ok": true,
+      "fm_name": "review-agent",
+      "fm_description": "Perform a read-only, defect-first review of a specified code change and return every actionable finding. Use when another agent delegates review of uncommitted changes, a base-branch diff, a commit, o",
+      "fm_keys": [
+        "description",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [],
+      "dep_tokens": [],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml"
+      ],
+      "file_count": 2,
+      "has_license": false,
+      "collision_existing_cline": true
+    },
+    {
+      "name": "skill-creator",
+      "tree": "codex_system(codex-cli 0.177.1)",
+      "path": "/home/proteu5/.codex/skills/.system/skill-creator",
+      "skill_md_sha256": "6656e54755638e8efcf275a472b9672eaa8a9a1b9e59dc210e275b03b59e1e66",
+      "frontmatter_ok": true,
+      "fm_name": "skill-creator",
+      "fm_description": "Create or update a Codex skill with appropriately scoped instructions and any needed supporting resources.",
+      "fm_keys": [
+        "description",
+        "metadata",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "CODEX_",
+        "\\$CODEX_HOME",
+        "\\.codex/",
+        "\\bcodex\\b",
+        "~/.codex"
+      ],
+      "dep_tokens": [
+        "MCP",
+        "\\bmcp\\b"
+      ],
+      "files": [
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/skill-creator-small.svg",
+        "assets/skill-creator.png",
+        "license.txt",
+        "references/openai_yaml.md",
+        "scripts/generate_openai_yaml.py",
+        "scripts/init_skill.py",
+        "scripts/quick_validate.py"
+      ],
+      "file_count": 9,
+      "has_license": true,
+      "collision_existing_cline": true
+    },
+    {
+      "name": "skill-installer",
+      "tree": "codex_system(codex-cli 0.177.1)",
+      "path": "/home/proteu5/.codex/skills/.system/skill-installer",
+      "skill_md_sha256": "d68b77e5bbb34dedab89d134da52855f140fc4b4299b80104f534e3b9e98f8ee",
+      "frontmatter_ok": true,
+      "fm_name": "skill-installer",
+      "fm_description": "Install Codex skills into $CODEX_HOME/skills from a curated list or a GitHub repo path. Use when a user asks to list installable skills, install a curated skill, or install a skill from another repo (",
+      "fm_keys": [
+        "description",
+        "metadata",
+        "name"
+      ],
+      "name_matches_dir": true,
+      "runtime_tokens": [
+        "CODEX_",
+        "\\$CODEX_HOME",
+        "\\.codex/",
+        "\\bcodex\\b",
+        "~/.codex"
+      ],
+      "dep_tokens": [],
+      "files": [
+        "LICENSE.txt",
+        "SKILL.md",
+        "agents/openai.yaml",
+        "assets/skill-installer-small.svg",
+        "assets/skill-installer.png",
+        "scripts/github_utils.py",
+        "scripts/install-skill-from-github.py",
+        "scripts/list-skills.py"
+      ],
+      "file_count": 8,
+      "has_license": true,
+      "collision_existing_cline": false
+    }
+  ]
+}

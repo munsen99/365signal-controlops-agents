@@ -1,11 +1,13 @@
 # ControlOps shared skills registry manifest
-# Status: Phase 2C — pdf, review-agent, skill-creator, research-discovery (thin
-# adapter) are APPROVED and INSTALLED into Cline as installed-but-disabled
-# (activation via the Cline Skills panel toggle; persistence format is Cline's
-# own: `disabled: true` SKILL.md frontmatter, verified in the
-# saoudrizwan.claude-dev 4.1.30 bundle). Phase 2B: math-olympiad and
-# building-pydantic-ai-agents installed into Hermes (dashboard-managed).
-# All other entries remain pending review or deferred with reasons.
+# Status: Phase 2D — the complete compatible openai/skills catalogue is exposed
+# in Cline's Skills panel: 39 managed skills (Phase 2C: pdf, review-agent,
+# skill-creator, research-discovery thin adapter; Phase 2D: +35 skills from
+# openai/skills@49f948f curated tree and the codex-cli 0.177.1 system tree),
+# each installed-but-disabled and individually toggleable via the Cline Skills
+# panel (persistence format is Cline's own: `disabled: true` SKILL.md
+# frontmatter, verified in the saoudrizwan.claude-dev 4.1.30 bundle). Phase 2B:
+# math-olympiad and building-pydantic-ai-agents installed into Hermes
+# (dashboard-managed). Deferred skills are listed at the bottom with reasons.
 version: 1
 generated: "2026-12-22"
 
@@ -83,21 +85,39 @@ skills:
     license: Apache-2.0 (verified 2026-12-22)
     priority: 3
     targets: [cline, hermes]
-    status: pending-review
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/security-threat-model (full dir: 5 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 1283c0dd62a8104d9edda4583569b5d8510b4ddaa45120687c999250fd96bad2"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
   - name: security-best-practices
     origin: codex_vendor
     classification: adapt
     license: Apache-2.0 (verified 2026-12-22)
     priority: 3
     targets: [cline, hermes]
-    status: pending-review
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/security-best-practices (full dir: 13 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 7b3dae1ffc5434d890f3c65c8f552af52d0307fab3b35dec13013c9ca3844c4f"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
   - name: security-ownership-map
     origin: codex_vendor
     classification: adapt
     license: Apache-2.0 (verified 2026-12-22)
     priority: 3
     targets: [cline, hermes]
-    status: pending-review
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/security-ownership-map (full dir: 8 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 f06c1a59247569326702c945f397af163ea96cf2ecfdf2dde280605bf89a3ec8"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
   - name: review-agent
     origin: codex_system (codex-cli 0.177.1)
     classification: adapt
@@ -165,8 +185,442 @@ skills:
     targets: [hermes]
     status: keep-runtime-specific (curator-managed; never overwrite)
 
+# --- Phase 2D batch (35 skills, generated from inventory-2d.json 2026-12-22) ---
+  - name: aspnet-core
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/aspnet-core (full dir: 17 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 1f487ef3565e5ac1ee6c93cbeb9ac666292b30285877c82ddb0a77c9777fe92f"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: chatgpt-apps
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/chatgpt-apps (full dir: 11 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 c3a13a659ce26e9d067b5a97c321e8abec6d8e878afce31b7e841dfcf2635c3a"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: cli-creator
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/cli-creator (full dir: 4 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 24058eabf0aafce6def3fb937ac93cbe3fa341c653c658dc589edb77f73d6152"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+      adaptation_note: "ADAPTER-NOTES.md shipped in the installed dir (Codex-runtime references mapped)"
+  - name: cloudflare-deploy
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/cloudflare-deploy (full dir: 312 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 d7632537cf19be17cf33d2c696b9d9c2ea3ee51026030e9b203d5b9255e75b15"
+      dependency_readiness: "ready-with-auth: requires vendor CLI authentication at use time"
+  - name: define-goal
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/define-goal (full dir: 3 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 708df89ff19cbae82a762efae036735d1914b5c7e44df1832e0b723f6cd9ee30"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+      adaptation_note: "ADAPTER-NOTES.md shipped in the installed dir (Codex-runtime references mapped)"
+  - name: figma
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/figma (full dir: 8 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 5b11f7c8d0ce4c047b401323e7b8fe6559bd3162a3397bf5248634a5444609d5"
+      dependency_readiness: "not-ready: requires Figma MCP server configured in Cline (not configured on this host)"
+  - name: figma-code-connect-components
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/figma-code-connect-components (full dir: 8 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 0f19edad8aed28063a3517c419fbcbef5421d024f189fd02a17fae25093ec69d"
+      dependency_readiness: "not-ready: requires Figma MCP server configured in Cline (not configured on this host)"
+  - name: figma-create-design-system-rules
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/figma-create-design-system-rules (full dir: 8 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 1f4d7e16ba5325a80da32e2e6bde0ea850ba9287f35f4675d51d55d2f0dc6e2a"
+      dependency_readiness: "not-ready: requires Figma MCP server configured in Cline (not configured on this host)"
+  - name: figma-create-new-file
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/figma-create-new-file (full dir: 7 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 23f429203bd57f186905b2523d4ff8bdf10d3b85b39fc7eed4786097d81f1adc"
+      dependency_readiness: "not-ready: requires Figma MCP server configured in Cline (not configured on this host)"
+  - name: figma-generate-design
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/figma-generate-design (full dir: 7 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 45d2b97103bdeb31cb2744fca2c79bcefb659c88faca626bea30ec2f9342dcc9"
+      dependency_readiness: "not-ready: requires Figma MCP server configured in Cline (not configured on this host)"
+  - name: figma-generate-library
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/figma-generate-library (full dir: 23 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 7f42103c59fc181d7081404a56545f321c458d97f5ee7f7a0ab2af75ea69a85f"
+      dependency_readiness: "not-ready: requires Figma MCP server configured in Cline (not configured on this host)"
+  - name: figma-implement-design
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/figma-implement-design (full dir: 6 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 63f3d12d444547bbf68c10a12982b1f42e0f6e26fc074324564a13184d4b15ad"
+      dependency_readiness: "not-ready: requires Figma MCP server configured in Cline (not configured on this host)"
+  - name: figma-use
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/figma-use (full dir: 29 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 afa9c4ae068a18b93e4914b2d224180ace113db7713dd66f4df397f16ba9c4b4"
+      dependency_readiness: "not-ready: requires Figma MCP server configured in Cline (not configured on this host)"
+  - name: gh-address-comments
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/gh-address-comments (full dir: 6 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 77389eefd3fb6584210668ca8e43f4b8de87e7722ddd953474bc9e24cdfaaedd"
+      dependency_readiness: "ready-with-auth: requires authenticated `gh` CLI at use time"
+  - name: gh-fix-ci
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/gh-fix-ci (full dir: 6 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 7b326b4a2f0f5f85122144628ec02077e48841e0e0e82efce88b3415bcfb7c26"
+      dependency_readiness: "ready-with-auth: requires authenticated `gh` CLI at use time"
+  - name: imagegen
+    origin: codex_system(codex-cli 0.177.1)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/imagegen (full dir: 12 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "codex-cli 0.177.1 system tree; SKILL.md sha256 681ddb4ad6d06a2acc78a3535b583f8d0c1ea800ecda3d56370d3310fd2cd4ba"
+      dependency_readiness: "not-ready at runtime: requires OPENAI_API_KEY (absent on this host; not provisioned by this phase)"
+      adaptation_note: "ADAPTER-NOTES.md shipped in the installed dir (Codex-runtime references mapped)"
+  - name: jupyter-notebook
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/jupyter-notebook (full dir: 12 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 62f102e8554b25716dccef0ffab4572d4e3eaf05ccc76562d33a065bc9c521fb"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+      adaptation_note: "ADAPTER-NOTES.md shipped in the installed dir (Codex-runtime references mapped)"
+  - name: linear
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/linear (full dir: 5 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 ce0f39c95b6c9190f8ea33614393cdb556b2684dd8388ded394e9cb915f42601"
+      dependency_readiness: "not-ready: requires Linear MCP server; upstream `codex mcp add` is Codex-specific - use Cline MCP settings"
+      adaptation_note: "ADAPTER-NOTES.md shipped in the installed dir (Codex-runtime references mapped)"
+  - name: netlify-deploy
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/netlify-deploy (full dir: 8 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 bb2c29bf599a043cade932f60cc64f632ca100e8767ccdfa2ba1a42c8d43958f"
+      dependency_readiness: "ready-with-auth: requires vendor CLI authentication at use time"
+  - name: notion-knowledge-capture
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/notion-knowledge-capture (full dir: 18 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 b49383b229bc766190ea22bb58502cfcf7e08449f5fce55a104eef1e54e27f00"
+      dependency_readiness: "not-ready: requires Notion MCP server configured in Cline (not configured on this host)"
+  - name: notion-meeting-intelligence
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/notion-meeting-intelligence (full dir: 19 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 bad61faccbbe0f2cab53bcfbc4cb22f847ba8593ef14c2e37fea5b9b03346332"
+      dependency_readiness: "not-ready: requires Notion MCP server configured in Cline (not configured on this host)"
+  - name: notion-research-documentation
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/notion-research-documentation (full dir: 23 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 e88a46da978cf6f088a788fa92ee736df699a355a72f41f14bdc258bf3ef57e7"
+      dependency_readiness: "not-ready: requires Notion MCP server configured in Cline (not configured on this host)"
+  - name: notion-spec-to-implementation
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/notion-spec-to-implementation (full dir: 19 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 6e22c4c6df441e849fa6b4b825371b579c9bb4896f97bedca5f8536020427a81"
+      dependency_readiness: "not-ready: requires Notion MCP server configured in Cline (not configured on this host)"
+  - name: playwright
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/playwright (full dir: 9 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 0ffaabcc8e0990627c4725f18bf1c7955534a796c1c199e872909de2013ce6a8"
+      dependency_readiness: "not-ready at runtime: requires Playwright browsers (`npx playwright install chromium`)"
+      adaptation_note: "ADAPTER-NOTES.md shipped in the installed dir (Codex-runtime references mapped)"
+  - name: render-deploy
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/render-deploy (full dir: 21 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 c17c75adeb1834ed5cee1e440a651ae476c4101cd63762fcd9a58eada917552d"
+      dependency_readiness: "ready-with-auth: requires vendor CLI authentication at use time"
+  - name: screenshot
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/screenshot (full dir: 11 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 081935a6a163277537d46365f49d6b4a3cb40b4748347e7e88759c5927fa8cf5"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+  - name: sentry
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/sentry (full dir: 5 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 508c6f5c100586c81a34397d30f00f4b8771b66d698a7ac1836998df925dd007"
+      dependency_readiness: "not-ready: requires Sentry MCP server configured in Cline (not configured on this host)"
+  - name: speech
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/speech (full dir: 16 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 d6120efc03ea0e80204f687801cfaec8efc4519a3430b68e13e4ebd8e1c69b52"
+      dependency_readiness: "not-ready at runtime: requires OPENAI_API_KEY (absent on this host; not provisioned by this phase)"
+      adaptation_note: "ADAPTER-NOTES.md shipped in the installed dir (Codex-runtime references mapped)"
+  - name: transcribe
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/transcribe (full dir: 7 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 f530021da9f377362ee4214e0bc689cbb5404640d2eb88ee272d51d61f530a09"
+      dependency_readiness: "not-ready at runtime: requires OPENAI_API_KEY (absent on this host; not provisioned by this phase)"
+      adaptation_note: "ADAPTER-NOTES.md shipped in the installed dir (Codex-runtime references mapped)"
+  - name: vercel-deploy
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/vercel-deploy (full dir: 6 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 f4a6cbfbb378a320fae179a79f727a881d19677e9b3db96ed49d2dc02a74fa46"
+      dependency_readiness: "ready-with-auth: requires vendor CLI authentication at use time"
+  - name: winui-app
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/winui-app (full dir: 21 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 917341ec9eb688d73e21362910a7178a92b2ae49544b7d8f17ee9e19adfe2ea8"
+      dependency_readiness: "platform-limited: building/running requires a Windows host; reference guidance only on Linux"
+      adaptation_note: "ADAPTER-NOTES.md shipped in the installed dir (Codex-runtime references mapped)"
+  - name: yeet
+    origin: codex_curated(openai/skills@49f948f)
+    classification: share
+    license: Apache-2.0 (license file shipped; verified 2026-12-22)
+    priority: 7
+    targets: [cline]
+    status: approved-installed-disabled
+    cline:
+      installed: true            # ~/.agents/skills/yeet (full dir: 5 files, verbatim copy + `disabled: true` frontmatter flag)
+      enabled: false             # SKILL.md frontmatter `disabled: true`; toggle via Cline Skills panel
+      invocation: blocked
+      source_pin: "openai/skills @ 49f948f; SKILL.md sha256 4829d4909081e1abf91507fb581e6f566ce7064001892414f32191895b08a595"
+      dependency_readiness: "ready: runtime-agnostic guidance/scripts; no host prerequisites beyond those stated in SKILL.md"
+
 deferred:
-  - "security-threat-model, security-best-practices, security-ownership-map: licenses VERIFIED Apache-2.0 (2026-12-22) and compatible, but classification is ADAPT (need MS-validation workflow adaptation) — deferred to a later phase, not license-blocked"
-  - "codex curated vendor/SaaS skills: figma*, notion*, linear, sentry, chatgpt-apps, winui-app, aspnet-core, migrate-to-codex, yeet, hatch-pet, cli-creator, cloudflare-deploy, netlify-deploy, render-deploy, vercel-deploy, define-goal"
-  - "codex system: imagegen, match-settings-to-the-task, skill-installer, create-statusline"
-  - "codex curated: speech, transcribe, playwright*, screenshot, jupyter-notebook, gh-address-comments, gh-fix-ci"
+  # Phase 2D deferrals (7 skills) — hard Codex-runtime assumptions or no Cline-side equivalent:
+  - "migrate-to-codex: Codex-specific migration tooling (CODEX_HOME, codex config); DEFER"
+  - "openai-docs (both trees): Codex/ChatGPT product knowledge, runtime-specific; DEFER"
+  - "playwright-interactive: requires the Codex js_repl feature (config.toml); DEFER until a Cline-side equivalent exists"
+  - "hatch-pet: Codex TUI pet feature; DEFER"
+  - "create-statusline: Codex TUI statusline; also ships no license file; DEFER"
+  - "match-settings-to-the-task: Codex settings helper; also ships no license file; DEFER"
+  - "skill-installer: Codex install flow; DEFER"
+  # Superseded by Phase 2D (previously deferred in 2C, now installed disabled):
+  - "security-threat-model, security-best-practices, security-ownership-map: INSTALLED in Phase 2D (disabled); MS-validation adaptation remains a future enhancement"
+  - "figma*, notion*, linear, sentry, chatgpt-apps, winui-app, aspnet-core, yeet, cli-creator, cloudflare-deploy, netlify-deploy, render-deploy, vercel-deploy, define-goal, speech, transcribe, playwright, screenshot, jupyter-notebook, gh-address-comments, gh-fix-ci: INSTALLED in Phase 2D (disabled); dependency-readiness recorded per entry above"
